@@ -10,7 +10,6 @@
     <Folder Include="BusinessLogic\" />
     <Folder Include="Resources\" />
     <Folder Include="Presenter\" />
-    <Folder Include="View\" />
   </ItemGroup>
 
   <ItemGroup>

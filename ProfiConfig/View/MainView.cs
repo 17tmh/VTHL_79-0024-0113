@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ProfiConfig
+namespace ProfiConfig.View
 {
     public partial class MainView : Form
     {
@@ -16,6 +16,5 @@ namespace ProfiConfig
         {
             InitializeComponent();
         }
-
     }
 }
