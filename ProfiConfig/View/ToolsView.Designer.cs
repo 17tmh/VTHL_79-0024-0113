@@ -35,12 +35,14 @@ namespace ProfiConfig.View
             this._closeSerialButton = new System.Windows.Forms.Button();
             this._forceStartButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
+            this._test01Button = new System.Windows.Forms.Button();
+            this._test02Button = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // _serialPortComboBox
             // 
             this._serialPortComboBox.FormattingEnabled = true;
-            this._serialPortComboBox.Location = new System.Drawing.Point(44, 14);
+            this._serialPortComboBox.Location = new System.Drawing.Point(13, 13);
             this._serialPortComboBox.Name = "_serialPortComboBox";
             this._serialPortComboBox.Size = new System.Drawing.Size(120, 23);
             this._serialPortComboBox.TabIndex = 0;
@@ -48,7 +50,7 @@ namespace ProfiConfig.View
             // 
             // _eraseFlashButton
             // 
-            this._eraseFlashButton.Location = new System.Drawing.Point(170, 14);
+            this._eraseFlashButton.Location = new System.Drawing.Point(139, 13);
             this._eraseFlashButton.Name = "_eraseFlashButton";
             this._eraseFlashButton.Size = new System.Drawing.Size(120, 23);
             this._eraseFlashButton.TabIndex = 1;
@@ -57,7 +59,7 @@ namespace ProfiConfig.View
             // 
             // _fullInitButton
             // 
-            this._fullInitButton.Location = new System.Drawing.Point(170, 43);
+            this._fullInitButton.Location = new System.Drawing.Point(139, 42);
             this._fullInitButton.Name = "_fullInitButton";
             this._fullInitButton.Size = new System.Drawing.Size(120, 23);
             this._fullInitButton.TabIndex = 2;
@@ -66,7 +68,7 @@ namespace ProfiConfig.View
             // 
             // _closeSerialButton
             // 
-            this._closeSerialButton.Location = new System.Drawing.Point(44, 43);
+            this._closeSerialButton.Location = new System.Drawing.Point(13, 42);
             this._closeSerialButton.Name = "_closeSerialButton";
             this._closeSerialButton.Size = new System.Drawing.Size(120, 23);
             this._closeSerialButton.TabIndex = 3;
@@ -75,7 +77,7 @@ namespace ProfiConfig.View
             // 
             // _forceStartButton
             // 
-            this._forceStartButton.Location = new System.Drawing.Point(314, 14);
+            this._forceStartButton.Location = new System.Drawing.Point(265, 13);
             this._forceStartButton.Name = "_forceStartButton";
             this._forceStartButton.Size = new System.Drawing.Size(120, 23);
             this._forceStartButton.TabIndex = 4;
@@ -84,17 +86,42 @@ namespace ProfiConfig.View
             // 
             // _infoButton
             // 
-            this._infoButton.Location = new System.Drawing.Point(670, 13);
+            this._infoButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this._infoButton.Location = new System.Drawing.Point(610, 13);
             this._infoButton.Name = "_infoButton";
             this._infoButton.Size = new System.Drawing.Size(120, 23);
             this._infoButton.TabIndex = 5;
             this._infoButton.Text = "Info";
             this._infoButton.UseVisualStyleBackColor = true;
             // 
+            // _test01Button
+            // 
+            this._test01Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this._test01Button.BackColor = System.Drawing.SystemColors.ControlDark;
+            this._test01Button.Location = new System.Drawing.Point(554, 13);
+            this._test01Button.Name = "_test01Button";
+            this._test01Button.Size = new System.Drawing.Size(50, 23);
+            this._test01Button.TabIndex = 6;
+            this._test01Button.Text = "Test01";
+            this._test01Button.UseVisualStyleBackColor = false;
+            // 
+            // _test02Button
+            // 
+            this._test02Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this._test02Button.BackColor = System.Drawing.SystemColors.ControlDark;
+            this._test02Button.Location = new System.Drawing.Point(498, 12);
+            this._test02Button.Name = "_test02Button";
+            this._test02Button.Size = new System.Drawing.Size(50, 23);
+            this._test02Button.TabIndex = 7;
+            this._test02Button.Text = "Test02";
+            this._test02Button.UseVisualStyleBackColor = false;
+            // 
             // ToolsView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this._test02Button);
+            this.Controls.Add(this._test01Button);
             this.Controls.Add(this._infoButton);
             this.Controls.Add(this._forceStartButton);
             this.Controls.Add(this._closeSerialButton);
@@ -102,7 +129,8 @@ namespace ProfiConfig.View
             this.Controls.Add(this._eraseFlashButton);
             this.Controls.Add(this._serialPortComboBox);
             this.Name = "ToolsView";
-            this.Size = new System.Drawing.Size(1000, 94);
+            this.Padding = new System.Windows.Forms.Padding(10);
+            this.Size = new System.Drawing.Size(743, 119);
             this.ResumeLayout(false);
 
         }
@@ -115,5 +143,7 @@ namespace ProfiConfig.View
         private System.Windows.Forms.Button _closeSerialButton;
         private System.Windows.Forms.Button _forceStartButton;
         private System.Windows.Forms.Button _infoButton;
+        private System.Windows.Forms.Button _test01Button;
+        private System.Windows.Forms.Button _test02Button;
     }
 }

@@ -29,19 +29,44 @@ namespace ProfiConfig.View
         /// </summary>
         private void InitializeComponent()
         {
+            this.toolsView1 = new ProfiConfig.View.ToolsView();
+            this.statusAndTps1View1 = new ProfiConfig.View.StatusAndTps1View();
             this.SuspendLayout();
+            // 
+            // toolsView1
+            // 
+            this.toolsView1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.toolsView1.Location = new System.Drawing.Point(0, 0);
+            this.toolsView1.Name = "toolsView1";
+            this.toolsView1.Padding = new System.Windows.Forms.Padding(10);
+            this.toolsView1.Size = new System.Drawing.Size(984, 72);
+            this.toolsView1.TabIndex = 0;
+            // 
+            // statusAndTps1View1
+            // 
+            this.statusAndTps1View1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusAndTps1View1.Location = new System.Drawing.Point(0, 69);
+            this.statusAndTps1View1.Name = "statusAndTps1View1";
+            this.statusAndTps1View1.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
+            this.statusAndTps1View1.Size = new System.Drawing.Size(984, 510);
+            this.statusAndTps1View1.TabIndex = 1;
             // 
             // MainView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 579);
+            this.Controls.Add(this.statusAndTps1View1);
+            this.Controls.Add(this.toolsView1);
             this.Name = "MainView";
-            this.Text = "MainView";
+            this.Text = "VTHL ProfiConfig";
             this.ResumeLayout(false);
 
         }
 
         #endregion
+
+        private ToolsView toolsView1;
+        private StatusAndTps1View statusAndTps1View1;
     }
 }

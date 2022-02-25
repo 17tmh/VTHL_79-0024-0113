@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProfiConfig.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,7 @@ namespace ProfiConfig.View
         public MainView()
         {
             InitializeComponent();
+            Icon = Resources.voith_logo_icon;
         }
     }
 }
