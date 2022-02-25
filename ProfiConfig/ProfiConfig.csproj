@@ -4,11 +4,19 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net5.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <Authors>VTHL Automation</Authors>
+    <Company>J.M. Voith SE &amp; Co. KG | VTHL</Company>
+    <Product>ProfiConfig</Product>
+    <Copyright>© Voith 2022</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
     <Folder Include="BusinessLogic\" />
     <Folder Include="Resources\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>

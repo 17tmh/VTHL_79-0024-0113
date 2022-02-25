@@ -72,9 +72,9 @@ namespace ProfiConfig.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Tobias.Haschke@Voith.com.
         /// </summary>
-        internal static string SupportContact {
+        internal static string SupportEmail {
             get {
-                return ResourceManager.GetString("SupportContact", resourceCulture);
+                return ResourceManager.GetString("SupportEmail", resourceCulture);
             }
         }
         

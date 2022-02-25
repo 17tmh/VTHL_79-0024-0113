@@ -120,7 +120,7 @@
   <data name="HlelNumber" xml:space="preserve">
     <value>79-0024-0113</value>
   </data>
-  <data name="SupportContact" xml:space="preserve">
+  <data name="SupportEmail" xml:space="preserve">
     <value>Tobias.Haschke@Voith.com</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />

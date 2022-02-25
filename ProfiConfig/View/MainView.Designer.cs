@@ -58,7 +58,11 @@ namespace ProfiConfig.View
             this.ClientSize = new System.Drawing.Size(984, 579);
             this.Controls.Add(this.statusAndTps1View1);
             this.Controls.Add(this.toolsView1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "MainView";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "VTHL ProfiConfig";
             this.ResumeLayout(false);
 
