@@ -39,23 +39,29 @@ namespace ProfiConfig.View
             // 
             // _statusTextBox
             // 
+            this._statusTextBox.BackColor = System.Drawing.SystemColors.Window;
             this._statusTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this._statusTextBox.Location = new System.Drawing.Point(3, 26);
             this._statusTextBox.Multiline = true;
             this._statusTextBox.Name = "_statusTextBox";
+            this._statusTextBox.ReadOnly = true;
             this._statusTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._statusTextBox.Size = new System.Drawing.Size(339, 398);
             this._statusTextBox.TabIndex = 0;
+            this._statusTextBox.TabStop = false;
             // 
             // _tps1UartTextBox
             // 
+            this._tps1UartTextBox.BackColor = System.Drawing.SystemColors.Window;
             this._tps1UartTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this._tps1UartTextBox.Location = new System.Drawing.Point(348, 26);
             this._tps1UartTextBox.Multiline = true;
             this._tps1UartTextBox.Name = "_tps1UartTextBox";
+            this._tps1UartTextBox.ReadOnly = true;
             this._tps1UartTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._tps1UartTextBox.Size = new System.Drawing.Size(339, 398);
             this._tps1UartTextBox.TabIndex = 1;
+            this._tps1UartTextBox.TabStop = false;
             // 
             // label1
             // 
