@@ -22,7 +22,7 @@ namespace ProfiConfig.View
         {
             InitializeComponent();
 
-            _infoButton.Click += (_, _) => new InfoView().ShowDialog();
+            //_infoButton.Click += (_, _) => new InfoView().ShowDialog();
             _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
             _serialPortComboBox.SelectedValueChanged += (_, _) => SerialPortSelected?.Invoke(this, EventArgs.Empty);
 
@@ -40,7 +40,7 @@ namespace ProfiConfig.View
 
         public void SetCommands(IToolsCommand[] toolsCommands)
         {
-            throw new NotImplementedException();
+
         }
     }
 }

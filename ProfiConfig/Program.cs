@@ -27,26 +27,28 @@ namespace ProfiConfig
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            var toolsView = new ToolsView();
-            var statusAndTps1View = new StatusAndTps1View();
-            var mainView = new MainView(toolsView, statusAndTps1View);
+            var _infoView = new InfoView();
+            var _infoViewPresenter = new InfoViewPresenter(_infoView);
 
-            var serialProvider = new SerialProvider();
-            var tps1EraseFlashService = new Tps1EraseFlashService();
-            var tps1StarterService = new Tps1StarterService();
-
-            var toolsCommands = new IToolsCommand[]
-            {
+            var _toolsView = new ToolsView();
+            var _toolsCommands = new IToolsCommand[]{
                 new ShowInfoViewCommand(),
                 new OpenSerialPortCommand(),
                 new CloseSerialPortCommand(),
             };
+            var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
+            
+            var _statusAndTps1View = new StatusAndTps1View();
+            var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
 
-            toolsView.Tag = new ToolsViewPresenter(toolsView, toolsCommands);
-            statusAndTps1View.Tag = new StatusAndTps1ViewPresenter();
-            mainView.Tag = new MainViewPresenter();
+            var _mainView = new MainView(_toolsView, _statusAndTps1View);
+            var _mainViewPresenter = new MainViewPresenter(_mainView);
 
-            Application.Run(mainView);
+            //var _serialProvider = new SerialProvider();
+            //var _tps1EraseFlashService = new Tps1EraseFlashService();
+            //var _tps1StarterService = new Tps1StarterService();
+
+            Application.Run(_mainView);
         }
 
         private static void CurrentDomainOnUnhandledException(object sender, UnhandledExceptionEventArgs e)

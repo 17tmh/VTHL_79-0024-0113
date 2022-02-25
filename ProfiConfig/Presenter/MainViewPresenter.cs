@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProfiConfig.View;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +9,11 @@ namespace ProfiConfig.Presenter
 {
     public class MainViewPresenter
     {
+        IMainView _mainView;
+
+        public MainViewPresenter(IMainView mainView)
+        {
+            _mainView = mainView;
+        }
     }
 }
