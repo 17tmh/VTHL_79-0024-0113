@@ -102,7 +102,7 @@ namespace ProfiConfig.View
             this.Controls.Add(this._eraseFlashButton);
             this.Controls.Add(this._serialPortComboBox);
             this.Name = "ToolsView";
-            this.Size = new System.Drawing.Size(836, 94);
+            this.Size = new System.Drawing.Size(1000, 94);
             this.ResumeLayout(false);
 
         }
