@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProfiConfig.Commands;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -35,6 +36,11 @@ namespace ProfiConfig.View
         {
             _serialPortComboBox.Items.Clear();
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
+        }
+
+        public void SetCommands(IToolsCommand[] toolsCommands)
+        {
+            throw new NotImplementedException();
         }
     }
 }

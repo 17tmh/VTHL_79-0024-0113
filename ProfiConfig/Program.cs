@@ -1,3 +1,6 @@
+using ProfiConfig.BusinessLogic;
+using ProfiConfig.Commands;
+using ProfiConfig.Presenter;
 using ProfiConfig.View;
 using System;
 using System.Collections.Generic;
@@ -23,7 +26,27 @@ namespace ProfiConfig
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainView());
+
+            var toolsView = new ToolsView();
+            var statusAndTps1View = new StatusAndTps1View();
+            var mainView = new MainView(toolsView, statusAndTps1View);
+
+            var serialProvider = new SerialProvider();
+            var tps1EraseFlashService = new Tps1EraseFlashService();
+            var tps1StarterService = new Tps1StarterService();
+
+            var toolsCommands = new IToolsCommand[]
+            {
+                new ShowInfoViewCommand(),
+                new OpenSerialPortCommand(),
+                new CloseSerialPortCommand(),
+            };
+
+            toolsView.Tag = new ToolsViewPresenter(toolsView, toolsCommands);
+            statusAndTps1View.Tag = new StatusAndTps1ViewPresenter();
+            mainView.Tag = new MainViewPresenter();
+
+            Application.Run(mainView);
         }
 
         private static void CurrentDomainOnUnhandledException(object sender, UnhandledExceptionEventArgs e)

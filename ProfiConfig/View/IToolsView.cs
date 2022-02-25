@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProfiConfig.Commands;
+using System;
 
 namespace ProfiConfig.View
 {
@@ -7,5 +8,7 @@ namespace ProfiConfig.View
         string SerialPortIdentifier { get; }
 
         event EventHandler SerialPortSelected;
+
+        void SetCommands(IToolsCommand[] toolsCommands);
     }
 }

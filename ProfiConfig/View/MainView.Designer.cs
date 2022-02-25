@@ -29,35 +29,28 @@ namespace ProfiConfig.View
         /// </summary>
         private void InitializeComponent()
         {
-            this.toolsView1 = new ProfiConfig.View.ToolsView();
-            this.statusAndTps1View1 = new ProfiConfig.View.StatusAndTps1View();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.SuspendLayout();
             // 
-            // toolsView1
+            // tableLayoutPanel1
             // 
-            this.toolsView1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.toolsView1.Location = new System.Drawing.Point(0, 0);
-            this.toolsView1.Name = "toolsView1";
-            this.toolsView1.Padding = new System.Windows.Forms.Padding(10);
-            this.toolsView1.Size = new System.Drawing.Size(984, 72);
-            this.toolsView1.TabIndex = 0;
-            // 
-            // statusAndTps1View1
-            // 
-            this.statusAndTps1View1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.statusAndTps1View1.Location = new System.Drawing.Point(0, 69);
-            this.statusAndTps1View1.Name = "statusAndTps1View1";
-            this.statusAndTps1View1.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.statusAndTps1View1.Size = new System.Drawing.Size(984, 510);
-            this.statusAndTps1View1.TabIndex = 1;
+            this.tableLayoutPanel1.ColumnCount = 1;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 13.98964F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 86.01036F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(984, 579);
+            this.tableLayoutPanel1.TabIndex = 0;
             // 
             // MainView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 579);
-            this.Controls.Add(this.statusAndTps1View1);
-            this.Controls.Add(this.toolsView1);
+            this.Controls.Add(this.tableLayoutPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -70,7 +63,6 @@ namespace ProfiConfig.View
 
         #endregion
 
-        private ToolsView toolsView1;
-        private StatusAndTps1View statusAndTps1View1;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
     }
 }

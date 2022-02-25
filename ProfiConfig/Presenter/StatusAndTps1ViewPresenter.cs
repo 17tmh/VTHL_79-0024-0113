@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Presenter
 {
-    class StatusAndTps1ViewPresenter
+    public class StatusAndTps1ViewPresenter
     {
     }
 }

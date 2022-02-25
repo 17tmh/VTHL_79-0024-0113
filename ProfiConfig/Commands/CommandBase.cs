@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Commands
 {
-    abstract class CommandBase : IToolsCommand
+    public abstract class CommandBase : IToolsCommand
     {
         private bool _isEnabled;
         private string _toolTip;
