@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class StatusAndTps1View : UserControl
+    public partial class StatusAndTps1View : UserControl, IStatusAndTps1View
     {
         public string StatusText { get { return _statusTextBox.Text; } }
         public string Tps1UartText { get { return _tps1UartTextBox.Text; } }

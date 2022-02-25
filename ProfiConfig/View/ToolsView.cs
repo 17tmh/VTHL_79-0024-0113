@@ -24,6 +24,11 @@ namespace ProfiConfig.View
             _infoButton.Click += (_, _) => new InfoView().ShowDialog();
             _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
             _serialPortComboBox.SelectedValueChanged += (_, _) => SerialPortSelected?.Invoke(this, EventArgs.Empty);
+
+#if RELEASE
+            _test01Button.Visible = false;
+            _test02Button.Visible = false;
+#endif
         }
 
         private void ShowComPortsInDropDown()
