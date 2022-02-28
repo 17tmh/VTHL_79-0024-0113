@@ -10,7 +10,6 @@ namespace ProfiConfig.Commands
     public abstract class CommandBase : IToolsCommand
     {
         private bool _isEnabled;
-        //private string _toolTip;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -27,22 +26,9 @@ namespace ProfiConfig.Commands
             }
         }
 
-        //public string ToolTip
-        //{
-        //    get { return _toolTip; }
-        //    set
-        //    {
-        //        if (_toolTip != value)
-        //        {
-        //            _toolTip = value;
-        //            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("ToolTip"));
-        //        }
-        //    }
-        //}
-
         protected CommandBase()
         {
-            _isEnabled = false;
+            _isEnabled = true;
         }
 
         public abstract void Execute(object arg);

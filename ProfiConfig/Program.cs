@@ -45,8 +45,6 @@ namespace ProfiConfig
                 new ForceStartCommand(),
             };
 
-            
-
             var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
             
             
