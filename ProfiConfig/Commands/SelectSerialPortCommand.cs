@@ -1,15 +1,45 @@
-﻿using System;
-
+﻿using ProfiConfig.BusinessLogic;
+using ProfiConfig.Events;
+using System;
+using System.Threading;
 
 namespace ProfiConfig.Commands
 {
     public class SelectSerialPortCommand : CommandBase
     {
+        private ISerialProvider _serialProvider;
 
-
-        public override void Execute(object arg)
+        public SelectSerialPortCommand(ISerialProvider serialProvider)
         {
-            throw new NotImplementedException();
+            _serialProvider = serialProvider;
+        }
+
+        public override async void Execute(object arg)
+        {
+            string port = (string)arg;
+            try
+            {
+                await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<bool>(Progress));
+                EventAggregator.Instance.Publish(new StatusMessage($"Port {port} is open"));
+            }
+            catch (Exception ex)
+            {
+                EventAggregator.Instance.Publish(new StatusMessage(ex.Message));
+            }
+            
+        }
+
+        private void OnDataReceived(string message)
+        {
+            EventAggregator.Instance.Publish(new Tps1UartDataReceivedMessage(message));
+        }
+
+        private void Progress(bool result)
+        {
+            if (result == false)
+            {
+                EventAggregator.Instance.Publish(new StatusMessage("wait..."));
+            }
         }
     }
 }

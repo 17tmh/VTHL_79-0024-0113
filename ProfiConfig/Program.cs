@@ -19,9 +19,9 @@ namespace ProfiConfig
         [STAThread]
         static void Main()
         {
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += ApplicationOnThreadException;
-            AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+            //Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            //Application.ThreadException += ApplicationOnThreadException;
+            //AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
 
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
@@ -38,7 +38,7 @@ namespace ProfiConfig
 
             var _toolsCommands = new IToolsCommand[]{
                 new InfoCommand(_infoViewPresenter),
-                new SelectSerialPortCommand(),
+                new SelectSerialPortCommand(_serialProvider),
                 new CloseSerialPortCommand(),
                 new EraseFlashCommand(),
                 new FullInitCommand(),

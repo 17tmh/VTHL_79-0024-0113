@@ -10,6 +10,7 @@ namespace ProfiConfig.Commands
     public abstract class CommandBase : IToolsCommand
     {
         private bool _isEnabled;
+        private bool? _isEnabledStorage;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -29,8 +30,35 @@ namespace ProfiConfig.Commands
         protected CommandBase()
         {
             _isEnabled = true;
+            _isEnabledStorage = null;
+        }
+
+        public void PushState()
+        {
+            if(_isEnabledStorage.HasValue)
+            {
+                throw new Exception("Cannot push state. Pop first!");
+            }
+            else
+            {
+                _isEnabledStorage = _isEnabled;
+            }
+        } 
+
+        public void PopState()
+        {
+            if (_isEnabledStorage.HasValue)
+            {
+                _isEnabled = _isEnabledStorage.Value;
+            }
+            else
+            {
+                throw new Exception("Cannot pop state. Push first!");
+            }
         }
 
         public abstract void Execute(object arg);
+
+
     }
 }
