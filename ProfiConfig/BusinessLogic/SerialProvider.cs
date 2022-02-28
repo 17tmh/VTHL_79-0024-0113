@@ -20,7 +20,7 @@ namespace ProfiConfig.BusinessLogic
         static private string onlyDots = new string('.', _circularByteBufferSize);
 
         public async Task OpenSerialPortAsync(string port, CancellationToken cancellationToken,
-            Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<bool> p)
+            Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p)
         {
             if(_serialPort != null && _serialPort.IsOpen)
             {
@@ -30,17 +30,20 @@ namespace ProfiConfig.BusinessLogic
             _circularByteBuffer.Reset();
             _serialPort = new SerialPort(port, Tps1Baudrate);
 
+
             //var mainTask = Task.Run(() => _serialPort.Open()).WithCancellation(cancellationToken);
             var mainTask = Task.Run(() => _serialPort.Open());
-            await mainTask;
             var progressTask = Task.Delay(100);
-            
-            while (progressTask == await Task.WhenAny(mainTask, progressTask))  // Achtung hierdurch keine Exception! 
+
+            // Task.WhenAny does NOT rethrow exceptions from the individual tasks (unlike Task.WhenAll).
+            while (progressTask == await Task.WhenAny(mainTask, progressTask))
             {
-                p?.Report(false);
+                p?.Report(null);
                 progressTask = Task.Delay(200);
             }
-            p?.Report(true);
+
+            // Catch possible exception from _serialPort.Open here!
+            await mainTask;
 
             if(OnDataReceived != null)
             {

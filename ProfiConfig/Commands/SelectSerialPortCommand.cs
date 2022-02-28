@@ -19,7 +19,7 @@ namespace ProfiConfig.Commands
             string port = (string)arg;
             try
             {
-                await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<bool>(Progress));
+                await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
                 EventAggregator.Instance.Publish(new StatusMessage($"Port {port} is open"));
             }
             catch (Exception ex)
@@ -34,12 +34,9 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Publish(new Tps1UartDataReceivedMessage(data.Replace("\n\r", "\r\n")));
         }
 
-        private void Progress(bool result)
+        private void Progress(object _)
         {
-            if (result == false)
-            {
-                EventAggregator.Instance.Publish(new StatusMessage("wait..."));
-            }
+            EventAggregator.Instance.Publish(new StatusMessage("wait..."));
         }
     }
 }
