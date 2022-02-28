@@ -28,20 +28,31 @@ namespace ProfiConfig
             Application.SetCompatibleTextRenderingDefault(false);
 
             var _infoView = new InfoView();
+            var _toolsView = new ToolsView();
+            var _statusAndTps1View = new StatusAndTps1View();
+            var _mainView = new MainView(_toolsView, _statusAndTps1View);
+
             var _infoViewPresenter = new InfoViewPresenter(_infoView);
 
-            var _toolsView = new ToolsView();
+            var _serialProvider = new SerialProvider();
+
             var _toolsCommands = new IToolsCommand[]{
-                new ShowInfoViewCommand(_infoViewPresenter),
-                new OpenSerialPortCommand(),
+                new InfoCommand(_infoViewPresenter),
+                new SelectSerialPortCommand(),
                 new CloseSerialPortCommand(),
+                new EraseFlashCommand(),
+                new FullInitCommand(),
+                new ForceStartCommand(),
             };
+
+            
+
             var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
             
-            var _statusAndTps1View = new StatusAndTps1View();
+            
             var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
 
-            var _mainView = new MainView(_toolsView, _statusAndTps1View);
+            
             var _mainViewPresenter = new MainViewPresenter(_mainView);
 
             //var _serialProvider = new SerialProvider();

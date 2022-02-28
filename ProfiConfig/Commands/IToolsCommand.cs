@@ -12,6 +12,6 @@ namespace ProfiConfig.Commands
         bool IsEnabled { get; set; }
         //string ToolTip { get; set; }
 
-        void Execute();
+        void Execute(object arg);
     }
 }

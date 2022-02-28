@@ -15,16 +15,10 @@ namespace ProfiConfig.View
 {
     public partial class ToolsView : UserControl, IToolsView
     {
-        public string SerialPortIdentifier { get { return _serialPortComboBox.Text; } }
-
-        public event EventHandler SerialPortSelected;
-
         public ToolsView()
         {
             InitializeComponent();
-
             _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
-            _serialPortComboBox.SelectedValueChanged += (_, _) => SerialPortSelected?.Invoke(this, EventArgs.Empty);
 
             ConfigTestButtons();
         }
@@ -35,10 +29,40 @@ namespace ProfiConfig.View
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
         }
 
-        public void ConfigShowInfoViewCommand(IToolsCommand _showInfoViewCommand)
+        public void WireInfoCommand(IToolsCommand command)
         {
-            _showInfoViewCommand.PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(_showInfoViewCommand.IsEnabled, false);
-            _infoButton.Click += (_, _) => _showInfoViewCommand.Execute();
+            command.PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _infoButton.Click += (_, _) => command.Execute(null);
+        }
+
+        public void WireSelectSerialPortCommand(IToolsCommand command)
+        {
+            command.PropertyChanged += (_, _) => _serialPortComboBox.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _serialPortComboBox.SelectedValueChanged += (_, _) => command.Execute(_serialPortComboBox.Text);
+        }
+
+        public void WireCloseSerialPortCommand(IToolsCommand command)
+        {
+            command.PropertyChanged += (_, _) => _closeSerialButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _closeSerialButton.Click += (_, _) => command.Execute(null);
+        }
+
+        public void WireEraseFlashCommand(IToolsCommand command)
+        {
+            command.PropertyChanged += (_, _) => _eraseFlashButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _eraseFlashButton.Click += (_, _) => command.Execute(null);
+        }
+
+        public void WireFullInitCommand(IToolsCommand command)
+        {
+            command.PropertyChanged += (_, _) => _fullInitButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _fullInitButton.Click += (_, _) => command.Execute(null);
+        }
+
+        public void WireForceStartCommand(IToolsCommand command)
+        {
+            command.PropertyChanged += (_, _) => _forceStartButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
+            _forceStartButton.Click += (_, _) => command.Execute(null);
         }
 
         private void ConfigTestButtons()
@@ -51,6 +75,5 @@ namespace ProfiConfig.View
             _test02Button.Visible = false;
 #endif
         }
-
     }
 }

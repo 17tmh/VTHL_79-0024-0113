@@ -42,9 +42,9 @@ namespace ProfiConfig.Commands
 
         protected CommandBase()
         {
-            _isEnabled = true;
+            _isEnabled = false;
         }
 
-        public abstract void Execute();
+        public abstract void Execute(object arg);
     }
 }

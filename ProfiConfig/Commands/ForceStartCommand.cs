@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Commands
 {
-    public class OpenSerialPortCommand : CommandBase
+    public class ForceStartCommand : CommandBase
     {
-        public override void Execute()
+        public override void Execute(object arg)
         {
             throw new NotImplementedException();
         }

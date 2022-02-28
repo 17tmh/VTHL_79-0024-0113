@@ -5,12 +5,11 @@ namespace ProfiConfig.View
 {
     public interface IToolsView
     {
-        string SerialPortIdentifier { get; }
-
-        event EventHandler SerialPortSelected;
-
-        public void ConfigShowInfoViewCommand(IToolsCommand _showInfoViewCommand);
-
-        
+        public void WireInfoCommand(IToolsCommand _showInfoViewCommand);
+        public void WireSelectSerialPortCommand(IToolsCommand _showInfoViewCommand);
+        public void WireCloseSerialPortCommand(IToolsCommand _showInfoViewCommand);
+        public void WireEraseFlashCommand(IToolsCommand _showInfoViewCommand);
+        public void WireFullInitCommand(IToolsCommand _showInfoViewCommand);
+        public void WireForceStartCommand(IToolsCommand _showInfoViewCommand);
     }
 }

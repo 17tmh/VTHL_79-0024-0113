@@ -3,11 +3,11 @@ using ProfiConfig.Presenter;
 
 namespace ProfiConfig.Commands
 {
-    public class ShowInfoViewCommand : CommandBase
+    public class InfoCommand : CommandBase
     {
         private readonly IInfoViewPresenter _infoViewPresenter;
 
-        public ShowInfoViewCommand(IInfoViewPresenter infoViewPresenter)
+        public InfoCommand(IInfoViewPresenter infoViewPresenter)
         {
             _infoViewPresenter = infoViewPresenter;
 
@@ -15,6 +15,6 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialPortClosed>(x => this.IsEnabled = true);
         }
 
-        public override void Execute() => _infoViewPresenter.ShowInfoView();
+        public override void Execute(object arg) => _infoViewPresenter.ShowInfoView();
     }
 }
