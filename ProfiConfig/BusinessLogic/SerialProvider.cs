@@ -24,7 +24,7 @@ namespace ProfiConfig.BusinessLogic
         {
             if(_serialPort != null && _serialPort.IsOpen)
             {
-                throw new Exception("Applicatin hast open port already. Close first.");
+                throw new Exception("Applicatin already has an open port. Close it first.");
             }
 
             _circularByteBuffer.Reset();
