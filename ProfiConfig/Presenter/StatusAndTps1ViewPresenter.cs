@@ -10,7 +10,7 @@ namespace ProfiConfig.Presenter
 {
     public class StatusAndTps1ViewPresenter
     {
-        IStatusAndTps1View _statusAndTps1View;
+        private readonly IStatusAndTps1View _statusAndTps1View;
 
         public StatusAndTps1ViewPresenter(IStatusAndTps1View statusAndTps1View)
         {
@@ -19,7 +19,7 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<Tps1UartDataReceivedMessage>(OnTps1UartDataReceived);
 
 #if !RELEASE
-            EventAggregator.Instance.Subscribe<TestMessage>(OnTestMessage);
+            EventAggregator.Instance.Subscribe<TestMessage>(OnTest);
 #endif
         }
 
@@ -47,7 +47,7 @@ namespace ProfiConfig.Presenter
             }
         }
 
-        private void OnTestMessage(TestMessage message)
+        private void OnTest(TestMessage message)
         {
             if (message.AddNewLine)
             {

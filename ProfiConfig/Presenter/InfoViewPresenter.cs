@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Presenter
 {
-    public class InfoViewPresenter
+    public class InfoViewPresenter : IInfoViewPresenter
     {
         private readonly IInfoView _infoView;
 
@@ -25,5 +25,7 @@ namespace ProfiConfig.Presenter
             _infoView.Company = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCompanyAttribute>().Company;
             _infoView.Copyright = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
         }
+
+        public void ShowInfoView() => _infoView.Show();
     }
 }

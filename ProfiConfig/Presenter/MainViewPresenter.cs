@@ -9,7 +9,7 @@ namespace ProfiConfig.Presenter
 {
     public class MainViewPresenter
     {
-        IMainView _mainView;
+        private readonly IMainView _mainView;
 
         public MainViewPresenter(IMainView mainView)
         {
