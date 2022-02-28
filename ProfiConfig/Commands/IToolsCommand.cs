@@ -10,7 +10,7 @@ namespace ProfiConfig.Commands
     public interface IToolsCommand : INotifyPropertyChanged
     {
         bool IsEnabled { get; set; }
-        string ToolTip { get; set; }
+        //string ToolTip { get; set; }
 
         void Execute();
     }

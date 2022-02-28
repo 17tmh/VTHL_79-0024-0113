@@ -32,7 +32,7 @@ namespace ProfiConfig
 
             var _toolsView = new ToolsView();
             var _toolsCommands = new IToolsCommand[]{
-                new ShowInfoViewCommand(),
+                new ShowInfoViewCommand(_infoView),
                 new OpenSerialPortCommand(),
                 new CloseSerialPortCommand(),
             };

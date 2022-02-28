@@ -9,6 +9,8 @@ namespace ProfiConfig.View
 
         event EventHandler SerialPortSelected;
 
-        void SetCommands(IToolsCommand[] toolsCommands);
+        public void ConfigShowInfoViewCommand(IToolsCommand _showInfoViewCommand);
+
+        
     }
 }

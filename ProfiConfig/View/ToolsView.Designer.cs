@@ -109,7 +109,7 @@ namespace ProfiConfig.View
             // 
             this._test02Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this._test02Button.BackColor = System.Drawing.SystemColors.ControlDark;
-            this._test02Button.Location = new System.Drawing.Point(498, 12);
+            this._test02Button.Location = new System.Drawing.Point(498, 13);
             this._test02Button.Name = "_test02Button";
             this._test02Button.Size = new System.Drawing.Size(50, 23);
             this._test02Button.TabIndex = 7;

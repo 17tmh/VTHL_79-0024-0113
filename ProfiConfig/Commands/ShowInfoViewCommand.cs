@@ -1,16 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ProfiConfig.Events;
+using ProfiConfig.View;
 
 namespace ProfiConfig.Commands
 {
     public class ShowInfoViewCommand : CommandBase
     {
-        public override void Execute()
+        private readonly IInfoView _infoView;
+
+        public ShowInfoViewCommand(IInfoView infoView)
         {
-            throw new NotImplementedException();
+            _infoView = infoView;
+            EventAggregator.Instance.Subscribe<NewStatusMessage>(x => this.IsEnabled = !this.IsEnabled);
         }
+
+        public override void Execute() => _infoView.Show();
     }
 }

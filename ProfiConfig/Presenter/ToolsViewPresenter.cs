@@ -12,7 +12,7 @@ namespace ProfiConfig.Presenter
     {
         public ToolsViewPresenter(IToolsView toolsView, IToolsCommand[] toolsCommands)
         {
-            toolsView.SetCommands(toolsCommands);
+            toolsView.ConfigShowInfoViewCommand(toolsCommands[0]);
         }
     }
 }

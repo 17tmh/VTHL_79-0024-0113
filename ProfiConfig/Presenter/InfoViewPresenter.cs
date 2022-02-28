@@ -12,7 +12,7 @@ namespace ProfiConfig.Presenter
 {
     public class InfoViewPresenter
     {
-        IInfoView _infoView;
+        private readonly IInfoView _infoView;
 
         public InfoViewPresenter(IInfoView infoView)
         {
@@ -24,14 +24,6 @@ namespace ProfiConfig.Presenter
             _infoView.SupportEmail = $"Contact: {Resources.SupportEmail}";
             _infoView.Company = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCompanyAttribute>().Company;
             _infoView.Copyright = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
-
-            EventAggregator.Instance.Subscribe<InfoViewRequestedMessage>(OnInfoViewRequested);
         }
-
-        private void OnInfoViewRequested(InfoViewRequestedMessage _)
-        {
-            _infoView.Show();
-        }
-
     }
 }

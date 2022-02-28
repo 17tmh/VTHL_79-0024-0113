@@ -38,7 +38,7 @@ namespace ProfiConfig.View
                 
             };
 
-            _infoButton.Click += (_, _) => EventAggregator.Instance.Publish(new InfoViewRequestedMessage());
+            //_infoButton.Click += (_, _) => EventAggregator.Instance.Publish(new InfoViewRequestedMessage());
 
 #if RELEASE
             _test01Button.Visible = false;
@@ -52,9 +52,11 @@ namespace ProfiConfig.View
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
         }
 
-        public void SetCommands(IToolsCommand[] toolsCommands)
+        public void ConfigShowInfoViewCommand(IToolsCommand _showInfoViewCommand)
         {
-
+            _showInfoViewCommand.PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(_showInfoViewCommand.IsEnabled, false);
+            _infoButton.Click += (_, _) => _showInfoViewCommand.Execute();
         }
+
     }
 }
