@@ -12,7 +12,7 @@ namespace ProfiConfig.Commands
         private bool _isEnabled;
         private bool? _isEnabledStorage;
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler PropertyChanged; // ...to keep the UI in sync with the properties defined here
 
         public bool IsEnabled
         {
