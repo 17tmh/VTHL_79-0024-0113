@@ -19,9 +19,6 @@ namespace ProfiConfig.Commands
             string port = (string)arg;
             try
             {
-                
-
-
                 await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<bool>(Progress));
                 EventAggregator.Instance.Publish(new StatusMessage($"Port {port} is open"));
             }

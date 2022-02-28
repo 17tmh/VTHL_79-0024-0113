@@ -32,9 +32,10 @@ namespace ProfiConfig.BusinessLogic
 
             //var mainTask = Task.Run(() => _serialPort.Open()).WithCancellation(cancellationToken);
             var mainTask = Task.Run(() => _serialPort.Open());
+            await mainTask;
             var progressTask = Task.Delay(100);
-
-            while (progressTask == await Task.WhenAny(mainTask, progressTask))
+            
+            while (progressTask == await Task.WhenAny(mainTask, progressTask))  // Achtung hierdurch keine Exception! 
             {
                 p?.Report(false);
                 progressTask = Task.Delay(200);
