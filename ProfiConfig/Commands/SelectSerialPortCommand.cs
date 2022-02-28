@@ -29,9 +29,12 @@ namespace ProfiConfig.Commands
             
         }
 
-        private void OnDataReceived(string message)
+        private void OnDataReceived(string data)
         {
-            EventAggregator.Instance.Publish(new Tps1UartDataReceivedMessage(message));
+            EventAggregator.Instance.Publish(new Tps1UartDataReceivedMessage(data.Replace("\n\r", "\r\n")));
+
+
+
         }
 
         private void Progress(bool result)
