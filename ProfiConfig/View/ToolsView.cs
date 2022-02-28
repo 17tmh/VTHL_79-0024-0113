@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Commands;
+using ProfiConfig.Events;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,6 +26,17 @@ namespace ProfiConfig.View
             //_infoButton.Click += (_, _) => new InfoView().ShowDialog();
             _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
             _serialPortComboBox.SelectedValueChanged += (_, _) => SerialPortSelected?.Invoke(this, EventArgs.Empty);
+
+            _test01Button.Click += (_, _) =>
+            {
+                EventAggregator.Instance.Publish(new NewStatusMessage("Hey1"));
+            };
+
+            _test02Button.Click += async (_, _) =>
+            {
+                await Task.Run(() => EventAggregator.Instance.Publish(new NewStatusMessage("Hey2")));
+                
+            };
 
 #if RELEASE
             _test01Button.Visible = false;
