@@ -23,27 +23,10 @@ namespace ProfiConfig.View
         {
             InitializeComponent();
 
-            //_infoButton.Click += (_, _) => new InfoView().ShowDialog();
             _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
             _serialPortComboBox.SelectedValueChanged += (_, _) => SerialPortSelected?.Invoke(this, EventArgs.Empty);
 
-            _test01Button.Click += (_, _) =>
-            {
-                EventAggregator.Instance.Publish(new NewStatusMessage("Hey1"));
-            };
-
-            _test02Button.Click += async (_, _) =>
-            {
-                await Task.Run(() => EventAggregator.Instance.Publish(new NewStatusMessage("Hey2")));
-                
-            };
-
-            //_infoButton.Click += (_, _) => EventAggregator.Instance.Publish(new InfoViewRequestedMessage());
-
-#if RELEASE
-            _test01Button.Visible = false;
-            _test02Button.Visible = false;
-#endif
+            ConfigTestButtons();
         }
 
         private void ShowComPortsInDropDown()
@@ -56,6 +39,17 @@ namespace ProfiConfig.View
         {
             _showInfoViewCommand.PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(_showInfoViewCommand.IsEnabled, false);
             _infoButton.Click += (_, _) => _showInfoViewCommand.Execute();
+        }
+
+        private void ConfigTestButtons()
+        {
+            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new TestMessage("Test01 publish sync"));
+            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new TestMessage("Test02 publish async")));
+
+#if RELEASE
+            _test01Button.Visible = false;
+            _test02Button.Visible = false;
+#endif
         }
 
     }

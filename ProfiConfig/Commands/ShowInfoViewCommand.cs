@@ -10,7 +10,7 @@ namespace ProfiConfig.Commands
         public ShowInfoViewCommand(IInfoView infoView)
         {
             _infoView = infoView;
-            EventAggregator.Instance.Subscribe<NewStatusMessage>(x => this.IsEnabled = !this.IsEnabled);
+            EventAggregator.Instance.Subscribe<StatusMessage>(x => this.IsEnabled = !this.IsEnabled);
         }
 
         public override void Execute() => _infoView.Show();
