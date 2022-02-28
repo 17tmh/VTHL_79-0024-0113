@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Properties;
+﻿using ProfiConfig.Events;
+using ProfiConfig.Properties;
 using ProfiConfig.View;
 using System;
 using System.Collections.Generic;
@@ -23,8 +24,14 @@ namespace ProfiConfig.Presenter
             _infoView.SupportEmail = $"Contact: {Resources.SupportEmail}";
             _infoView.Company = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCompanyAttribute>().Company;
             _infoView.Copyright = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
+
+            EventAggregator.Instance.Subscribe<InfoViewRequestedMessage>(OnInfoViewRequested);
         }
 
-        public void Show() => _infoView.Show();
+        private void OnInfoViewRequested(InfoViewRequestedMessage _)
+        {
+            _infoView.Show();
+        }
+
     }
 }

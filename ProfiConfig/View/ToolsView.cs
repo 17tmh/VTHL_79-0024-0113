@@ -38,6 +38,8 @@ namespace ProfiConfig.View
                 
             };
 
+            _infoButton.Click += (_, _) => EventAggregator.Instance.Publish(new InfoViewRequestedMessage());
+
 #if RELEASE
             _test01Button.Visible = false;
             _test02Button.Visible = false;
