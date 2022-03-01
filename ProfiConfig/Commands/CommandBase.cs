@@ -31,7 +31,7 @@ namespace ProfiConfig.Commands
 
         protected CommandBase()
         {
-            _isEnabled = true;
+            _isEnabled = true; // sync with designer settings!
             _isEnabledStorage = null;
         }
 
@@ -43,7 +43,7 @@ namespace ProfiConfig.Commands
             }
             else
             {
-                _isEnabledStorage = _isEnabled;
+                _isEnabledStorage = IsEnabled;
             }
         } 
 
@@ -51,7 +51,7 @@ namespace ProfiConfig.Commands
         {
             if (_isEnabledStorage.HasValue)
             {
-                _isEnabled = _isEnabledStorage.Value;
+                IsEnabled = _isEnabledStorage.Value;
             }
             else
             {
