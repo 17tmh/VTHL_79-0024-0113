@@ -15,13 +15,7 @@ namespace ProfiConfig.Presenter
         public ToolsViewPresenter(IToolsView toolsView, IToolsCommand[] toolsCommands)
         {
             _toolsView = toolsView;
-
-            _toolsView.WireInfoCommand(toolsCommands[0]);
-            _toolsView.WireSelectSerialPortCommand(toolsCommands[1]);
-            _toolsView.WireCloseSerialPortCommand(toolsCommands[2]);
-            _toolsView.WireEraseFlashCommand(toolsCommands[3]);
-            _toolsView.WireFullInitCommand(toolsCommands[4]);
-            _toolsView.WireForceStartCommand(toolsCommands[5]);
+            _toolsView.WireCommands(toolsCommands);
         }
     }
 }
