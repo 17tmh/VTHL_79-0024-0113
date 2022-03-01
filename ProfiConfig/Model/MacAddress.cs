@@ -103,9 +103,9 @@ namespace ProfiConfig.Model
 
         public static Int64 NumberOfFreeMacAddresses(MacAddress min, MacAddress max)
         {
-            if(min.IsGreaterThan(max) == true)
+            if(min.IsGreaterThan(max))
             {
-                throw new ArgumentException("min must not be greater than max");
+                return 0;
             }
             return max._asInt - min._asInt + 1;
         }
@@ -131,9 +131,13 @@ namespace ProfiConfig.Model
             if (obj == null) return 1;
             MacAddress otherMacAddress = obj as MacAddress;
             if (otherMacAddress != null)
+            {
                 return this._asInt.CompareTo(otherMacAddress._asInt);
+            }
             else
+            {
                 throw new ArgumentException("Object is not a MacAddress");
+            }
         }
 
         public override bool Equals(object obj)
@@ -143,8 +147,7 @@ namespace ProfiConfig.Model
 
         public bool Equals(MacAddress other)
         {
-            return other != null &&
-                   this._asInt == other._asInt;
+            return other != null && this._asInt == other._asInt;
         }
 
         public override int GetHashCode()

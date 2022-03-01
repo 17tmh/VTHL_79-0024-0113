@@ -90,6 +90,12 @@ namespace ProfiConfig.Tests
         {
             Assert.AreEqual(_instance1Max, _instance2Min.GetIncremented(67));
         }
+
+        [Test]
+        public void Should_return_no_FreeMacAddress()
+        {
+            Assert.AreEqual(0, MacAddress.NumberOfFreeMacAddresses(_instance1Max, _instance2Min));
+        }
     }
 
     [TestFixture]

@@ -15,28 +15,28 @@ namespace ProfiConfig.Tests
         public void Should_be_parsable01()
         {
             SerialNumber.TryParse("1234567891234567", out SerialNumber result);
-            Assert.AreEqual(1234567891234567, result.ToNumber());
+            Assert.AreEqual(1234567891234567, result.ToInt());
         }
 
         [Test]
         public void Should_be_parsable02()
         {
             SerialNumber.TryParse("0000001234567890", out SerialNumber result);
-            Assert.AreEqual(1234567890, result.ToNumber());
+            Assert.AreEqual(1234567890, result.ToInt());
         }
 
         [Test]
         public void Should_be_parsable03()
         {
             SerialNumber.TryParse("7000001234567890", out SerialNumber result);
-            Assert.AreEqual(7000001234567890, result.ToNumber());
+            Assert.AreEqual(7000001234567890, result.ToInt());
         }
 
         [Test]
         public void Should_be_parsable04()
         {
             SerialNumber.TryParse("0000000000000000", out SerialNumber result);
-            Assert.AreEqual(0, result.ToNumber());
+            Assert.AreEqual(0, result.ToInt());
         }
 
         [Test]
@@ -51,5 +51,25 @@ namespace ProfiConfig.Tests
             Assert.IsFalse(SerialNumber.TryParse("01234567891234567", out SerialNumber result));
         }
 
+    }
+
+    [TestFixture]
+    public class When_have_two_different_serials
+    {
+        [Test]
+        public void Should_compute_number_of_free_serials()
+        {
+            var low = new SerialNumber(100);
+            var high = new SerialNumber(111);
+            Assert.AreEqual(12, SerialNumber.NumberOfFreeSerialNumbers(low, high));
+        }
+
+        [Test]
+        public void Should_result_in_zero_free_serial_numbers()
+        {
+            var low = new SerialNumber(100);
+            var high = new SerialNumber(111);
+            Assert.AreEqual(0, SerialNumber.NumberOfFreeSerialNumbers(high, low));
+        }
     }
 }

@@ -37,7 +37,7 @@ namespace ProfiConfig.Model
             return new SerialNumber(_serial + increment);
         }
 
-        public Int64 ToNumber()
+        public Int64 ToInt()
         {
             return _serial;
         }
@@ -49,12 +49,11 @@ namespace ProfiConfig.Model
 
         public static Int64 NumberOfFreeSerialNumbers(SerialNumber min, SerialNumber max)
         {
-            if(min.ToNumber() > max.ToNumber())
+            if(min.ToInt() > max.ToInt())
             {
-                throw new ArgumentException("min must not be greater than max");
+                return 0;
             }
-
-            return max.ToNumber() - min.ToNumber() + 1;
+            return max.ToInt() - min.ToInt() + 1;
         }
 
         public class SerialNumberJsonConverter : JsonConverter<SerialNumber>
