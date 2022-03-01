@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using ProfiConfig.Exceptions;
 using ProfiConfig.Model;
 using System;
 using System.Collections.Generic;
@@ -12,12 +13,11 @@ namespace ProfiConfig.Tests
     public class When_have_one_ProfiConfigSettings_instance
     {
         ProfiConfigSettings _instance;
+        int numOfModules = 100;
 
-        [OneTimeSetUp]
-        public void Get_instance()
+        [SetUp]
+        public void Create_instance()
         {
-            int numOfModules = 10;
-
             MacAddress macMin = new MacAddress(0x00, 0x0E, 0xCF, 0x0F, 0x70, 0x6F);
             MacAddress macMax = macMin.GetIncremented(3 * numOfModules - 1);
             Assert.AreEqual(3 * numOfModules, MacAddress.NumberOfFreeMacAddresses(macMin, macMax));
@@ -54,5 +54,39 @@ namespace ProfiConfig.Tests
             ProfiConfigSettings another = ProfiConfigSettings.FromJson(json);
             Assert.AreEqual(another.ToJson(), json);
         }
+
+        [Test]
+        public void Should_be_valid()
+        {
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_valid_after_one_update()
+        {
+            _instance.Update(DateTimeOffset.Now);
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_valid_after_numOfModules_minus_one_updates()
+        {
+            for (int i = 0; i < numOfModules-1; i++)
+            {
+                _instance.Update(DateTimeOffset.Now);
+            }
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_invalid_after_numOfModules_updates()
+        {
+            for (int i = 0; i < numOfModules; i++)
+            {
+                _instance.Update(DateTimeOffset.Now);
+            }
+            Assert.Throws<MacAndSerialExhaustedException>(() => _instance.ValidateMacAndSerial());
+        }
+
     }
 }

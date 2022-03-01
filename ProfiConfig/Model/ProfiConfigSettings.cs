@@ -5,6 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json.Serialization;
 using System.Text.Json;
+using System.Runtime.Serialization;
+using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Model
 {
@@ -26,6 +28,10 @@ namespace ProfiConfig.Model
         public MacAddress NextFreeMacAddress { get; private set; }
         public SerialNumber NextFreeSerialNumber { get; private set; }
         public DateTimeOffset TimestampLastModified { get; private set; }
+
+        public Int64 MacLeft { get { return MacAddress.NumberOfFreeMacAddresses(NextFreeMacAddress, MacAddressMax); } }
+        public Int64 SerialLeft { get { return SerialNumber.NumberOfFreeSerialNumbers(NextFreeSerialNumber, SerialNumberMax); } }
+        public bool HasCorrectMacLeftSerialLeftRatio { get { return 3 * SerialLeft == MacLeft; } }
 
         static ProfiConfigSettings()
         {
@@ -72,5 +78,19 @@ namespace ProfiConfig.Model
             return JsonSerializer.Deserialize<ProfiConfigSettings>(json, _jsonOptions);
         }
 
+        public void ValidateMacAndSerial()
+        {
+            if(!HasCorrectMacLeftSerialLeftRatio)
+            {
+                throw new InvalidStateException("Number of free MacAddresses and number of free SerialNumbers do not match!\r\n" +
+                    "Please contact VTHL.");
+            }
+
+            if(MacLeft == 0 || SerialLeft == 0)
+            {
+                throw new MacAndSerialExhaustedException("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
+                    "Please contact VTHL.");
+            }
+        }
     }
 }
