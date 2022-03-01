@@ -14,12 +14,13 @@ namespace ProfiConfig.Commands
             _serialProvider = serialProvider;
         }
 
-        public override async void Execute()
+        public override async void Execute(object argument)
         {
+            string port = (string)argument;
             try
             {
-                await _serialProvider.OpenSerialPortAsync((string)Arg, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
-                EventAggregator.Instance.Publish(new StatusMessage($"Port {(string)Arg} is open"));
+                await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
+                EventAggregator.Instance.Publish(new StatusMessage($"Port {port} is open"));
             }
             catch (Exception ex)
             {

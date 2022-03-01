@@ -32,41 +32,37 @@ namespace ProfiConfig.View
         public void WireInfoCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _infoButton.Click += (_, _) => command.Execute();
+            _infoButton.Click += (_, _) => command.Execute(null);
         }
 
         public void WireSelectSerialPortCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _serialPortComboBox.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _serialPortComboBox.SelectedValueChanged += (_, _) =>
-            {
-                command.Arg = _serialPortComboBox.Text;
-                command.Execute();
-            };
+            _serialPortComboBox.SelectedValueChanged += (_, _) => command.Execute(_serialPortComboBox.Text);
         }
 
         public void WireCloseSerialPortCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _closeSerialButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _closeSerialButton.Click += (_, _) => command.Execute();
+            _closeSerialButton.Click += (_, _) => command.Execute(null);
         }
 
         public void WireEraseFlashCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _eraseFlashButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _eraseFlashButton.Click += (_, _) => command.Execute();
+            _eraseFlashButton.Click += (_, _) => command.Execute(null);
         }
 
         public void WireFullInitCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _fullInitButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _fullInitButton.Click += (_, _) => command.Execute();
+            _fullInitButton.Click += (_, _) => command.Execute(null);
         }
 
         public void WireForceStartCommand(IToolsCommand command)
         {
             command.PropertyChanged += (_, _) => _forceStartButton.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-            _forceStartButton.Click += (_, _) => command.Execute();
+            _forceStartButton.Click += (_, _) => command.Execute(null);
         }
 
         private void ConfigTestButtons()

@@ -27,8 +27,6 @@ namespace ProfiConfig.Commands
             }
         }
 
-        public object Arg { get; set; }
-
         protected CommandBase()
         {
             _isEnabled = true; // sync with designer settings!
@@ -59,7 +57,7 @@ namespace ProfiConfig.Commands
             }
         }
 
-        public abstract void Execute();
+        public abstract void Execute(object argument);
 
 
     }
