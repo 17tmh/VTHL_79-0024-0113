@@ -42,7 +42,7 @@ namespace ProfiConfig.View
             ((System.ComponentModel.ISupportInitialize)(this._pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // tableLayoutPanel1
+            // _tableLayoutPanel1
             // 
             this._tableLayoutPanel1.ColumnCount = 1;
             this._tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -56,7 +56,7 @@ namespace ProfiConfig.View
             this._tableLayoutPanel1.Controls.Add(this._closeButton, 0, 7);
             this._tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this._tableLayoutPanel1.Location = new System.Drawing.Point(10, 10);
-            this._tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this._tableLayoutPanel1.Name = "_tableLayoutPanel1";
             this._tableLayoutPanel1.RowCount = 8;
             this._tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this._tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
@@ -69,78 +69,78 @@ namespace ProfiConfig.View
             this._tableLayoutPanel1.Size = new System.Drawing.Size(284, 241);
             this._tableLayoutPanel1.TabIndex = 0;
             // 
-            // pictureBox1
+            // _pictureBox1
             // 
             this._pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this._pictureBox1.Image = global::ProfiConfig.Properties.Resources.voith_logo;
             this._pictureBox1.Location = new System.Drawing.Point(3, 3);
-            this._pictureBox1.Name = "pictureBox1";
+            this._pictureBox1.Name = "_pictureBox1";
             this._pictureBox1.Size = new System.Drawing.Size(278, 54);
             this._pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this._pictureBox1.TabIndex = 0;
             this._pictureBox1.TabStop = false;
             // 
-            // label1
+            // _label1
             // 
             this._label1.AutoSize = true;
             this._label1.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label1.Location = new System.Drawing.Point(3, 60);
-            this._label1.Name = "label1";
+            this._label1.Name = "_label1";
             this._label1.Size = new System.Drawing.Size(278, 25);
             this._label1.TabIndex = 1;
             this._label1.Text = "{{Product}}";
             this._label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // _label2
             // 
             this._label2.AutoSize = true;
             this._label2.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label2.Location = new System.Drawing.Point(3, 85);
-            this._label2.Name = "label2";
+            this._label2.Name = "_label2";
             this._label2.Size = new System.Drawing.Size(278, 25);
             this._label2.TabIndex = 2;
             this._label2.Text = "{{Version}}";
             this._label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label3
+            // _label3
             // 
             this._label3.AutoSize = true;
             this._label3.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label3.Location = new System.Drawing.Point(3, 110);
-            this._label3.Name = "label3";
+            this._label3.Name = "_label3";
             this._label3.Size = new System.Drawing.Size(278, 25);
             this._label3.TabIndex = 3;
             this._label3.Text = "{{HlelNumber}}";
             this._label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label4
+            // _label4
             // 
             this._label4.AutoSize = true;
             this._label4.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label4.Location = new System.Drawing.Point(3, 135);
-            this._label4.Name = "label4";
+            this._label4.Name = "_label4";
             this._label4.Size = new System.Drawing.Size(278, 25);
             this._label4.TabIndex = 4;
             this._label4.Text = "{{SupportEmail}}";
             this._label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label5
+            // _label5
             // 
             this._label5.AutoSize = true;
             this._label5.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label5.Location = new System.Drawing.Point(3, 160);
-            this._label5.Name = "label5";
+            this._label5.Name = "_label5";
             this._label5.Size = new System.Drawing.Size(278, 25);
             this._label5.TabIndex = 5;
             this._label5.Text = "{{Company}}";
             this._label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label6
+            // _label6
             // 
             this._label6.AutoSize = true;
             this._label6.Dock = System.Windows.Forms.DockStyle.Fill;
             this._label6.Location = new System.Drawing.Point(3, 185);
-            this._label6.Name = "label6";
+            this._label6.Name = "_label6";
             this._label6.Size = new System.Drawing.Size(278, 25);
             this._label6.TabIndex = 6;
             this._label6.Text = "{{Copyright}}";
@@ -149,10 +149,9 @@ namespace ProfiConfig.View
             // _closeButton
             // 
             this._closeButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._closeButton.Location = new System.Drawing.Point(60, 214);
-            this._closeButton.Margin = new System.Windows.Forms.Padding(60, 4, 60, 4);
+            this._closeButton.Location = new System.Drawing.Point(3, 213);
             this._closeButton.Name = "_closeButton";
-            this._closeButton.Size = new System.Drawing.Size(164, 23);
+            this._closeButton.Size = new System.Drawing.Size(278, 25);
             this._closeButton.TabIndex = 7;
             this._closeButton.Text = "Close";
             this._closeButton.UseVisualStyleBackColor = true;
