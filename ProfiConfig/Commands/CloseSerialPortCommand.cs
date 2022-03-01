@@ -8,7 +8,7 @@ namespace ProfiConfig.Commands
 {
     public class CloseSerialPortCommand : CommandBase
     {
-        public override void Execute(object arg)
+        public override void Execute()
         {
             throw new NotImplementedException();
         }

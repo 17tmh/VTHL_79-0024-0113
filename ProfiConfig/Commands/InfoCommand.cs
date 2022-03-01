@@ -15,6 +15,6 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialPortClosed>(x => this.IsEnabled = true);
         }
 
-        public override void Execute(object arg) => _infoViewPresenter.ShowInfoView();
+        public override void Execute() => _infoViewPresenter.ShowInfoView();
     }
 }

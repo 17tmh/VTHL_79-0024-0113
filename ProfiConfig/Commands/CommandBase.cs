@@ -27,6 +27,8 @@ namespace ProfiConfig.Commands
             }
         }
 
+        public object Arg { get; set; }
+
         protected CommandBase()
         {
             _isEnabled = true;
@@ -57,7 +59,7 @@ namespace ProfiConfig.Commands
             }
         }
 
-        public abstract void Execute(object arg);
+        public abstract void Execute();
 
 
     }
