@@ -14,6 +14,8 @@ namespace ProfiConfig.Presenter
         public MainViewPresenter(IMainView mainView)
         {
             _mainView = mainView;
+
+            new SessionView().ShowDialog();
         }
     }
 }
