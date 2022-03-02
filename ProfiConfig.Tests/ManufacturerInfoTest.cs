@@ -12,7 +12,7 @@ namespace ProfiConfig.Tests
         public void Should_be_parsable_1()
         {
             string input = "Manufacturer0001 (m1)";
-            Manufacturer.TryParse(input, out Manufacturer result);
+            ManufacturerInfo.TryParse(input, out ManufacturerInfo result);
             Assert.AreEqual(input, result.ToString());
         }
 
@@ -20,28 +20,28 @@ namespace ProfiConfig.Tests
         public void Should_not_be_parsable_1()
         {
             string input = "Manufacturer0001(m1)";
-            Assert.IsFalse(Manufacturer.TryParse(input, out Manufacturer result));
+            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
         }
 
         [Test]
         public void Should_not_be_parsable_2()
         {
             string input = "Manufacturer0001(m1)";
-            Assert.IsFalse(Manufacturer.TryParse(input, out Manufacturer result));
+            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
         }
 
         [Test]
         public void Should_not_be_parsable_3()
         {
             string input = " Manufacturer0001 (m1)";
-            Assert.IsFalse(Manufacturer.TryParse(input, out Manufacturer result));
+            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
         }
 
         [Test]
         public void Should_not_be_parsable_4()
         {
             string input = "Manufacturer0001 (m1) ";
-            Assert.IsFalse(Manufacturer.TryParse(input, out Manufacturer result));
+            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
         }
     }
 }
