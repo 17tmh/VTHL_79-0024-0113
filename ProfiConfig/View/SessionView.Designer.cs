@@ -61,7 +61,7 @@ namespace ProfiConfig.View
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(314, 153);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(334, 171);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // label1
@@ -76,7 +76,7 @@ namespace ProfiConfig.View
             // 
             // label2
             // 
-            this.label2.Location = new System.Drawing.Point(13, 43);
+            this.label2.Location = new System.Drawing.Point(13, 47);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(93, 23);
             this.label2.TabIndex = 1;
@@ -85,7 +85,7 @@ namespace ProfiConfig.View
             // 
             // label3
             // 
-            this.label3.Location = new System.Drawing.Point(13, 76);
+            this.label3.Location = new System.Drawing.Point(13, 84);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(51, 23);
             this.label3.TabIndex = 2;
@@ -95,10 +95,10 @@ namespace ProfiConfig.View
             // _orderIdTextBox
             // 
             this._orderIdTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._orderIdTextBox.Location = new System.Drawing.Point(160, 76);
+            this._orderIdTextBox.Location = new System.Drawing.Point(170, 84);
             this._orderIdTextBox.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._orderIdTextBox.Name = "_orderIdTextBox";
-            this._orderIdTextBox.Size = new System.Drawing.Size(141, 23);
+            this._orderIdTextBox.Size = new System.Drawing.Size(151, 23);
             this._orderIdTextBox.TabIndex = 3;
             this._orderIdTextBox.Text = "Order Id";
             // 
@@ -106,20 +106,20 @@ namespace ProfiConfig.View
             // 
             this._manufacturerIdComboBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this._manufacturerIdComboBox.FormattingEnabled = true;
-            this._manufacturerIdComboBox.Location = new System.Drawing.Point(160, 43);
+            this._manufacturerIdComboBox.Location = new System.Drawing.Point(170, 47);
             this._manufacturerIdComboBox.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._manufacturerIdComboBox.Name = "_manufacturerIdComboBox";
-            this._manufacturerIdComboBox.Size = new System.Drawing.Size(141, 23);
+            this._manufacturerIdComboBox.Size = new System.Drawing.Size(151, 23);
             this._manufacturerIdComboBox.TabIndex = 4;
             this._manufacturerIdComboBox.Text = "Select from DropDown";
             // 
             // _quitButton
             // 
             this._quitButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._quitButton.Location = new System.Drawing.Point(13, 109);
+            this._quitButton.Location = new System.Drawing.Point(13, 121);
             this._quitButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._quitButton.Name = "_quitButton";
-            this._quitButton.Size = new System.Drawing.Size(141, 34);
+            this._quitButton.Size = new System.Drawing.Size(151, 40);
             this._quitButton.TabIndex = 5;
             this._quitButton.Text = "Quit";
             this._quitButton.UseVisualStyleBackColor = true;
@@ -127,10 +127,10 @@ namespace ProfiConfig.View
             // _continueButton
             // 
             this._continueButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._continueButton.Location = new System.Drawing.Point(160, 109);
+            this._continueButton.Location = new System.Drawing.Point(170, 121);
             this._continueButton.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._continueButton.Name = "_continueButton";
-            this._continueButton.Size = new System.Drawing.Size(141, 34);
+            this._continueButton.Size = new System.Drawing.Size(151, 40);
             this._continueButton.TabIndex = 6;
             this._continueButton.Text = "Continue";
             this._continueButton.UseVisualStyleBackColor = true;
@@ -140,7 +140,7 @@ namespace ProfiConfig.View
             this.AcceptButton = this._continueButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(314, 153);
+            this.ClientSize = new System.Drawing.Size(334, 171);
             this.ControlBox = false;
             this.Controls.Add(this.tableLayoutPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
