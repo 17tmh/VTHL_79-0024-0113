@@ -67,7 +67,7 @@ namespace ProfiConfig.Model
             return this.ToString().GetHashCode();
         }
 
-        public class ManufacturerJsonConverter : JsonConverter<ManufacturerInfo>
+        public class ManufacturerInfoJsonConverter : JsonConverter<ManufacturerInfo>
         {
             public override ManufacturerInfo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
             {

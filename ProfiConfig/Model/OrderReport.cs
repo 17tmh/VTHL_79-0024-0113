@@ -15,7 +15,7 @@ namespace ProfiConfig.Model
 
         public DateTimeOffset TimestampCreated { get; private set; }
         public DateTimeOffset TimestampLastModified { get; private set; }
-        public string ManufacturerId { get; private set; }
+        public ManufacturerInfo Manufacturer { get; private set; }
         public int OrderId { get; private set; }
         public List<ModuleReport> Modules { get; private set; }
 
@@ -23,15 +23,19 @@ namespace ProfiConfig.Model
         {
             _jsonOptions = new JsonSerializerOptions();
             _jsonOptions.WriteIndented = true;
+            _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
-          
 
         [JsonConstructor]
-        public OrderReport(DateTimeOffset timestampCreated, DateTimeOffset timestampLastModified, string manufacturerId, int orderId, List<ModuleReport> modules)
+        public OrderReport(DateTimeOffset timestampCreated,
+                           DateTimeOffset timestampLastModified,
+                           ManufacturerInfo manufacturer,
+                           int orderId,
+                           List<ModuleReport> modules)
         {
             TimestampCreated = timestampCreated;
             TimestampLastModified = timestampLastModified;
-            ManufacturerId = manufacturerId;
+            Manufacturer = manufacturer;
             OrderId = orderId;
             Modules = modules;
         }
@@ -40,7 +44,7 @@ namespace ProfiConfig.Model
         {
             TimestampLastModified = newReport.TimestampInit;
             Modules.Add(newReport);
-            Debug.Assert(ManufacturerId == newReport.ManufacturerId);
+            Debug.Assert(Manufacturer == newReport.Manufacturer);
         }
 
         public string ToJson()

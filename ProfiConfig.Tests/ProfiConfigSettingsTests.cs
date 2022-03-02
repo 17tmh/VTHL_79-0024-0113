@@ -19,7 +19,7 @@ namespace ProfiConfig.Tests
             _instance = new ModuleReport(
                 "ProductName",
                 "12345.6789",
-                "ManuId",
+                new ManufacturerInfo("BestManufacturerEver", "BME"),
                 12345,
                 "V1.2.3",
                 new ProfinetVendorIdDeviceId(1),

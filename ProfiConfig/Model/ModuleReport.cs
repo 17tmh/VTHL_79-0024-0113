@@ -9,7 +9,7 @@ namespace ProfiConfig.Model
 
         public string HardwareName { get; private set; }
         public string HardwareSapNumber { get; private set; }
-        public string ManufacturerId { get; private set; }
+        public ManufacturerInfo Manufacturer { get; private set; }
         public int OrderId { get; private set; }
         public string Tps1ToolkitVersion { get; private set; }
         public ProfinetVendorIdDeviceId ProfinetVendorId { get; private set; }
@@ -28,11 +28,12 @@ namespace ProfiConfig.Model
             _jsonOptions.Converters.Add(new MacAddress.MacAddressJsonConverter());
             _jsonOptions.Converters.Add(new SerialNumber.SerialNumberJsonConverter());
             _jsonOptions.Converters.Add(new ProfinetVendorIdDeviceId.ProfinetVendorIdDeviceIdJsonConverter());
+            _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 
         public ModuleReport(string hardwareName,
                             string hardwareSapNumber,
-                            string manufacturerId,
+                            ManufacturerInfo manufacturer,
                             int orderId,
                             string tps1ToolkitVersion,
                             ProfinetVendorIdDeviceId profinetVendorId,
@@ -46,7 +47,7 @@ namespace ProfiConfig.Model
         {
             HardwareName = hardwareName;
             HardwareSapNumber = hardwareSapNumber;
-            ManufacturerId = manufacturerId;
+            Manufacturer = manufacturer;
             OrderId = orderId;
             Tps1ToolkitVersion = tps1ToolkitVersion;
             ProfinetVendorId = profinetVendorId;
