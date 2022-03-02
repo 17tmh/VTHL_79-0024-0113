@@ -15,6 +15,7 @@ namespace ProfiConfig.Model
         private static readonly JsonSerializerOptions _jsonOptions;
 
         public string PathToFsprogExe { get; private set; }
+        public ManufacturerInfo Manufacturer { get; private set; }
         public MacAddress MacAddressMin { get; private set; }
         public MacAddress MacAddressMax { get; private set; }
         public SerialNumber SerialNumberMin { get; private set; }
@@ -33,10 +34,11 @@ namespace ProfiConfig.Model
             _jsonOptions.WriteIndented = true;
             _jsonOptions.Converters.Add(new MacAddress.MacAddressJsonConverter());
             _jsonOptions.Converters.Add(new SerialNumber.SerialNumberJsonConverter());
+            _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 
-        [JsonConstructor]
         public ProfiConfigSettings(string pathToFsprogExe,
+                                   ManufacturerInfo manufacturer,
                                    MacAddress macAddressMin,
                                    MacAddress macAddressMax,
                                    SerialNumber serialNumberMin,
@@ -46,6 +48,7 @@ namespace ProfiConfig.Model
                                    DateTimeOffset timestampLastModified)
         {
             PathToFsprogExe = pathToFsprogExe;
+            Manufacturer = manufacturer;
             MacAddressMin = macAddressMin;
             MacAddressMax = macAddressMax;
             SerialNumberMin = serialNumberMin;

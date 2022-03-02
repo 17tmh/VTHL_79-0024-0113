@@ -10,12 +10,12 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
-    public class ManufacturerInfo : IManufacturer
+    public class ManufacturerInfo
     {
         public static readonly Regex ManufacturerPattern;
 
-        public static readonly IManufacturer Manufacturer_Rossmanith;
-        public static readonly IManufacturer Manufacturer_Innotech;
+        public static readonly ManufacturerInfo Manufacturer_Rossmanith;
+        public static readonly ManufacturerInfo Manufacturer_Innotech;
 
         public string FullName { get; private set; }
         public string VthlShortName { get; private set; }

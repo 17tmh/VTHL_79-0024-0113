@@ -1,35 +1,36 @@
 ﻿using NUnit.Framework;
+using ProfiConfig.Exceptions;
 using ProfiConfig.Model;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Tests
 {
     [TestFixture]
-    public class When_have_one_ModuleReport_instance
+    public class When_have_one_ProfiConfigSettings_instance
     {
-        ModuleReport _instance;
+        ProfiConfigSettings _instance;
+        int numOfModules = 100;
 
-        [OneTimeSetUp]
-        public void Get_instance()
+        [SetUp]
+        public void Create_instance()
         {
-            _instance = new ModuleReport(
-                "ProductName",
-                "12345.6789",
-                new ManufacturerInfo("BestManufacturerEver", "BME"),
-                12345,
-                "V1.2.3",
-                new ProfinetVendorIdDeviceId(1),
-                new ProfinetVendorIdDeviceId(2),
-                "asdf.xml",
-                DateTime.Now,
-                new SerialNumber(123),
-                new MacAddress(1, 2, 3, 4, 5, 6),
-                new MacAddress(1, 2, 3, 4, 5, 7),
-                new MacAddress(1, 2, 3, 4, 5, 8)
+            MacAddress macMin = new MacAddress(0x00, 0x0E, 0xCF, 0x0F, 0x70, 0x6F);
+            MacAddress macMax = macMin.GetIncremented(3 * numOfModules - 1);
+            Assert.AreEqual(3 * numOfModules, MacAddress.NumberOfFreeMacAddresses(macMin, macMax));
+
+            SerialNumber serialMin = new SerialNumber(105);
+            SerialNumber serialMax = serialMin.GetIncremented(numOfModules - 1);
+
+            _instance = new ProfiConfigSettings(
+                @"c:\Program Files (x86)\Phoenix Contact Software\TPS Configurator\FS_PROG\FS_PROG.exe",
+                ManufacturerInfo.Manufacturer_Innotech,
+                macMin,
+                macMax,
+                serialMin,
+                serialMax,
+                macMin,
+                serialMin,
+                DateTimeOffset.Now
                 );
         }
 
@@ -47,8 +48,42 @@ namespace ProfiConfig.Tests
         public void Should_be_Json_deserializable_after_serialization()
         {
             string json = _instance.ToJson();
-            ModuleReport another = ModuleReport.FromJson(json);
+            ProfiConfigSettings another = ProfiConfigSettings.FromJson(json);
             Assert.AreEqual(another.ToJson(), json);
         }
+
+        [Test]
+        public void Should_be_valid()
+        {
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_valid_after_one_update()
+        {
+            _instance.Update(DateTimeOffset.Now);
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_valid_after_numOfModules_minus_one_updates()
+        {
+            for (int i = 0; i < numOfModules - 1; i++)
+            {
+                _instance.Update(DateTimeOffset.Now);
+            }
+            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+        }
+
+        [Test]
+        public void Should_be_invalid_after_numOfModules_updates()
+        {
+            for (int i = 0; i < numOfModules; i++)
+            {
+                _instance.Update(DateTimeOffset.Now);
+            }
+            Assert.Throws<MacAndSerialExhaustedException>(() => _instance.ValidateMacAndSerial());
+        }
+
     }
 }
