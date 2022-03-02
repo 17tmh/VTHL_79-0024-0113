@@ -10,12 +10,6 @@ using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Model
 {
-    public enum Manufacturer
-    {
-        Innotech,
-        Rossmanith
-    }
-
     public class ProfiConfigSettings
     {
         private static readonly JsonSerializerOptions _jsonOptions;
