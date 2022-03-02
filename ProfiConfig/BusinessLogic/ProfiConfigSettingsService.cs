@@ -4,7 +4,7 @@ using System.IO;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class ProfiConfigSettingsService
+    public class ProfiConfigSettingsService : IProfiConfigSettingsService
     {
         ProfiConfigSettings _profiConfigSettings;
 

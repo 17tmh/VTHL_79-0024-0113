@@ -35,6 +35,11 @@ namespace ProfiConfig
             var _infoViewPresenter = new InfoViewPresenter(_infoView);
 
             var _serialProvider = new SerialProvider();
+            var _reportingService = new ReportingService();
+            var _tps1BootLoaderService = new Tps1BootLoaderService();
+            var _tps1ConfigService = new Tps1ConfigService();
+            var _tps1UpdaterService = new Tps1UpdaterService();
+            var _profiConfigSettingsService = new ProfiConfigSettingsService();
 
             var _toolsCommands = new IToolsCommand[]{
                 new InfoCommand(_infoView),

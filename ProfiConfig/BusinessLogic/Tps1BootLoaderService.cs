@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class Tps1BootLoaderService
+    public class Tps1BootLoaderService : ITps1BootLoaderService
     {
         private string _tps1EraseFlashFilePath;
         private string _tps1StarterFilePath;

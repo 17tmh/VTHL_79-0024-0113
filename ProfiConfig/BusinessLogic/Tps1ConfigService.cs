@@ -10,7 +10,7 @@ using ProfiConfig.Properties;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class Tps1ConfigService
+    public class Tps1ConfigService : ITps1ConfigService
     {
         private IProfinetDevice _profinetDevice;
         private string _configXmlFilePath;

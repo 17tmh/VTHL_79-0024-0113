@@ -8,14 +8,16 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class ReportingService
+    public class ReportingService : IReportingService
     {
         public ReportingService()
         {
-            if(!Directory.Exists(Resources.ReportsDirectoryPath))
+            if (!Directory.Exists(Resources.ReportsDirectoryPath))
             {
                 Directory.CreateDirectory(Resources.ReportsDirectoryPath);
             }
         }
+
+ 
     }
 }

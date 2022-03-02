@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class Tps1UpdaterService
+    public class Tps1UpdaterService : ITps1UpdaterService
     {
         enum LoadSelector
         {
@@ -32,7 +32,7 @@ namespace ProfiConfig.BusinessLogic
             _updaterImageFilePath = Resources.ConfigDataDirectoryPath + @"\" + _profinetDevice.UpdaterImageFile;
             _targetImageFilePath = Resources.ConfigDataDirectoryPath + @"\" + _profinetDevice.TargetImageFile;
 
-            if(File.Exists(_tps1UpdaterControlFilePath))
+            if (File.Exists(_tps1UpdaterControlFilePath))
             {
                 File.Delete(_tps1UpdaterControlFilePath);
             }
