@@ -61,11 +61,38 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .\\configdata.
+        /// </summary>
+        internal static string ConfigDataDirectoryPath {
+            get {
+                return ResourceManager.GetString("ConfigDataDirectoryPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 79-0024-0113.
         /// </summary>
         internal static string HlelNumber {
             get {
                 return ResourceManager.GetString("HlelNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .\\ProfiConfigSettings.json.
+        /// </summary>
+        internal static string ProfiConfigSettingsFilePath {
+            get {
+                return ResourceManager.GetString("ProfiConfigSettingsFilePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .\\reports.
+        /// </summary>
+        internal static string ReportsDirectoryPath {
+            get {
+                return ResourceManager.GetString("ReportsDirectoryPath", resourceCulture);
             }
         }
         

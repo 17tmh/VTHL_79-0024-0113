@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class Tps1StarterService
+    class Tps1UpdaterService
     {
     }
 }

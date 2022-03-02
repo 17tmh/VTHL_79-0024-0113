@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.BusinessLogic
 {
-    public class Tps1EraseFlashService
+    public class Tps1BootLoaderService
     {
     }
 }
