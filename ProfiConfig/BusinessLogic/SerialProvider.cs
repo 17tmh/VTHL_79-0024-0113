@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Utils;
+﻿using ProfiConfig.Events;
+using ProfiConfig.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -54,11 +55,15 @@ namespace ProfiConfig.BusinessLogic
             {
                 _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
             }
+            EventAggregator.Instance.Publish(new SerialPortOpened());
         }
 
-        public void DisposeSerialPort()
+        public void CloseSerialPort()
         {
+            _serialPort?.Close();
             _serialPort?.Dispose();
+            _serialPort = null;
+            EventAggregator.Instance.Publish(new SerialPortClosed());
         }
 
         public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)

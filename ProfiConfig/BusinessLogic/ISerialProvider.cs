@@ -7,7 +7,7 @@ namespace ProfiConfig.BusinessLogic
 {
     public interface ISerialProvider
     {
-        void DisposeSerialPort();
+        void CloseSerialPort();
         Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
         Task OpenSerialPortAsync(string port, CancellationToken cancellationToken, Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p);
         Task PerformMotorolaSrecFileDownload(CancellationToken cancellationToken);

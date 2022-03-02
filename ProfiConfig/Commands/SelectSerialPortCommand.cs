@@ -12,15 +12,21 @@ namespace ProfiConfig.Commands
         public SelectSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
+            EventAggregator.Instance.Subscribe<SerialPortOpened>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<SerialPortClosed>(_ => IsEnabled = true);
         }
 
         public override async void Execute(object argument)
         {
+            if(!IsEnabled)
+            {
+                throw new InvalidOperationException("Calling Execute should not be possible");
+            }
+
             string port = (string)argument;
             try
             {
                 await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
-                EventAggregator.Instance.Publish(new StatusMessage($"Port {port} is open"));
             }
             catch (Exception ex)
             {

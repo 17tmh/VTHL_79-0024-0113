@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ProfiConfig.BusinessLogic;
+using ProfiConfig.Events;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,9 +10,18 @@ namespace ProfiConfig.Commands
 {
     public class CloseSerialPortCommand : CommandBase
     {
+        private ISerialProvider _serialProvider;
+
+        public CloseSerialPortCommand(ISerialProvider serialProvider)
+        {
+            _serialProvider = serialProvider;
+            EventAggregator.Instance.Subscribe<SerialPortOpened>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<SerialPortClosed>(_ => IsEnabled = false);
+        }
+
         public override void Execute(object argument)
         {
-            throw new NotImplementedException();
+            _serialProvider.CloseSerialPort();
         }
     }
 }
