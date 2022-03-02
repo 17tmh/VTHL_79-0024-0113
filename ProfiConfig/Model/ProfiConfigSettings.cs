@@ -75,6 +75,19 @@ namespace ProfiConfig.Model
             return JsonSerializer.Deserialize<ProfiConfigSettings>(json, _jsonOptions);
         }
 
+        public void ValidateManufacturer()
+        {
+            foreach (var item in ManufacturerInfo.Manufacturers)
+            {
+                if(item == Manufacturer)
+                {
+                    return;
+                }
+            }
+            throw new InvalidStateException("Invalid manufacturer found!\r\n" + 
+                "Please contact VTHL.");
+        }
+
         public void ValidateMacAndSerial()
         {
             if(!HasCorrectMacLeftSerialLeftRatio)

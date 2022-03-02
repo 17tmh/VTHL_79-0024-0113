@@ -85,5 +85,11 @@ namespace ProfiConfig.Tests
             Assert.Throws<MacAndSerialExhaustedException>(() => _instance.ValidateMacAndSerial());
         }
 
+        [Test]
+        public void Should_contain_valid_manufacturer()
+        {
+            Assert.DoesNotThrow(() => _instance.ValidateManufacturer());
+        }
+
     }
 }

@@ -16,6 +16,7 @@ namespace ProfiConfig.Model
 
         public static readonly ManufacturerInfo Manufacturer_Rossmanith;
         public static readonly ManufacturerInfo Manufacturer_Innotech;
+        public static readonly List<ManufacturerInfo> Manufacturers;
 
         public string FullName { get; private set; }
         public string VthlShortName { get; private set; }
@@ -26,6 +27,9 @@ namespace ProfiConfig.Model
 
             Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
             Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
+            Manufacturers = new List<ManufacturerInfo>();
+            Manufacturers.Add(Manufacturer_Rossmanith);
+            Manufacturers.Add(Manufacturer_Innotech);
         }
 
         public ManufacturerInfo(string fullName, string vthlShortName)
