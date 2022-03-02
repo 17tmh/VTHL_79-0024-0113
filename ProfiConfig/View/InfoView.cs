@@ -15,12 +15,12 @@ namespace ProfiConfig.View
 {
     public partial class InfoView : Form, IInfoView
     {
-        public string Product { get { return _label1.Text; } set { _label1.Text = value; } }
-        public string Version { get { return _label2.Text; } set { _label2.Text = value; } }
-        public string HlelNumber { get { return _label3.Text; } set { _label3.Text = value; } }
-        public string SupportEmail { get { return _label4.Text; } set { _label4.Text = value; } }
-        public string Company { get { return _label5.Text; } set { _label5.Text = value; } }
-        public string Copyright { get { return _label6.Text; } set { _label6.Text = value; } }
+        public string Product { set { _label1.Text = value; } }
+        public string Version { set { _label2.Text = value; } }
+        public string HlelNumber { set { _label3.Text = value; } }
+        public string SupportEmail { set { _label4.Text = value; } }
+        public string Company { set { _label5.Text = value; } }
+        public string Copyright { set { _label6.Text = value; } }
 
         public InfoView()
         {

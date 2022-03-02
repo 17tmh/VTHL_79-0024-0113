@@ -8,12 +8,12 @@ namespace ProfiConfig.View
 {
     public interface IInfoView
     {
-        public string Product { get; set; }
-        public string Version { get; set; }
-        public string HlelNumber { get; set; }
-        public string SupportEmail { get; set; }
-        public string Company { get; set; }
-        public string Copyright { get; set; }
+        public string Product { set; }
+        public string Version { set; }
+        public string HlelNumber { set; }
+        public string SupportEmail { set; }
+        public string Company { set; }
+        public string Copyright { set; }
 
         public void Show();
     }

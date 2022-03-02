@@ -77,8 +77,8 @@ namespace ProfiConfig.View
 
         private void ConfigTestButtons()
         {
-            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new TestMessage("Test01 publish sync"));
-            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new TestMessage("Test02 publish async")));
+            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new TestMessageEvent("Test01 publish sync"));
+            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new TestMessageEvent("Test02 publish async")));
 
 #if RELEASE
             _test01Button.Visible = false;

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Events
 {
-    public class SerialPortClosed : IApplicationEvent
+    public class SerialPortClosedEvent : IApplicationEvent
     {
     }
 }

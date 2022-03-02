@@ -1,20 +1,17 @@
 ﻿using ProfiConfig.Events;
-using ProfiConfig.Presenter;
+using ProfiConfig.View;
 
 namespace ProfiConfig.Commands
 {
     public class InfoCommand : CommandBase
     {
-        private readonly IInfoViewPresenter _infoViewPresenter;
+        private readonly IInfoView _infoView;
 
-        public InfoCommand(IInfoViewPresenter infoViewPresenter)
+        public InfoCommand(IInfoView infoView)
         {
-            _infoViewPresenter = infoViewPresenter;
-
-            EventAggregator.Instance.Subscribe<SerialPortOpened>(x => this.IsEnabled = false);
-            EventAggregator.Instance.Subscribe<SerialPortClosed>(x => this.IsEnabled = true);
+            _infoView = infoView;
         }
 
-        public override void Execute(object _) => _infoViewPresenter.ShowInfoView();
+        public override void Execute(object _) => _infoView.Show();
     }
 }

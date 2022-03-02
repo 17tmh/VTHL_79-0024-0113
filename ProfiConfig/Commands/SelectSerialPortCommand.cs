@@ -12,8 +12,8 @@ namespace ProfiConfig.Commands
         public SelectSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
-            EventAggregator.Instance.Subscribe<SerialPortOpened>(_ => IsEnabled = false);
-            EventAggregator.Instance.Subscribe<SerialPortClosed>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = true);
         }
 
         public override async void Execute(object argument)
@@ -30,19 +30,19 @@ namespace ProfiConfig.Commands
             }
             catch (Exception ex)
             {
-                EventAggregator.Instance.Publish(new StatusMessage(ex.Message));
+                EventAggregator.Instance.Publish(new StatusMessageEvent(ex.Message));
             }
             
         }
 
         private void OnDataReceived(string data)
         {
-            EventAggregator.Instance.Publish(new Tps1UartDataReceivedMessage(data.Replace("\n\r", "\r\n")));
+            EventAggregator.Instance.Publish(new Tps1UartDataReceivedEvent(data.Replace("\n\r", "\r\n")));
         }
 
         private void Progress(object _)
         {
-            EventAggregator.Instance.Publish(new StatusMessage("wait..."));
+            EventAggregator.Instance.Publish(new StatusMessageEvent("wait..."));
         }
     }
 }

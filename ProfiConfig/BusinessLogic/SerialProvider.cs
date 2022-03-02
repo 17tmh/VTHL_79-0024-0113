@@ -55,7 +55,7 @@ namespace ProfiConfig.BusinessLogic
             {
                 _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
             }
-            EventAggregator.Instance.Publish(new SerialPortOpened());
+            EventAggregator.Instance.Publish(new SerialPortOpenedEvent());
         }
 
         public void CloseSerialPort()
@@ -63,7 +63,7 @@ namespace ProfiConfig.BusinessLogic
             _serialPort?.Close();
             _serialPort?.Dispose();
             _serialPort = null;
-            EventAggregator.Instance.Publish(new SerialPortClosed());
+            EventAggregator.Instance.Publish(new SerialPortClosedEvent());
         }
 
         public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)

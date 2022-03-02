@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Events
 {
-    public class StatusMessage : IApplicationEvent
+    public class TestMessageEvent : IApplicationEvent
     {
         public string StatusText { get; private set; }
         public bool AddNewLine { get; private set; }
 
-        public StatusMessage(string statusText, bool addNewLine = true)
+        public TestMessageEvent(string statusText, bool addNewLine = true)
         {
             StatusText = statusText;
             AddNewLine = addNewLine;
