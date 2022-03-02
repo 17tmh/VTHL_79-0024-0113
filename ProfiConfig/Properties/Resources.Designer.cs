@@ -106,6 +106,42 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 192.168.16.227.
+        /// </summary>
+        internal static string Tps1ConfiguratorDestinationIp {
+            get {
+                return ResourceManager.GetString("Tps1ConfiguratorDestinationIp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 192.168.16.1.
+        /// </summary>
+        internal static string Tps1ConfiguratorSourceIp {
+            get {
+                return ResourceManager.GetString("Tps1ConfiguratorSourceIp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TPS_Erase_Flash.s.
+        /// </summary>
+        internal static string Tps1EraseFlashFile {
+            get {
+                return ResourceManager.GetString("Tps1EraseFlashFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TPS_Starter.s.
+        /// </summary>
+        internal static string Tps1StarterFile {
+            get {
+                return ResourceManager.GetString("Tps1StarterFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap voith_logo {

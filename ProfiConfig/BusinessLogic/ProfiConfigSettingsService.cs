@@ -8,13 +8,16 @@ namespace ProfiConfig.BusinessLogic
     {
         ProfiConfigSettings _profiConfigSettings;
 
-        public void ReadSettings()
+        public void LoadSettings()
         {
             _profiConfigSettings = ProfiConfigSettings.FromJson(File.ReadAllText(Resources.ConfigDataDirectoryPath));
         }
 
         public void ValidateSettings()
         {
+#if RELEASE
+            _profiConfigSettings.ValidateFsprogExePath();
+#endif
             _profiConfigSettings.ValidateManufacturer();
             _profiConfigSettings.ValidateMacAndSerial();
         }

@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json;
 using System.Runtime.Serialization;
 using ProfiConfig.Exceptions;
+using System.IO;
 
 namespace ProfiConfig.Model
 {
@@ -14,7 +15,7 @@ namespace ProfiConfig.Model
     {
         private static readonly JsonSerializerOptions _jsonOptions;
 
-        public string PathToFsprogExe { get; private set; }
+        public string FsprogExePath { get; private set; }
         public ManufacturerInfo Manufacturer { get; private set; }
         public MacAddress MacAddressMin { get; private set; }
         public MacAddress MacAddressMax { get; private set; }
@@ -37,7 +38,7 @@ namespace ProfiConfig.Model
             _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 
-        public ProfiConfigSettings(string pathToFsprogExe,
+        public ProfiConfigSettings(string fsprogExePath,
                                    ManufacturerInfo manufacturer,
                                    MacAddress macAddressMin,
                                    MacAddress macAddressMax,
@@ -47,7 +48,7 @@ namespace ProfiConfig.Model
                                    SerialNumber nextFreeSerialNumber,
                                    DateTimeOffset timestampLastModified)
         {
-            PathToFsprogExe = pathToFsprogExe;
+            FsprogExePath = fsprogExePath;
             Manufacturer = manufacturer;
             MacAddressMin = macAddressMin;
             MacAddressMax = macAddressMax;
@@ -101,6 +102,13 @@ namespace ProfiConfig.Model
                 throw new MacAndSerialExhaustedException("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
                     "Please contact VTHL.");
             }
+        }
+
+        public void ValidateFsprogExePath()
+        {
+            if (!File.Exists(FsprogExePath))
+                throw new FileNotFoundException($"File not found: {FsprogExePath}\r\n" +
+                    "Please check your setup!");
         }
     }
 }
