@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
     public class Manufacturer : IManufacturer
     {
-        public const string RegExExpression = @"^.+\(.+\)$";
+        public static readonly Regex ManufacturerPattern;
 
         public static readonly IManufacturer Manufacturer_Rossmanith;
         public static readonly IManufacturer Manufacturer_Innotech;
@@ -20,6 +22,8 @@ namespace ProfiConfig.Model
 
         static Manufacturer()
         {
+            ManufacturerPattern = new Regex(@"^(\w+) \((\w+)\)$");
+
             Manufacturer_Rossmanith = new Manufacturer("Rossmanith", "1EA");
             Manufacturer_Innotech = new Manufacturer("Innotech", "1UB");
         }
@@ -32,8 +36,15 @@ namespace ProfiConfig.Model
 
         public static bool TryParse(string input, out Manufacturer result)
         {
+            Match match = ManufacturerPattern.Match(input);
+            if(match.Success && match.Value == input && match.Groups.Count == 3)
+            {
+                result = new Manufacturer(match.Groups[1].ToString(), match.Groups[2].ToString());
+                return true;
+            }
+
             result = null;
-            return true;
+            return false;
         }
 
         public override string ToString()
