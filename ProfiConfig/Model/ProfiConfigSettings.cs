@@ -87,8 +87,8 @@ namespace ProfiConfig.Model
         {
             if(ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
             {
-                throw new InvalidStateException("Invalid manufacturer found!\r\n" +
-                                "Please contact VTHL.");
+                throw new InvalidStateException($"Invalid manufacturer found!\r\n" +
+                                                $"Please contact VTHL.");
             }
         }
 
@@ -96,8 +96,8 @@ namespace ProfiConfig.Model
         {
             if(!HasCorrectMacLeftSerialLeftRatio)
             {
-                throw new InvalidStateException("Number of free MacAddresses and number of free SerialNumbers do not match!\r\n" +
-                                                "Please contact VTHL.");
+                throw new InvalidStateException($"Number of free MacAddresses and number of free SerialNumbers do not match!\r\n" +
+                                                $"Please contact VTHL.");
             }
         }
 
@@ -106,7 +106,7 @@ namespace ProfiConfig.Model
             if (!File.Exists(FsprogExePath))
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{FsprogExePath}\r\n" +
-                                                "Please check your setup!");
+                                                $"Please check your setup!");
         }
     }
 }
