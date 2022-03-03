@@ -13,20 +13,15 @@ namespace ProfiConfig.Provider
     public class SerialProvider : ISerialProvider
     {
         const int Tps1Baudrate = 115200;
+        static private int _circularByteBufferSize = 20;
+        static private string onlyDots = new string('.', _circularByteBufferSize);
 
         private SerialPort _serialPort;
         private CircularByteBuffer _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
-        static private int _circularByteBufferSize = 20;
-        static private string onlyDots = new string('.', _circularByteBufferSize);
 
         public async Task OpenSerialPortAsync(string port, CancellationToken cancellationToken,
             Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p)
         {
-            if(_serialPort != null && _serialPort.IsOpen)
-            {
-                throw new Exception("Applicatin already has an open port. Close it first.");
-            }
-
             _circularByteBuffer.Reset();
             _serialPort = new SerialPort(port, Tps1Baudrate);
 

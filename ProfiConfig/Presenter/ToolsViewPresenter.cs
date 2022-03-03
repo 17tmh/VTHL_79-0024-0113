@@ -10,12 +10,44 @@ namespace ProfiConfig.Presenter
 {
     public class ToolsViewPresenter
     {
-        //private readonly IToolsView _toolsView;
-
-        public ToolsViewPresenter(IToolsView toolsView, IToolsCommand[] toolsCommands)
+        public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands)
         {
-            //_toolsView = toolsView;
-            toolsView.WireCommands(toolsCommands);
+            toolsView.WireCommandsWithView(commands);
+            WireCommandsInternally(commands);
+
+            foreach (var command in commands)
+            {
+                command.Value.Init();
+            }
+        }
+
+        private void WireCommandsInternally(Dictionary<Type, IToolsCommand> commands)
+        {
+            SetIsEnableAsynchronous(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
+            SetIsEnableSynchronous(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
+            SetIsEnableSynchronous(commands[typeof(EraseFlashCommand)], commands[typeof(FullInitCommand)]);
+        }
+
+        private void SetIsEnableSynchronous(IToolsCommand inControl, IToolsCommand dependent)
+        {
+            inControl.PropertyChanged += (_, ea) =>
+            {
+                if(ea.PropertyName == "IsEnabled")
+                {
+                    dependent.IsEnabled = inControl.IsEnabled;
+                }
+            };
+        }
+
+        private void SetIsEnableAsynchronous(IToolsCommand inControl, IToolsCommand dependent)
+        {
+            inControl.PropertyChanged += (_, ea) =>
+            {
+                if (ea.PropertyName == "IsEnabled")
+                {
+                    dependent.IsEnabled = !inControl.IsEnabled;
+                }
+            };
         }
     }
 }

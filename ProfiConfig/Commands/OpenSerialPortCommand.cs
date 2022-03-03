@@ -22,6 +22,7 @@ namespace ProfiConfig.Commands
         public override async void Execute(object argument)
         {
             Debug.Assert(IsEnabled == true);
+            IsEnabled = false;
 
             string port = (string)argument;
             try

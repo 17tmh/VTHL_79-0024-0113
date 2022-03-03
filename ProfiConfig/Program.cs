@@ -6,6 +6,7 @@ using System;
 using System.Threading;
 using System.Windows.Forms;
 using ProfiConfig.Provider;
+using System.Collections.Generic;
 
 namespace ProfiConfig
 {
@@ -41,14 +42,13 @@ namespace ProfiConfig
             var _reportingService = new ReportingService();
             var _sessionService = new SessionService();
 
-            var _toolsCommands = new IToolsCommand[]{
-                new InfoCommand(_infoViewService),
-                new OpenSerialPortCommand(_serialProvider),
-                new CloseSerialPortCommand(_serialProvider),
-                new EraseFlashCommand(),
-                new FullInitCommand(),
-                new ForceStartCommand(),
-            };
+            var _toolsCommands = new Dictionary<Type, IToolsCommand>();
+            _toolsCommands.Add(typeof(InfoCommand), new InfoCommand(_infoViewService));
+            _toolsCommands.Add(typeof(OpenSerialPortCommand), new OpenSerialPortCommand(_serialProvider));
+            _toolsCommands.Add(typeof(CloseSerialPortCommand), new CloseSerialPortCommand(_serialProvider));
+            _toolsCommands.Add(typeof(EraseFlashCommand), new EraseFlashCommand());
+            _toolsCommands.Add(typeof(FullInitCommand), new FullInitCommand());
+            _toolsCommands.Add(typeof(ForceStartCommand), new ForceStartCommand());
 
             var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
             

@@ -8,7 +8,7 @@ namespace ProfiConfig.Commands
     {
         public FullInitCommand()
         {
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
+            //EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
         }
 
         public override void Execute(object _)

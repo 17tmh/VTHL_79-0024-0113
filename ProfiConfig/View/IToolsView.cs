@@ -1,10 +1,11 @@
 ﻿using ProfiConfig.Commands;
 using System;
+using System.Collections.Generic;
 
 namespace ProfiConfig.View
 {
     public interface IToolsView
     {
-        public void WireCommands(IToolsCommand[] commands);
+        public void WireCommandsWithView(Dictionary<Type, IToolsCommand> commands);
     }
 }

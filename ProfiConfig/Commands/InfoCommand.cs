@@ -11,7 +11,6 @@ namespace ProfiConfig.Commands
         public InfoCommand(IInfoService infoViewService)
         {
             _infoViewService = infoViewService;
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object _)

@@ -11,6 +11,8 @@ namespace ProfiConfig.Commands
     {
         bool IsEnabled { get; set; }
 
+        void Init();
+
         void PushState();
         void PopState();
 
