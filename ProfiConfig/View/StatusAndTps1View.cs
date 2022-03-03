@@ -15,17 +15,20 @@ namespace ProfiConfig.View
         public string StatusText { get { return _statusTextBox.Text; } }
         public string Tps1UartText { get { return _tps1UartTextBox.Text; } }
 
+        private bool _statusRunAsync = false;
+        private bool _tps1RunAsync = false;
+
         public StatusAndTps1View()
         {
             InitializeComponent();
         }
 
-        public void StatusTextBoxAppendLine(string s) => _statusTextBox.AppendLineThreadSafe(s, true);
-        public void StatusTextBoxAppend(string s) => _statusTextBox.AppendThreadSafe(s, true);
-        public void StatusTextBoxClear() => _statusTextBox.ClearThreadSafe(true);
+        public void StatusTextBoxAppendLine(string s) => _statusTextBox.AppendLineThreadSafe(s, _statusRunAsync);
+        public void StatusTextBoxAppend(string s) => _statusTextBox.AppendThreadSafe(s, _statusRunAsync);
+        public void StatusTextBoxClear() => _statusTextBox.ClearThreadSafe(_statusRunAsync);
 
-        public void Tps1UartTextBoxAppendLine(string s) => _tps1UartTextBox.AppendLineThreadSafe(s, true);
-        public void Tps1UartTextBoxAppend(string s) => _tps1UartTextBox.AppendThreadSafe(s, true);
-        public void Tps1UartTextBoxClear() => _tps1UartTextBox.ClearThreadSafe(true);
+        public void Tps1UartTextBoxAppendLine(string s) => _tps1UartTextBox.AppendLineThreadSafe(s, _tps1RunAsync);
+        public void Tps1UartTextBoxAppend(string s) => _tps1UartTextBox.AppendThreadSafe(s, _tps1RunAsync);
+        public void Tps1UartTextBoxClear() => _tps1UartTextBox.ClearThreadSafe(_tps1RunAsync);
     }
 }

@@ -10,12 +10,12 @@ namespace ProfiConfig.Presenter
 {
     public class ToolsViewPresenter
     {
-        private readonly IToolsView _toolsView;
+        //private readonly IToolsView _toolsView;
 
         public ToolsViewPresenter(IToolsView toolsView, IToolsCommand[] toolsCommands)
         {
-            _toolsView = toolsView;
-            _toolsView.WireCommands(toolsCommands);
+            //_toolsView = toolsView;
+            toolsView.WireCommands(toolsCommands);
         }
     }
 }
