@@ -10,7 +10,7 @@ namespace ProfiConfig.View
     public interface IMainView
     {
         event EventHandler Shown;
-        event FormClosedEventHandler FormClosed;
+        event FormClosingEventHandler FormClosing;
         event HelpEventHandler HelpRequested;
     }
 }

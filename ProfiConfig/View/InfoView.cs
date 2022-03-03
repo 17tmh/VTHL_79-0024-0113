@@ -26,6 +26,9 @@ namespace ProfiConfig.View
         {
             InitializeComponent();
             _closeButton.Click += (_, _) => DialogResult = DialogResult.OK;
+
+            // Handle the HelpRequested event, stop it from bubbling up.
+            HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
         }
 
         public new void Show()
