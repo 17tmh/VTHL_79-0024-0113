@@ -8,6 +8,8 @@
     <Company>J.M. Voith SE &amp; Co. KG | VTHL</Company>
     <Product>ProfiConfig</Product>
     <Copyright>© Voith 2022</Copyright>
+    <ApplicationIcon>voith_logo_icon.ico</ApplicationIcon>
+    <Win32Resource />
   </PropertyGroup>
 
   <ItemGroup>

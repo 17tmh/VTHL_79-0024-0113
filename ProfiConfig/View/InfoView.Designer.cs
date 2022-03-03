@@ -72,6 +72,7 @@ namespace ProfiConfig.View
             // _pictureBox1
             // 
             this._pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._pictureBox1.Image = global::ProfiConfig.Properties.Resources.voith_logo;
             this._pictureBox1.Location = new System.Drawing.Point(3, 3);
             this._pictureBox1.Name = "_pictureBox1";
             this._pictureBox1.Size = new System.Drawing.Size(278, 54);

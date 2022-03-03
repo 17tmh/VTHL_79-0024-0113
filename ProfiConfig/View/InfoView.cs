@@ -25,7 +25,6 @@ namespace ProfiConfig.View
         public InfoView()
         {
             InitializeComponent();
-            //Icon = Resources.voith_logo_icon;
             _closeButton.Click += (_, _) => DialogResult = DialogResult.OK;
         }
 
