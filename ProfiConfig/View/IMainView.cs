@@ -9,7 +9,7 @@ namespace ProfiConfig.View
 {
     public interface IMainView
     {
-        event EventHandler Load;
+        event EventHandler Shown;
         event FormClosedEventHandler FormClosed;
         event HelpEventHandler HelpRequested;
     }
