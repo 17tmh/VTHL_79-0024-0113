@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {

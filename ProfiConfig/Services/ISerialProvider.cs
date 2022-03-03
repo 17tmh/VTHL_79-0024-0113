@@ -3,7 +3,7 @@ using System.IO.Ports;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
     public interface ISerialProvider
     {

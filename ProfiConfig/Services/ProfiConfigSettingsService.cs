@@ -2,7 +2,7 @@
 using ProfiConfig.Properties;
 using System.IO;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
     public class ProfiConfigSettingsService : IProfiConfigSettingsService
     {

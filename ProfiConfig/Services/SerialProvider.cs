@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
     public class SerialProvider : ISerialProvider
     {

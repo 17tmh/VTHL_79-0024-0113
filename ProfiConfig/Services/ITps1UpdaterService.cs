@@ -1,8 +1,8 @@
 ﻿using ProfiConfig.Model;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
-    public interface ITps1ConfigService
+    public interface ITps1UpdaterService
     {
         void SetDevice(IProfinetDevice profinetDevice);
         void ValidateFiles();

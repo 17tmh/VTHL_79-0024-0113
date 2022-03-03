@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using ProfiConfig.Model;
 using ProfiConfig.Properties;
 
-namespace ProfiConfig.BusinessLogic
+namespace ProfiConfig.Services
 {
     public class Tps1ConfigService : ITps1ConfigService
     {

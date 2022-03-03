@@ -1,4 +1,4 @@
-﻿using ProfiConfig.BusinessLogic;
+﻿using ProfiConfig.Services;
 using ProfiConfig.Events;
 using System;
 using System.Collections.Generic;
