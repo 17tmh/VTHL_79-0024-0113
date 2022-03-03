@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Services;
+﻿using ProfiConfig.Events;
+using ProfiConfig.Services;
 
 namespace ProfiConfig.Commands
 {
@@ -9,6 +10,7 @@ namespace ProfiConfig.Commands
         public InfoCommand(IInfoService infoViewService)
         {
             _infoViewService = infoViewService;
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object _) => _infoViewService.ShowInfo();

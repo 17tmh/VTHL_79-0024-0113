@@ -29,7 +29,7 @@ namespace ProfiConfig.Commands
 
         protected CommandBase()
         {
-            _isEnabled = true; // sync with designer settings!
+            _isEnabled = true; //Must be synchronized with the startup settings in Designer.
             _isEnabledStorage = null;
         }
 

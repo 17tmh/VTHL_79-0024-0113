@@ -9,6 +9,7 @@ namespace ProfiConfig.Presenter
 {
     public class MainViewPresenter
     {
+        private readonly IMainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly IProfiConfigSettingsService _profiConfigSettingsService;
         private readonly ISessionService _sessionService;
@@ -28,6 +29,7 @@ namespace ProfiConfig.Presenter
                                  ITps1UpdaterService tps1UpdaterService,
                                  IReportingService reportingService)
         {
+            _mainView = mainView;
             _messageBoxDisplayService = messageBoxDisplayService;
             _profiConfigSettingsService = profiConfigSettingsService;
             _sessionService = sessionService;
@@ -38,9 +40,9 @@ namespace ProfiConfig.Presenter
 
             _isHelping = false;
 
-            mainView.Shown += MainViewOnShown;
-            mainView.FormClosing += MainViewOnFormClosing;
-            mainView.HelpRequested += MainViewOnHelpRequested;
+            _mainView.Shown += MainViewOnShown;
+            _mainView.FormClosing += MainViewOnFormClosing;
+            _mainView.HelpRequested += MainViewOnHelpRequested;
         }
 
         private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
@@ -64,6 +66,8 @@ namespace ProfiConfig.Presenter
         {
             try
             {
+                _mainView.Enabled = false;
+
                 _profiConfigSettingsService.LoadSettings();
                 _profiConfigSettingsService.ValidateSettings();
                 EvaluateSerialLeft(_profiConfigSettingsService.GetSerialLeft());
@@ -82,6 +86,9 @@ namespace ProfiConfig.Presenter
                 _tps1BootLoaderService.ValidateFiles();
                 _tps1ConfigService.ValidateFiles();
                 _tps1UpdaterService.ValidateFiles();
+
+                _mainView.Enabled = true;
+                EventAggregator.Instance.Publish(new InitializationCompletedEvent());
             }
             catch (Exception ex)
             {
@@ -94,13 +101,13 @@ namespace ProfiConfig.Presenter
         {
             if(serialLeft == 0)
             {
-                throw new Exception("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
-                                                    "Please contact VTHL.");
+                throw new Exception("There are no more free MacAddresses and SerialNumbers left!\r\n" +
+                                    "Please contact VTHL to new ones.");
             }
             else if(serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))
             {
                 _messageBoxDisplayService.ShowInformation($"MacAddresses and SerialNumbers left for only {serialLeft} module(s).\r\n" +
-                                                          "Please contact VTHL.");
+                                                          $"Please contact VTHL to get more.");
             }
         }
     }

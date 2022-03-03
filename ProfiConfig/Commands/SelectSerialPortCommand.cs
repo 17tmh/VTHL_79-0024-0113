@@ -13,6 +13,7 @@ namespace ProfiConfig.Commands
         public SelectSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
             EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = true);
         }

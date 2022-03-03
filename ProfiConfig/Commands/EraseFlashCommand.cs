@@ -1,13 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ProfiConfig.Events;
 
 namespace ProfiConfig.Commands
 {
     public class EraseFlashCommand : CommandBase
     {
+        public EraseFlashCommand()
+        {
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
+        }
+
         public override void Execute(object argument)
         {
             throw new NotImplementedException();
