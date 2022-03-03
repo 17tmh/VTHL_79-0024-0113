@@ -17,10 +17,6 @@ namespace ProfiConfig.Presenter
             _statusAndTps1View = statusAndTps1View;
             EventAggregator.Instance.Subscribe<StatusMessageEvent>(OnStatus);
             EventAggregator.Instance.Subscribe<Tps1UartDataReceivedEvent>(OnTps1UartDataReceived);
-
-#if !RELEASE
-            EventAggregator.Instance.Subscribe<TestMessageEvent>(OnTest);
-#endif
         }
 
         private void OnTps1UartDataReceived(Tps1UartDataReceivedEvent message)
@@ -36,18 +32,6 @@ namespace ProfiConfig.Presenter
         }
 
         private void OnStatus(StatusMessageEvent message)
-        {
-            if (message.AddNewLine)
-            {
-                _statusAndTps1View.StatusTextBoxAppendLine(message.StatusText);
-            }
-            else
-            {
-                _statusAndTps1View.StatusTextBoxAppend(message.StatusText);
-            }
-        }
-
-        private void OnTest(TestMessageEvent message)
         {
             if (message.AddNewLine)
             {

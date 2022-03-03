@@ -46,6 +46,7 @@ namespace ProfiConfig.View
             this._serialPortComboBox.Name = "_serialPortComboBox";
             this._serialPortComboBox.Size = new System.Drawing.Size(120, 23);
             this._serialPortComboBox.TabIndex = 0;
+            this._serialPortComboBox.TabStop = false;
             this._serialPortComboBox.Text = "Select serial port";
             // 
             // _eraseFlashButton
@@ -54,6 +55,7 @@ namespace ProfiConfig.View
             this._eraseFlashButton.Name = "_eraseFlashButton";
             this._eraseFlashButton.Size = new System.Drawing.Size(120, 23);
             this._eraseFlashButton.TabIndex = 1;
+            this._eraseFlashButton.TabStop = false;
             this._eraseFlashButton.Text = "Erase Flash";
             this._eraseFlashButton.UseVisualStyleBackColor = true;
             // 
@@ -63,6 +65,7 @@ namespace ProfiConfig.View
             this._fullInitButton.Name = "_fullInitButton";
             this._fullInitButton.Size = new System.Drawing.Size(120, 23);
             this._fullInitButton.TabIndex = 2;
+            this._fullInitButton.TabStop = false;
             this._fullInitButton.Text = "Full Init";
             this._fullInitButton.UseVisualStyleBackColor = true;
             // 
@@ -72,6 +75,7 @@ namespace ProfiConfig.View
             this._closeSerialButton.Name = "_closeSerialButton";
             this._closeSerialButton.Size = new System.Drawing.Size(120, 23);
             this._closeSerialButton.TabIndex = 3;
+            this._closeSerialButton.TabStop = false;
             this._closeSerialButton.Text = "Close serial port";
             this._closeSerialButton.UseVisualStyleBackColor = true;
             // 
@@ -81,6 +85,7 @@ namespace ProfiConfig.View
             this._forceStartButton.Name = "_forceStartButton";
             this._forceStartButton.Size = new System.Drawing.Size(120, 23);
             this._forceStartButton.TabIndex = 4;
+            this._forceStartButton.TabStop = false;
             this._forceStartButton.Text = "Force Start";
             this._forceStartButton.UseVisualStyleBackColor = true;
             // 
@@ -91,6 +96,7 @@ namespace ProfiConfig.View
             this._infoButton.Name = "_infoButton";
             this._infoButton.Size = new System.Drawing.Size(120, 23);
             this._infoButton.TabIndex = 5;
+            this._infoButton.TabStop = false;
             this._infoButton.Text = "Info";
             this._infoButton.UseVisualStyleBackColor = true;
             // 
@@ -102,6 +108,7 @@ namespace ProfiConfig.View
             this._test01Button.Name = "_test01Button";
             this._test01Button.Size = new System.Drawing.Size(50, 23);
             this._test01Button.TabIndex = 6;
+            this._test01Button.TabStop = false;
             this._test01Button.Text = "Test01";
             this._test01Button.UseVisualStyleBackColor = false;
             // 
@@ -113,6 +120,7 @@ namespace ProfiConfig.View
             this._test02Button.Name = "_test02Button";
             this._test02Button.Size = new System.Drawing.Size(50, 23);
             this._test02Button.TabIndex = 7;
+            this._test02Button.TabStop = false;
             this._test02Button.Text = "Test02";
             this._test02Button.UseVisualStyleBackColor = false;
             // 
