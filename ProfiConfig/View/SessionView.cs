@@ -1,23 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
+using ProfiConfig.Model;
 
 namespace ProfiConfig.View
 {
     public partial class SessionView : Form
     {
+        public string OrderId { get { return _orderIdTextBox.Text; } }
+        public object Device { get { return _profinetDeviceComboBox.SelectedItem; } }
+
         public SessionView()
         {
             InitializeComponent();
 
             // Handle the HelpRequested event, stop it from bubbling up.
             HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
+
+            _profinetDeviceComboBox.Items.AddRange(ProfinetDeviceInfo.GetAllDevices());
+
+            _continueButton.Click += (_, _) => DialogResult = DialogResult.OK;
+            _quitButton.Click += (_, _) => DialogResult = DialogResult.Abort;
+
+#if DEBUG
+            _orderIdTextBox.Text = "123";
+            _profinetDeviceComboBox.SelectedIndex = 0;
+#endif
         }
     }
 }

@@ -85,15 +85,11 @@ namespace ProfiConfig.Model
 
         public void ValidateManufacturer()
         {
-            foreach (var item in ManufacturerInfo.Manufacturers)
+            if(ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
             {
-                if(item.Equals(Manufacturer))
-                {
-                    return;
-                }
+                throw new InvalidStateException("Invalid manufacturer found!\r\n" +
+                                "Please contact VTHL.");
             }
-            throw new InvalidStateException("Invalid manufacturer found!\r\n" + 
-                                            "Please contact VTHL.");
         }
 
         public void ValidateMacSerialRatio()

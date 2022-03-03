@@ -6,42 +6,58 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
-    public class ProfinetDevice : IProfinetDevice
+    public class ProfinetDeviceInfo
     {
-        public static readonly IProfinetDevice ProfinetDevice_0x0584_0x0010;
+        private static readonly ProfinetDeviceInfo _profinetDevice_0x0584_0x0010;
+        private static readonly List<ProfinetDeviceInfo> _devices;
+
+        public static ProfinetDeviceInfo CurrentDevice { get; private set; }
 
         public string HardwareName { get; private set; }
         public string HardwareSapNumber { get; private set; }
         public string Tps1ToolkitVersion { get; private set; }
-        public ProfinetVendorIdDeviceId ProfinetVendorId { get; private set; }
-        public ProfinetVendorIdDeviceId ProfinetDeviceId { get; private set; }
+        public ProfinetId ProfinetVendorId { get; private set; }
+        public ProfinetId ProfinetDeviceId { get; private set; }
         public string ProfinetGsdmlFile { get; private set; }
         public string ConfigXmlFile { get; private set; }
         public string Tps1UpdaterControlFile { get; private set; }
         public string UpdaterImageFile { get; private set; }
         public string TargetImageFile { get; private set; }
 
-        static ProfinetDevice()
+        static ProfinetDeviceInfo()
         {
-            ProfinetDevice_0x0584_0x0010 = new ProfinetDevice(
+            _profinetDevice_0x0584_0x0010 = new ProfinetDeviceInfo(
                 "HS4-PROFINET",
                 "250.01932710",
                 "D1.5.0.7",
-                new ProfinetVendorIdDeviceId(0x0584),
-                new ProfinetVendorIdDeviceId(0x0010),
+                new ProfinetId(0x0584),
+                new ProfinetId(0x0010),
                 "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml",
                 "0x0584_0x0010_config.xml",
                 "584_10_01upd.dat",
                 "TPS_UpdaterTarget.img",
                 "TPS_Target_Debug_D1507.img"
                 );
+
+            _devices = new List<ProfinetDeviceInfo>();
+            _devices.Add(_profinetDevice_0x0584_0x0010);
         }
 
-        public ProfinetDevice(string hardwareName,
+        public static ProfinetDeviceInfo[] GetAllDevices()
+        {
+            return _devices.ToArray();
+        }
+
+        public static void SetCurrentDevice(ProfinetDeviceInfo device)
+        {
+            CurrentDevice = device;
+        }
+
+        public ProfinetDeviceInfo(string hardwareName,
                               string hardwareSapNumber,
                               string tps1ToolkitVersion,
-                              ProfinetVendorIdDeviceId profinetVendorId,
-                              ProfinetVendorIdDeviceId profinetDeviceId,
+                              ProfinetId profinetVendorId,
+                              ProfinetId profinetDeviceId,
                               string profinetGsdmlFile,
                               string configXmlFil,
                               string tps1UpdaterControlFile,
@@ -58,6 +74,11 @@ namespace ProfiConfig.Model
             Tps1UpdaterControlFile = tps1UpdaterControlFile;
             UpdaterImageFile = updaterImageFile;
             TargetImageFile = targetImageFile;
+        }
+
+        public override string ToString()
+        {
+            return $"Profinet VendorId={ProfinetVendorId} DeviceId={ProfinetVendorId}";
         }
     }
 }

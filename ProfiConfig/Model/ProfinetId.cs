@@ -11,21 +11,21 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
-    public class ProfinetVendorIdDeviceId
+    public class ProfinetId
     {
         UInt16 _id;
 
-        public ProfinetVendorIdDeviceId(ushort id)
+        public ProfinetId(ushort id)
         {
             _id = id;
         }
 
-        public static bool TryParse(string input, out ProfinetVendorIdDeviceId result)
+        public static bool TryParse(string input, out ProfinetId result)
         {
             if (Regex.IsMatch(input, @"^0x[0-9a-fA-F]{4}$"))
             {
                 UInt16 id = UInt16.Parse(input.Substring(2, 4), NumberStyles.AllowHexSpecifier);
-                result = new ProfinetVendorIdDeviceId(id);
+                result = new ProfinetId(id);
                 return true;
             }
 
@@ -44,18 +44,18 @@ namespace ProfiConfig.Model
             return _id;
         }
 
-        public class ProfinetVendorIdDeviceIdJsonConverter : JsonConverter<ProfinetVendorIdDeviceId>
+        public class ProfinetVendorIdDeviceIdJsonConverter : JsonConverter<ProfinetId>
         {
-            public override ProfinetVendorIdDeviceId Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+            public override ProfinetId Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
             {
-                if (ProfinetVendorIdDeviceId.TryParse(reader.GetString(), out ProfinetVendorIdDeviceId result))
+                if (ProfinetId.TryParse(reader.GetString(), out ProfinetId result))
                 {
                     return result;
                 }
                 throw new JsonException("Invalid ProfinetVendorIdDeviceId");
             }
 
-            public override void Write(Utf8JsonWriter writer, ProfinetVendorIdDeviceId value, JsonSerializerOptions options)
+            public override void Write(Utf8JsonWriter writer, ProfinetId value, JsonSerializerOptions options)
             {
                 writer.WriteStringValue(value.ToString());
             }

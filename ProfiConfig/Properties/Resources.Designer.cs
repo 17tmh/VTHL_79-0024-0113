@@ -61,7 +61,7 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\\configdata.
+        ///   Looks up a localized string similar to .\configdata.
         /// </summary>
         internal static string ConfigDataDirectoryPath {
             get {
@@ -88,7 +88,7 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\\ProfiConfigSettings.json.
+        ///   Looks up a localized string similar to .\ProfiConfigSettings.json.
         /// </summary>
         internal static string ProfiConfigSettingsFilePath {
             get {
@@ -97,7 +97,7 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\\reports.
+        ///   Looks up a localized string similar to .\reports.
         /// </summary>
         internal static string ReportsDirectoryPath {
             get {

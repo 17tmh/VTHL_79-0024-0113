@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ConfigDataDirectoryPath" xml:space="preserve">
-    <value>.\\configdata</value>
+    <value>.\configdata</value>
   </data>
   <data name="FreeSerialNumbersWarningThreshold" xml:space="preserve">
     <value>50</value>
@@ -127,10 +127,10 @@
     <value>79-0024-0113</value>
   </data>
   <data name="ProfiConfigSettingsFilePath" xml:space="preserve">
-    <value>.\\ProfiConfigSettings.json</value>
+    <value>.\ProfiConfigSettings.json</value>
   </data>
   <data name="ReportsDirectoryPath" xml:space="preserve">
-    <value>.\\reports</value>
+    <value>.\reports</value>
   </data>
   <data name="SupportEmail" xml:space="preserve">
     <value>Tobias.Haschke@Voith.com</value>

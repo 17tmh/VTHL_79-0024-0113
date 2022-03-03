@@ -24,14 +24,16 @@ namespace ProfiConfig.Services
         {
             if (!File.Exists(_tps1EraseFlashFilePath))
             {
-                throw new FileNotFoundException($"File not found: {_tps1EraseFlashFilePath}\r\n" +
-                    "Please check your setup!");
+                throw new FileNotFoundException($"File not found:\r\n" +
+                                                $"{_tps1EraseFlashFilePath}\r\n" +
+                                                $"Please check your setup!");
             }
 
             if (!File.Exists(_tps1StarterFilePath))
             {
-                throw new FileNotFoundException($"File not found: {_tps1StarterFilePath}\r\n" +
-                    "Please check your setup!");
+                throw new FileNotFoundException($"File not found:\r\n" +
+                                                $"{_tps1StarterFilePath}\r\n" +
+                                                $"Please check your setup!");
             }
         }
     }

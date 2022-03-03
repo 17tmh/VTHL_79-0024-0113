@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class InfoView : Form, IInfoView
+    public partial class InfoView : Form
     {
         public string Product { set { _label1.Text = value; } }
         public string Version { set { _label2.Text = value; } }
@@ -29,12 +29,6 @@ namespace ProfiConfig.View
 
             // Handle the HelpRequested event, stop it from bubbling up.
             HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
-        }
-
-        public new void Show()
-        {
-            var dialogResult = ShowDialog();
-            Debug.Assert(dialogResult == DialogResult.OK);
         }
     }
 }

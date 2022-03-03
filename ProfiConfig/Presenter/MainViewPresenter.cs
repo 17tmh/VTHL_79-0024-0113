@@ -1,11 +1,9 @@
-﻿using ProfiConfig.View;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProfiConfig.Services;
+﻿using System;
 using System.Windows.Forms;
+using ProfiConfig.View;
+using ProfiConfig.Services;
+using ProfiConfig.Model;
+using ProfiConfig.Events;
 
 namespace ProfiConfig.Presenter
 {
@@ -13,24 +11,30 @@ namespace ProfiConfig.Presenter
     {
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly IProfiConfigSettingsService _profiConfigSettingsService;
+        private readonly ISessionService _sessionService;
         private readonly ITps1BootLoaderService _tps1BootLoaderService;
         private readonly ITps1ConfigService _tps1ConfigService;
         private readonly ITps1UpdaterService _tps1UpdaterService;
+        private readonly IReportingService _reportingService;
 
         private bool _isHelping;
 
         public MainViewPresenter(IMainView mainView,
                                  IMessageBoxDisplayService messageBoxDisplayService,
                                  IProfiConfigSettingsService profiConfigSettingsService,
+                                 ISessionService sessionService,
                                  ITps1BootLoaderService tps1BootLoaderService,
                                  ITps1ConfigService tps1ConfigService,
-                                 ITps1UpdaterService tps1UpdaterService)
+                                 ITps1UpdaterService tps1UpdaterService,
+                                 IReportingService reportingService)
         {
             _messageBoxDisplayService = messageBoxDisplayService;
             _profiConfigSettingsService = profiConfigSettingsService;
+            _sessionService = sessionService;
             _tps1BootLoaderService = tps1BootLoaderService;
             _tps1ConfigService = tps1ConfigService;
             _tps1UpdaterService = tps1UpdaterService;
+            _reportingService = reportingService;
 
             _isHelping = false;
 
@@ -63,10 +67,26 @@ namespace ProfiConfig.Presenter
                 _profiConfigSettingsService.LoadSettings();
                 _profiConfigSettingsService.ValidateSettings();
                 EvaluateSerialLeft(_profiConfigSettingsService.GetSerialLeft());
+
+                if (_sessionService.GetSessionInformation())
+                {
+                    _reportingService.SetOrderId(_sessionService.OrderId);
+                    ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
+                    EventAggregator.Instance.Publish(new ProfinetDeviceSelectedEvent());
+                }
+                else
+                {
+                    throw new Exception("Invalid session information!");
+                }
+
+                _tps1BootLoaderService.ValidateFiles();
+                _tps1ConfigService.ValidateFiles();
+                _tps1UpdaterService.ValidateFiles();
             }
             catch (Exception ex)
             {
                 _messageBoxDisplayService.ShowError(ex.Message);
+                Application.Exit();
             }
         }
 
@@ -74,7 +94,7 @@ namespace ProfiConfig.Presenter
         {
             if(serialLeft == 0)
             {
-                _messageBoxDisplayService.ShowError("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
+                throw new Exception("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
                                                     "Please contact VTHL.");
             }
             else if(serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))

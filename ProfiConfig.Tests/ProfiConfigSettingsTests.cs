@@ -1,6 +1,7 @@
 ﻿using NUnit.Framework;
 using ProfiConfig.Exceptions;
 using ProfiConfig.Model;
+using ProfiConfig.Services;
 using System;
 
 namespace ProfiConfig.Tests
@@ -26,7 +27,7 @@ namespace ProfiConfig.Tests
             _instance = new ProfiConfigSettings(
                 now,
                 now,
-                ManufacturerInfo.Manufacturer_Innotech,
+                ManufacturerInfoService.Manufacturer_Innotech,
                 macMin,
                 macMax,
                 serialMin,
@@ -90,7 +91,7 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_contain_valid_manufacturer()
         {
-            Assert.DoesNotThrow(() => _instance.ValidateManufacturer());
+            Assert.DoesNotThrow(() => _instance.ValidateManufacturer(ManufacturerInfoService.Manufacturers));
         }
 
     }

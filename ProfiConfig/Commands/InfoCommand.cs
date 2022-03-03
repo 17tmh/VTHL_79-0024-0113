@@ -1,17 +1,16 @@
-﻿using ProfiConfig.Events;
-using ProfiConfig.View;
+﻿using ProfiConfig.Services;
 
 namespace ProfiConfig.Commands
 {
     public class InfoCommand : CommandBase
     {
-        private readonly IInfoView _infoView;
+        private readonly IInfoService _infoViewService;
 
-        public InfoCommand(IInfoView infoView)
+        public InfoCommand(IInfoService infoViewService)
         {
-            _infoView = infoView;
+            _infoViewService = infoViewService;
         }
 
-        public override void Execute(object _) => _infoView.Show();
+        public override void Execute(object _) => _infoViewService.ShowInfo();
     }
 }

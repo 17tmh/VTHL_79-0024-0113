@@ -12,24 +12,44 @@ namespace ProfiConfig.Model
 {
     public class ManufacturerInfo
     {
-        public static readonly Regex ManufacturerPattern;
+        private static readonly Regex _manufacturerPattern;
+        private static readonly ManufacturerInfo _manufacturer_Rossmanith;
+        private static readonly ManufacturerInfo _manufacturer_Innotech;
+        private static readonly List<ManufacturerInfo> _manufacturers;
 
-        public static readonly ManufacturerInfo Manufacturer_Rossmanith;
-        public static readonly ManufacturerInfo Manufacturer_Innotech;
-        public static readonly List<ManufacturerInfo> Manufacturers;
+        public static ManufacturerInfo CurrentManufacturer { get; private set; }
 
         public string FullName { get; private set; }
         public string VthlShortName { get; private set; }
 
         static ManufacturerInfo()
         {
-            ManufacturerPattern = new Regex(@"^(\w+) \((\w+)\)$");
+            _manufacturerPattern = new Regex(@"^(\w+) \((\w+)\)$");
 
-            Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
-            Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
-            Manufacturers = new List<ManufacturerInfo>();
-            Manufacturers.Add(Manufacturer_Rossmanith);
-            Manufacturers.Add(Manufacturer_Innotech);
+            _manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
+            _manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
+
+            _manufacturers = new List<ManufacturerInfo>();
+            _manufacturers.Add(_manufacturer_Rossmanith);
+            _manufacturers.Add(_manufacturer_Innotech);
+        }
+
+        public static void SetCurrentManufacturer(ManufacturerInfo manufacturer)
+        {
+            CurrentManufacturer = manufacturer;
+        }
+
+        public static bool IsValidManufacturer(ManufacturerInfo manufacturerUnderTest)
+        {
+            foreach (var item in _manufacturers)
+            {
+                if (item.Equals(manufacturerUnderTest))
+                {
+                    manufacturerUnderTest = item;
+                    return true;
+                }
+            }
+            return false;
         }
 
         public ManufacturerInfo(string fullName, string vthlShortName)
@@ -40,8 +60,8 @@ namespace ProfiConfig.Model
 
         public static bool TryParse(string input, out ManufacturerInfo result)
         {
-            Match match = ManufacturerPattern.Match(input);
-            if(match.Success && match.Value == input && match.Groups.Count == 3)
+            Match match = _manufacturerPattern.Match(input);
+            if (match.Success && match.Value == input && match.Groups.Count == 3)
             {
                 result = new ManufacturerInfo(match.Groups[1].ToString(), match.Groups[2].ToString());
                 return true;
@@ -79,7 +99,7 @@ namespace ProfiConfig.Model
                 {
                     return result;
                 }
-                throw new JsonException("Invalid MacAddress");
+                throw new JsonException("Invalid ManufacturerInfo.");
             }
 
             public override void Write(Utf8JsonWriter writer, ManufacturerInfo value, JsonSerializerOptions options)

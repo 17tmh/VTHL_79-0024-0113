@@ -12,8 +12,8 @@ namespace ProfiConfig.Model
         public ManufacturerInfo Manufacturer { get; private set; }
         public int OrderId { get; private set; }
         public string Tps1ToolkitVersion { get; private set; }
-        public ProfinetVendorIdDeviceId ProfinetVendorId { get; private set; }
-        public ProfinetVendorIdDeviceId ProfinetDeviceId { get; private set; }
+        public ProfinetId ProfinetVendorId { get; private set; }
+        public ProfinetId ProfinetDeviceId { get; private set; }
         public string ProfinetGsdmlFile { get; private set; }
         public DateTimeOffset TimestampInit { get; private set; }
         public SerialNumber SerialNumber { get; private set; }
@@ -27,7 +27,7 @@ namespace ProfiConfig.Model
             _jsonOptions.WriteIndented = true;
             _jsonOptions.Converters.Add(new MacAddress.MacAddressJsonConverter());
             _jsonOptions.Converters.Add(new SerialNumber.SerialNumberJsonConverter());
-            _jsonOptions.Converters.Add(new ProfinetVendorIdDeviceId.ProfinetVendorIdDeviceIdJsonConverter());
+            _jsonOptions.Converters.Add(new ProfinetId.ProfinetVendorIdDeviceIdJsonConverter());
             _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 
@@ -36,8 +36,8 @@ namespace ProfiConfig.Model
                             ManufacturerInfo manufacturer,
                             int orderId,
                             string tps1ToolkitVersion,
-                            ProfinetVendorIdDeviceId profinetVendorId,
-                            ProfinetVendorIdDeviceId profinetDeviceId,
+                            ProfinetId profinetVendorId,
+                            ProfinetId profinetDeviceId,
                             string profinetGsdmlFile,
                             DateTimeOffset timestampInit,
                             SerialNumber serialNumber,

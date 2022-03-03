@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.Presenter
+namespace ProfiConfig.View
 {
-    public class SessionPresenter
+    public interface ISessionView
     {
     }
 }
