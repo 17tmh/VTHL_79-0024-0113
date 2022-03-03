@@ -2,6 +2,7 @@
 using ProfiConfig.Events;
 using System;
 using System.Threading;
+using ProfiConfig.Provider;
 
 namespace ProfiConfig.Commands
 {
