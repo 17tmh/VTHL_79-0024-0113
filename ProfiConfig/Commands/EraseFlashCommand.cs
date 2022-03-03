@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using ProfiConfig.Events;
 
 namespace ProfiConfig.Commands
@@ -10,8 +11,9 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
         }
 
-        public override void Execute(object argument)
+        public override void Execute(object _)
         {
+            Debug.Assert(IsEnabled == true);
             throw new NotImplementedException();
         }
     }

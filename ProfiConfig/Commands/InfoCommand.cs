@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Events;
 using ProfiConfig.Services;
+using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
@@ -13,6 +14,10 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
-        public override void Execute(object _) => _infoViewService.ShowInfo();
+        public override void Execute(object _)
+        {
+            Debug.Assert(IsEnabled == true);
+            _infoViewService.ShowInfo();
+        }
     }
 }

@@ -1,11 +1,6 @@
-﻿using ProfiConfig.Services;
-using ProfiConfig.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ProfiConfig.Events;
 using ProfiConfig.Provider;
+using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
@@ -22,8 +17,9 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = false);
         }
 
-        public override void Execute(object argument)
+        public override void Execute(object _)
         {
+            Debug.Assert(IsEnabled == true);
             _serialProvider.CloseSerialPort();
         }
     }

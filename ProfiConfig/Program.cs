@@ -43,7 +43,7 @@ namespace ProfiConfig
 
             var _toolsCommands = new IToolsCommand[]{
                 new InfoCommand(_infoViewService),
-                new SelectSerialPortCommand(_serialProvider),
+                new OpenSerialPortCommand(_serialProvider),
                 new CloseSerialPortCommand(_serialProvider),
                 new EraseFlashCommand(),
                 new FullInitCommand(),

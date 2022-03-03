@@ -1,18 +1,19 @@
-﻿using ProfiConfig.Services;
+﻿using System;
 using ProfiConfig.Events;
-using System;
 using System.Threading;
 using ProfiConfig.Provider;
+using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
-    public class SelectSerialPortCommand : CommandBase
+    public class OpenSerialPortCommand : CommandBase
     {
         private ISerialProvider _serialProvider;
 
-        public SelectSerialPortCommand(ISerialProvider serialProvider)
+        public OpenSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
+
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
             EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = true);
@@ -20,10 +21,7 @@ namespace ProfiConfig.Commands
 
         public override async void Execute(object argument)
         {
-            if(!IsEnabled)
-            {
-                throw new InvalidOperationException("Calling Execute should not be possible");
-            }
+            Debug.Assert(IsEnabled == true);
 
             string port = (string)argument;
             try
