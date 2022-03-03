@@ -21,8 +21,11 @@ namespace ProfiConfig.Tests
             SerialNumber serialMin = new SerialNumber(105);
             SerialNumber serialMax = serialMin.GetIncremented(numOfModules - 1);
 
+            var now = DateTimeOffset.Now;
+
             _instance = new ProfiConfigSettings(
-                @"c:\Program Files (x86)\Phoenix Contact Software\TPS Configurator\FS_PROG\FS_PROG.exe",
+                now,
+                now,
                 ManufacturerInfo.Manufacturer_Innotech,
                 macMin,
                 macMax,
@@ -30,10 +33,9 @@ namespace ProfiConfig.Tests
                 serialMax,
                 macMin,
                 serialMin,
-                DateTimeOffset.Now
+                @"c:\Program Files (x86)\Phoenix Contact Software\TPS Configurator\FS_PROG\FS_PROG.exe"
                 );
         }
-
 
         [Test]
         public void Should_be_Json_serializable()
@@ -55,34 +57,34 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_be_valid()
         {
-            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+            Assert.DoesNotThrow(() => _instance.ValidateMacSerialRatio());
         }
 
         [Test]
         public void Should_be_valid_after_one_update()
         {
             _instance.Update(DateTimeOffset.Now);
-            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+            Assert.DoesNotThrow(() => _instance.ValidateMacSerialRatio());
         }
 
         [Test]
-        public void Should_be_valid_after_numOfModules_minus_one_updates()
+        public void Should_be_one_left_after_numOfModules_minus_one_updates()
         {
             for (int i = 0; i < numOfModules - 1; i++)
             {
                 _instance.Update(DateTimeOffset.Now);
             }
-            Assert.DoesNotThrow(() => _instance.ValidateMacAndSerial());
+            Assert.AreEqual(1, _instance.SerialLeft);
         }
 
         [Test]
-        public void Should_be_invalid_after_numOfModules_updates()
+        public void Should_be_zero_left_after_numOfModules_updates()
         {
             for (int i = 0; i < numOfModules; i++)
             {
                 _instance.Update(DateTimeOffset.Now);
             }
-            Assert.Throws<MacAndSerialExhaustedException>(() => _instance.ValidateMacAndSerial());
+            Assert.AreEqual(0, _instance.SerialLeft);
         }
 
         [Test]

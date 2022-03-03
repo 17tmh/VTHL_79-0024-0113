@@ -70,6 +70,15 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 50.
+        /// </summary>
+        internal static string FreeSerialNumbersWarningThreshold {
+            get {
+                return ResourceManager.GetString("FreeSerialNumbersWarningThreshold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 79-0024-0113.
         /// </summary>
         internal static string HlelNumber {

@@ -15,7 +15,8 @@ namespace ProfiConfig.Model
     {
         private static readonly JsonSerializerOptions _jsonOptions;
 
-        public string FsprogExePath { get; private set; }
+        public DateTimeOffset TimestampCreated { get; private set; }
+        public DateTimeOffset TimestampLastModified { get; private set; }
         public ManufacturerInfo Manufacturer { get; private set; }
         public MacAddress MacAddressMin { get; private set; }
         public MacAddress MacAddressMax { get; private set; }
@@ -23,10 +24,13 @@ namespace ProfiConfig.Model
         public SerialNumber SerialNumberMax { get; private set; }
         public MacAddress NextFreeMacAddress { get; private set; }
         public SerialNumber NextFreeSerialNumber { get; private set; }
-        public DateTimeOffset TimestampLastModified { get; private set; }
+        public string FsprogExePath { get; private set; }
 
+        [JsonIgnore]
         public Int64 MacLeft { get { return MacAddress.NumberOfFreeMacAddresses(NextFreeMacAddress, MacAddressMax); } }
+        [JsonIgnore]
         public Int64 SerialLeft { get { return SerialNumber.NumberOfFreeSerialNumbers(NextFreeSerialNumber, SerialNumberMax); } }
+        [JsonIgnore]
         public bool HasCorrectMacLeftSerialLeftRatio { get { return 3 * SerialLeft == MacLeft; } }
 
         static ProfiConfigSettings()
@@ -38,7 +42,9 @@ namespace ProfiConfig.Model
             _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 
-        public ProfiConfigSettings(string fsprogExePath,
+        [JsonConstructor]
+        public ProfiConfigSettings(DateTimeOffset timestampCreated,
+                                   DateTimeOffset timestampLastModified,
                                    ManufacturerInfo manufacturer,
                                    MacAddress macAddressMin,
                                    MacAddress macAddressMax,
@@ -46,9 +52,10 @@ namespace ProfiConfig.Model
                                    SerialNumber serialNumberMax,
                                    MacAddress nextFreeMacAddress,
                                    SerialNumber nextFreeSerialNumber,
-                                   DateTimeOffset timestampLastModified)
+                                   string fsprogExePath)
         {
-            FsprogExePath = fsprogExePath;
+            TimestampCreated = timestampCreated;
+            TimestampLastModified = timestampLastModified;
             Manufacturer = manufacturer;
             MacAddressMin = macAddressMin;
             MacAddressMax = macAddressMax;
@@ -56,7 +63,7 @@ namespace ProfiConfig.Model
             SerialNumberMax = serialNumberMax;
             NextFreeMacAddress = nextFreeMacAddress;
             NextFreeSerialNumber = nextFreeSerialNumber;
-            TimestampLastModified = timestampLastModified;
+            FsprogExePath = fsprogExePath;
         }
 
         public void Update(DateTimeOffset now)
@@ -80,35 +87,30 @@ namespace ProfiConfig.Model
         {
             foreach (var item in ManufacturerInfo.Manufacturers)
             {
-                if(item == Manufacturer)
+                if(item.Equals(Manufacturer))
                 {
                     return;
                 }
             }
             throw new InvalidStateException("Invalid manufacturer found!\r\n" + 
-                "Please contact VTHL.");
+                                            "Please contact VTHL.");
         }
 
-        public void ValidateMacAndSerial()
+        public void ValidateMacSerialRatio()
         {
             if(!HasCorrectMacLeftSerialLeftRatio)
             {
                 throw new InvalidStateException("Number of free MacAddresses and number of free SerialNumbers do not match!\r\n" +
-                    "Please contact VTHL.");
-            }
-
-            if(MacLeft == 0 || SerialLeft == 0)
-            {
-                throw new MacAndSerialExhaustedException("Number of free MacAddresses and number of free SerialNumbers are both zero!\r\n" +
-                    "Please contact VTHL.");
+                                                "Please contact VTHL.");
             }
         }
 
         public void ValidateFsprogExePath()
         {
             if (!File.Exists(FsprogExePath))
-                throw new FileNotFoundException($"File not found: {FsprogExePath}\r\n" +
-                    "Please check your setup!");
+                throw new FileNotFoundException($"File not found:\r\n" +
+                                                $"{FsprogExePath}\r\n" +
+                                                "Please check your setup!");
         }
     }
 }

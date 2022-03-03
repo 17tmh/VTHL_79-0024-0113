@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Model;
 using ProfiConfig.Properties;
+using System;
 using System.IO;
 
 namespace ProfiConfig.Services
@@ -10,7 +11,7 @@ namespace ProfiConfig.Services
 
         public void LoadSettings()
         {
-            _profiConfigSettings = ProfiConfigSettings.FromJson(File.ReadAllText(Resources.ConfigDataDirectoryPath));
+            _profiConfigSettings = ProfiConfigSettings.FromJson(File.ReadAllText(Resources.ProfiConfigSettingsFilePath));
         }
 
         public void ValidateSettings()
@@ -19,9 +20,9 @@ namespace ProfiConfig.Services
             _profiConfigSettings.ValidateFsprogExePath();
 #endif
             _profiConfigSettings.ValidateManufacturer();
-            _profiConfigSettings.ValidateMacAndSerial();
+            _profiConfigSettings.ValidateMacSerialRatio();
         }
 
-
+        public Int64 GetSerialLeft() => _profiConfigSettings.SerialLeft;
     }
 }

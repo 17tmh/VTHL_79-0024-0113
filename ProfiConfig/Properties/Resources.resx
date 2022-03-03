@@ -120,6 +120,9 @@
   <data name="ConfigDataDirectoryPath" xml:space="preserve">
     <value>.\\configdata</value>
   </data>
+  <data name="FreeSerialNumbersWarningThreshold" xml:space="preserve">
+    <value>50</value>
+  </data>
   <data name="HlelNumber" xml:space="preserve">
     <value>79-0024-0113</value>
   </data>

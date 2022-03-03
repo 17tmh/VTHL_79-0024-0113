@@ -58,10 +58,10 @@ namespace ProfiConfig.Model
 
         public override bool Equals(object obj)
         {
-            return Equals(obj as MacAddress);
+            return Equals(obj as ManufacturerInfo);
         }
 
-        public bool Equals(MacAddress other)
+        public bool Equals(ManufacturerInfo other)
         {
             return this.ToString() == other.ToString();
         }

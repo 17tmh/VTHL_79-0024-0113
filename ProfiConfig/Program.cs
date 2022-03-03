@@ -35,12 +35,13 @@ namespace ProfiConfig
             var _infoViewPresenter = new InfoViewPresenter(_infoView);
 
             var _serialProvider = new SerialProvider();
-            var _reportingService = new ReportingService();
+
+            var _messageBoxDisplayService = new MessageBoxDisplayService();
+            var _profiConfigSettingsService = new ProfiConfigSettingsService();
             var _tps1BootLoaderService = new Tps1BootLoaderService();
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
-            var _profiConfigSettingsService = new ProfiConfigSettingsService();
-            var _messageBoxDisplayService = new MessageBoxDisplayService();
+            var _reportingService = new ReportingService();
 
             var _toolsCommands = new IToolsCommand[]{
                 new InfoCommand(_infoView),
@@ -57,7 +58,7 @@ namespace ProfiConfig
             var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
 
             
-            var _mainViewPresenter = new MainViewPresenter(_mainView, _messageBoxDisplayService);
+            var _mainViewPresenter = new MainViewPresenter(_mainView, _messageBoxDisplayService, _profiConfigSettingsService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService);
 
             //var _serialProvider = new SerialProvider();
             //var _tps1EraseFlashService = new Tps1EraseFlashService();
