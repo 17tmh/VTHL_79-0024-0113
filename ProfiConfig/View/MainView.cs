@@ -16,7 +16,7 @@ namespace ProfiConfig.View
         public MainView(ToolsView toolsView, StatusAndTps1View statusAndTps1View)
         {
             InitializeComponent();
-            Icon = Resources.voith_logo_icon;
+            //Icon = Resources.voith_logo_icon;
 
             toolsView.Dock = DockStyle.Fill;
             statusAndTps1View.Dock = DockStyle.Fill;
