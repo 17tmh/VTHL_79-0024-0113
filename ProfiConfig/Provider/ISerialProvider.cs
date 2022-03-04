@@ -7,9 +7,9 @@ namespace ProfiConfig.Provider
 {
     public interface ISerialProvider
     {
-        void CloseSerialPort();
+        void CleanUp();
         Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
-        Task OpenSerialPortAsync(string port, CancellationToken cancellationToken, Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p);
+        Task OpenSerialPortAsync(string port, int timeout, IProgress<object> p);
         Task PerformMotorolaSrecFileDownload(CancellationToken cancellationToken);
         Task StartDownloadedProgram(CancellationToken cancellationToken);
     }

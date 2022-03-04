@@ -23,7 +23,8 @@ namespace ProfiConfig.Presenter
 
         private void WireCommandsInternally(Dictionary<Type, IToolsCommand> commands)
         {
-            WireIsEnabledAntiSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
+            WireIsEnabledAntiSymmetricOnTrue(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
+            WireIsEnabledAntiSymmetricOnTrue(commands[typeof(CloseSerialPortCommand)], commands[typeof(OpenSerialPortCommand)]);
             WireIsEnabledSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
             WireIsEnabledSymmetric(commands[typeof(EraseFlashCommand)], commands[typeof(FullInitCommand)]);
         }
@@ -39,11 +40,11 @@ namespace ProfiConfig.Presenter
             };
         }
 
-        private void WireIsEnabledAntiSymmetric(IToolsCommand master, IToolsCommand slave)
+        private void WireIsEnabledAntiSymmetricOnTrue(IToolsCommand master, IToolsCommand slave)
         {
             master.PropertyChanged += (_, ea) =>
             {
-                if (ea.PropertyName == "IsEnabled")
+                if (ea.PropertyName == "IsEnabled" && master.IsEnabled == true)
                 {
                     slave.IsEnabled = !master.IsEnabled;
                 }

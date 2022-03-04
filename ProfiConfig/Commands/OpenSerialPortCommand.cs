@@ -15,7 +15,6 @@ namespace ProfiConfig.Commands
             _serialProvider = serialProvider;
 
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
-            EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = true);
         }
 
@@ -28,21 +27,16 @@ namespace ProfiConfig.Commands
             try
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
-                await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
+                await _serialProvider.OpenSerialPortAsync(port, 1000, new Progress<object>(Waiting));
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
+                IsEnabled = true;
             }
             
         }
 
-        private void OnDataReceived(string data)
-        {
-            EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
-        }
-
-        private void Progress(object _)
+        private void Waiting(object _)
         {
             EventAggregator.Instance.Publish(new LogInfoEvent("Please wait..."));
         }

@@ -1,6 +1,7 @@
 ﻿using ProfiConfig.Events;
 using ProfiConfig.Utils;
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
 using System.Linq;
@@ -12,61 +13,121 @@ namespace ProfiConfig.Provider
 {
     public class SerialProvider : ISerialProvider
     {
-        const int Tps1Baudrate = 115200;
-        static private int _circularByteBufferSize = 20;
-        static private string onlyDots = new string('.', _circularByteBufferSize);
+        private const int _tps1Baudrate = 115200;
+        private const int _circularByteBufferSize = 20;
+        private const int progressTimeout = 300;
+        private static readonly string onlyDots = new string('.', _circularByteBufferSize);
 
         private SerialPort _serialPort;
         private CircularByteBuffer _circularByteBuffer;
+        private CancellationTokenSource _ctsOpen;
+        private bool IsTryingToOpenSerialPort { get { return _ctsOpen != null; } }
+        private bool HasOpenSerialPort { get {return _serialPort != null && _serialPort.IsOpen; } }
 
         public SerialProvider()
         {
-            EventAggregator.Instance.Subscribe<ExitEvent>(_ => CloseSerialPort());
+            EventAggregator.Instance.Subscribe<ExitEvent>(_ => CleanUp());
         }
 
-        public async Task OpenSerialPortAsync(string port, CancellationToken cancellationToken,
-            Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p)
+        public async Task OpenSerialPortAsync(string port, int timeout, IProgress<object> p)
         {
-            _serialPort = new SerialPort(port, Tps1Baudrate);
-            _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
-
-            //var mainTask = Task.Run(() => _serialPort.Open()).WithCancellation(cancellationToken);
-            var mainTask = Task.Run(() => _serialPort.Open());
-            var progressTask = Task.Delay(100);
-
-            // Task.WhenAny does NOT rethrow exceptions from the individual tasks (unlike Task.WhenAll).
-            while (progressTask == await Task.WhenAny(mainTask, progressTask))
+            try
             {
-                p?.Report(null);
-                progressTask = Task.Delay(200);
-            }
+                _serialPort = new SerialPort(port, _tps1Baudrate);
+                _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
+                _ctsOpen = new CancellationTokenSource();
+                var openTask = Task.Run(() => _serialPort.Open()).WithCancellation(_ctsOpen.Token);
+                var progressTask = Task.Delay(progressTimeout);
+                var timeoutTask = Task.Delay(timeout);
 
-            // Catch possible exception from _serialPort.Open here!
-            await mainTask;
+                while (true)
+                {
+                    var firstFinished = await Task.WhenAny(openTask, progressTask, timeoutTask);
+                    if(firstFinished == progressTask)
+                    {
+                        p?.Report(null);
+                        progressTask = Task.Delay(progressTimeout);
+                    }
+                    else if(firstFinished == timeoutTask)
+                    {
+                        _ctsOpen.Cancel();
+                    }
+                    else
+                    {
+                        Debug.Assert(firstFinished == openTask);
+                        await openTask; // Catch possible exception from openTask
+                        break;
+                    }
+                }
 
-            if(OnDataReceived != null)
-            {
-                _serialPort.DataReceived += (_, _) => OnDataReceived(_serialPort.ReadExisting());
-            }
-            
-            if(OnErrorReceived != null)
-            {
+                _serialPort.DataReceived += (_, _) => OnDataReceived();
                 _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
+                EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
             }
-
-            EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
-        }
-
-        public void CloseSerialPort()
-        {
-            if(_serialPort != null)
+            catch (Exception ex)
             {
-                _serialPort.Close();
                 _serialPort.Dispose();
                 _serialPort = null;
                 _circularByteBuffer = null;
-                EventAggregator.Instance.Publish(new SerialPortClosedEvent());
+                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex)));
+                throw;
             }
+            finally
+            {
+                _ctsOpen.Dispose();
+                _ctsOpen = null;
+            }
+        }
+
+        private static string GetExceptionMessage(Exception ex)
+        {
+            if (ex is UnauthorizedAccessException)
+            {
+                return "Serial port is already open.";
+            }
+            else if (ex is IOException)
+            {
+                return "Serial port IOException.";
+            }
+            else if (ex is OperationCanceledException)
+            {
+                return ex.Message;
+            }
+            else
+            {
+                return ex.Message;
+            }
+        }
+
+        public void CleanUp()
+        {
+            if(IsTryingToOpenSerialPort)
+            {
+                _ctsOpen.Cancel();
+            }
+            else
+            {
+                if (HasOpenSerialPort)
+                {
+                    Debug.Assert(_circularByteBuffer != null);
+                    _serialPort.Close();
+                    _serialPort.Dispose();
+                    _serialPort = null;
+                    _circularByteBuffer = null;
+                    EventAggregator.Instance.Publish(new SerialPortClosedEvent());
+                }
+            }
+        }
+
+        private void OnErrorReceived(SerialError error)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent($"Serial error: {error}."));
+        }
+
+        private void OnDataReceived()
+        {
+            string data = _serialPort.ReadExisting();
+            EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
         }
 
         public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)
