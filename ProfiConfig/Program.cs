@@ -30,8 +30,8 @@ namespace ProfiConfig
             var _statusAndTps1View = new StatusAndTps1View();
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
+            var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
-
             var _serialProvider = new SerialProvider();
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
@@ -40,7 +40,7 @@ namespace ProfiConfig
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
-            var _sessionService = new SessionService();
+            
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();
             _toolsCommands.Add(typeof(InfoCommand), new InfoCommand(_infoViewService));
@@ -56,11 +56,14 @@ namespace ProfiConfig
             var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
 
             
-            var _mainViewPresenter = new MainViewPresenter(_mainView, _messageBoxDisplayService, _profiConfigSettingsService, _sessionService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService,_reportingService);
-
-            //var _serialProvider = new SerialProvider();
-            //var _tps1EraseFlashService = new Tps1EraseFlashService();
-            //var _tps1StarterService = new Tps1StarterService();
+            var _mainViewPresenter = new MainViewPresenter(_mainView,
+                                                           _messageBoxDisplayService,
+                                                           _profiConfigSettingsService,
+                                                           _sessionService,
+                                                           _tps1BootLoaderService,
+                                                           _tps1ConfigService,
+                                                           _tps1UpdaterService,
+                                                           _reportingService);
 
             Application.Run(_mainView);
         }
