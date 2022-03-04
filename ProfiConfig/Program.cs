@@ -7,6 +7,7 @@ using System.Threading;
 using System.Windows.Forms;
 using ProfiConfig.Provider;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace ProfiConfig
 {
@@ -25,6 +26,11 @@ namespace ProfiConfig
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+            Thread.CurrentThread.CurrentUICulture = CultureInfo.InvariantCulture;
+            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
             var _toolsView = new ToolsView();
             var _statusAndTps1View = new StatusAndTps1View();

@@ -28,8 +28,8 @@ namespace ProfiConfig.View
             _test01Button.Visible = false;
             _test02Button.Visible = false;
 #endif
-            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new StatusMessageEvent("Test01 publish sync"));
-            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new StatusMessageEvent("Test02 publish async")));
+            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new LogInfoEvent("Test01 publish sync"));
+            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new LogInfoEvent("Test02 publish async")));
         }
 
         private void FillWithAvailableSerialPorts()

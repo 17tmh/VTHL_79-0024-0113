@@ -17,14 +17,18 @@ namespace ProfiConfig.Provider
         static private string onlyDots = new string('.', _circularByteBufferSize);
 
         private SerialPort _serialPort;
-        private CircularByteBuffer _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
+        private CircularByteBuffer _circularByteBuffer;
+
+        public SerialProvider()
+        {
+            EventAggregator.Instance.Subscribe<ExitEvent>(_ => CloseSerialPort());
+        }
 
         public async Task OpenSerialPortAsync(string port, CancellationToken cancellationToken,
             Action<string> OnDataReceived, Action<SerialError> OnErrorReceived, IProgress<object> p)
         {
-            _circularByteBuffer.Reset();
             _serialPort = new SerialPort(port, Tps1Baudrate);
-
+            _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
 
             //var mainTask = Task.Run(() => _serialPort.Open()).WithCancellation(cancellationToken);
             var mainTask = Task.Run(() => _serialPort.Open());
@@ -49,15 +53,20 @@ namespace ProfiConfig.Provider
             {
                 _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
             }
-            EventAggregator.Instance.Publish(new SerialPortOpenedEvent());
+
+            EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
         }
 
         public void CloseSerialPort()
         {
-            _serialPort?.Close();
-            _serialPort?.Dispose();
-            _serialPort = null;
-            EventAggregator.Instance.Publish(new SerialPortClosedEvent());
+            if(_serialPort != null)
+            {
+                _serialPort.Close();
+                _serialPort.Dispose();
+                _serialPort = null;
+                _circularByteBuffer = null;
+                EventAggregator.Instance.Publish(new SerialPortClosedEvent());
+            }
         }
 
         public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)

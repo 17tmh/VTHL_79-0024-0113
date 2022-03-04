@@ -27,23 +27,24 @@ namespace ProfiConfig.Commands
             string port = (string)argument;
             try
             {
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.OpenSerialPortAsync(port, new CancellationToken(), OnDataReceived, null, new Progress<object>(Progress));
             }
             catch (Exception ex)
             {
-                EventAggregator.Instance.Publish(new StatusMessageEvent(ex.Message));
+                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
             }
             
         }
 
         private void OnDataReceived(string data)
         {
-            EventAggregator.Instance.Publish(new Tps1UartDataReceivedEvent(data.Replace("\n\r", "\r\n")));
+            EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
         }
 
         private void Progress(object _)
         {
-            EventAggregator.Instance.Publish(new StatusMessageEvent("wait..."));
+            EventAggregator.Instance.Publish(new LogInfoEvent("Please wait..."));
         }
     }
 }

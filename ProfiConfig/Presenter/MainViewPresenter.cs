@@ -47,7 +47,9 @@ namespace ProfiConfig.Presenter
 
         private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
         {
-            _messageBoxDisplayService.ShowInformation("MainViewOnFormClosing");
+            EventAggregator.Instance.Publish(new ExitEvent());
+            _messageBoxDisplayService.ShowInformation("ProfiConfig shutting down.\r\n" +
+                                                      "Goodbye");
         }
 
         private void MainViewOnHelpRequested(object sender, HelpEventArgs hlpevent)
