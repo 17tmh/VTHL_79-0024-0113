@@ -33,7 +33,6 @@ namespace ProfiConfig.Commands
             {
                 IsEnabled = true;
             }
-            
         }
 
         private void Waiting(object _)
