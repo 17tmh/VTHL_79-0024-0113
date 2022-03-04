@@ -12,7 +12,7 @@ namespace ProfiConfig.Presenter
     {
         public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands)
         {
-            toolsView.WireCommandsWithView(commands);
+            toolsView.WireControlsWithCommands(commands);
             WireCommandsInternally(commands);
 
             foreach (var command in commands)
@@ -23,29 +23,29 @@ namespace ProfiConfig.Presenter
 
         private void WireCommandsInternally(Dictionary<Type, IToolsCommand> commands)
         {
-            SetIsEnableAsynchronous(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
-            SetIsEnableSynchronous(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
-            SetIsEnableSynchronous(commands[typeof(EraseFlashCommand)], commands[typeof(FullInitCommand)]);
+            WireIsEnabledAntiSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
+            WireIsEnabledSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
+            WireIsEnabledSymmetric(commands[typeof(EraseFlashCommand)], commands[typeof(FullInitCommand)]);
         }
 
-        private void SetIsEnableSynchronous(IToolsCommand inControl, IToolsCommand dependent)
+        private void WireIsEnabledSymmetric(IToolsCommand master, IToolsCommand slave)
         {
-            inControl.PropertyChanged += (_, ea) =>
+            master.PropertyChanged += (_, ea) =>
             {
                 if(ea.PropertyName == "IsEnabled")
                 {
-                    dependent.IsEnabled = inControl.IsEnabled;
+                    slave.IsEnabled = master.IsEnabled;
                 }
             };
         }
 
-        private void SetIsEnableAsynchronous(IToolsCommand inControl, IToolsCommand dependent)
+        private void WireIsEnabledAntiSymmetric(IToolsCommand master, IToolsCommand slave)
         {
-            inControl.PropertyChanged += (_, ea) =>
+            master.PropertyChanged += (_, ea) =>
             {
                 if (ea.PropertyName == "IsEnabled")
                 {
-                    dependent.IsEnabled = !inControl.IsEnabled;
+                    slave.IsEnabled = !master.IsEnabled;
                 }
             };
         }

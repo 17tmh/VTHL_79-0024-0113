@@ -18,8 +18,12 @@ namespace ProfiConfig.View
         public ToolsView()
         {
             InitializeComponent();
-            _serialPortComboBox.DropDown += (_, _) => ShowComPortsInDropDown();
+            InitTestButtons();
+            _serialPortComboBox.DropDown += (_, _) => ShowAvailableSerialPorts();
+        }
 
+        private void InitTestButtons()
+        {
 #if RELEASE
             _test01Button.Visible = false;
             _test02Button.Visible = false;
@@ -28,37 +32,44 @@ namespace ProfiConfig.View
             _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new StatusMessageEvent("Test02 publish async")));
         }
 
-        private void ShowComPortsInDropDown()
+        private void ShowAvailableSerialPorts()
         {
+            string[] availableSerialPorts = SerialPort.GetPortNames();
             _serialPortComboBox.Items.Clear();
-            _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
+            _serialPortComboBox.Items.AddRange(availableSerialPorts);
         }
 
-        public void WireCommandsWithView(Dictionary<Type, IToolsCommand> commands)
+        public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands)
         {
-            IToolsCommand c1 = commands[typeof(InfoCommand)];
-            commands[typeof(InfoCommand)].PropertyChanged += (_, _) => _infoButton.SetEnablePropertyThreadSafe(c1.IsEnabled, false);
-            _infoButton.Click += (_, _) => c1.Execute(null);
+            WireComboBoxToCommand(_serialPortComboBox, commands[typeof(OpenSerialPortCommand)]);
+            WireButtonToCommand(_infoButton, commands[typeof(InfoCommand)]);
+            WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)]);
+            WireButtonToCommand(_eraseFlashButton, commands[typeof(EraseFlashCommand)]);
+            WireButtonToCommand(_fullInitButton, commands[typeof(FullInitCommand)]);
+            WireButtonToCommand(_forceStartButton, commands[typeof(ForceStartCommand)]);
+        }
 
-            IToolsCommand c2 = commands[typeof(OpenSerialPortCommand)];
-            c2.PropertyChanged += (_, _) => _serialPortComboBox.SetEnablePropertyThreadSafe(c2.IsEnabled, false);
-            _serialPortComboBox.SelectedValueChanged += (_, _) => c2.Execute(_serialPortComboBox.Text);
+        private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
+        {
+            WireIsEnabledSymmetric(command, comboBox);
+            comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
+        }
 
-            IToolsCommand c3 = commands[typeof(CloseSerialPortCommand)];
-            c3.PropertyChanged += (_, _) => _closeSerialButton.SetEnablePropertyThreadSafe(c3.IsEnabled, false);
-            _closeSerialButton.Click += (_, _) => c3.Execute(null);
+        private void WireButtonToCommand(Button button, IToolsCommand command)
+        {
+            WireIsEnabledSymmetric(command, button);
+            button.Click += (_, _) => command.Execute(null);
+        }
 
-            IToolsCommand c4 = commands[typeof(EraseFlashCommand)];
-            c4.PropertyChanged += (_, _) => _eraseFlashButton.SetEnablePropertyThreadSafe(c4.IsEnabled, false);
-            _eraseFlashButton.Click += (_, _) => c4.Execute(null);
-
-            IToolsCommand c5 = commands[typeof(FullInitCommand)];
-            c5.PropertyChanged += (_, _) => _fullInitButton.SetEnablePropertyThreadSafe(c5.IsEnabled, false);
-            _fullInitButton.Click += (_, _) => c5.Execute(null);
-
-            IToolsCommand c6 = commands[typeof(ForceStartCommand)];
-            c6.PropertyChanged += (_, _) => _forceStartButton.SetEnablePropertyThreadSafe(c6.IsEnabled, false);
-            _forceStartButton.Click += (_, _) => c6.Execute(null);
+        private void WireIsEnabledSymmetric(IToolsCommand master, Control slave)
+        {
+            master.PropertyChanged += (_, ea) =>
+            {
+                if (ea.PropertyName == "IsEnabled")
+                {
+                    slave.SetEnablePropertyThreadSafe(master.IsEnabled, false);
+                }
+            };
         }
     }
 }

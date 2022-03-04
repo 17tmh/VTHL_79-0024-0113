@@ -6,6 +6,6 @@ namespace ProfiConfig.View
 {
     public interface IToolsView
     {
-        public void WireCommandsWithView(Dictionary<Type, IToolsCommand> commands);
+        public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands);
     }
 }
