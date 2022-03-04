@@ -44,14 +44,14 @@ namespace ProfiConfig.View
             this._serialPortComboBox.FormattingEnabled = true;
             this._serialPortComboBox.Location = new System.Drawing.Point(13, 13);
             this._serialPortComboBox.Name = "_serialPortComboBox";
-            this._serialPortComboBox.Size = new System.Drawing.Size(120, 23);
+            this._serialPortComboBox.Size = new System.Drawing.Size(246, 23);
             this._serialPortComboBox.TabIndex = 0;
             this._serialPortComboBox.TabStop = false;
             this._serialPortComboBox.Text = "Select serial port";
             // 
             // _eraseFlashButton
             // 
-            this._eraseFlashButton.Location = new System.Drawing.Point(139, 13);
+            this._eraseFlashButton.Location = new System.Drawing.Point(13, 42);
             this._eraseFlashButton.Name = "_eraseFlashButton";
             this._eraseFlashButton.Size = new System.Drawing.Size(120, 23);
             this._eraseFlashButton.TabIndex = 1;
@@ -71,7 +71,7 @@ namespace ProfiConfig.View
             // 
             // _closeSerialButton
             // 
-            this._closeSerialButton.Location = new System.Drawing.Point(13, 42);
+            this._closeSerialButton.Location = new System.Drawing.Point(265, 13);
             this._closeSerialButton.Name = "_closeSerialButton";
             this._closeSerialButton.Size = new System.Drawing.Size(120, 23);
             this._closeSerialButton.TabIndex = 3;
@@ -81,7 +81,7 @@ namespace ProfiConfig.View
             // 
             // _forceStartButton
             // 
-            this._forceStartButton.Location = new System.Drawing.Point(265, 13);
+            this._forceStartButton.Location = new System.Drawing.Point(265, 42);
             this._forceStartButton.Name = "_forceStartButton";
             this._forceStartButton.Size = new System.Drawing.Size(120, 23);
             this._forceStartButton.TabIndex = 4;
