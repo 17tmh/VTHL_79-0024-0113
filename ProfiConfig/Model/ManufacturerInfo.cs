@@ -13,11 +13,9 @@ namespace ProfiConfig.Model
     public class ManufacturerInfo
     {
         private static readonly Regex _manufacturerPattern;
-        private static readonly ManufacturerInfo _manufacturer_Rossmanith;
-        private static readonly ManufacturerInfo _manufacturer_Innotech;
+        public static readonly ManufacturerInfo Manufacturer_Rossmanith;
+        public static readonly ManufacturerInfo Manufacturer_Innotech;
         private static readonly List<ManufacturerInfo> _manufacturers;
-
-        public static ManufacturerInfo CurrentManufacturer { get; private set; }
 
         public string FullName { get; private set; }
         public string VthlShortName { get; private set; }
@@ -26,17 +24,12 @@ namespace ProfiConfig.Model
         {
             _manufacturerPattern = new Regex(@"^(\w+) \((\w+)\)$");
 
-            _manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
-            _manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
+            Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
+            Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
 
             _manufacturers = new List<ManufacturerInfo>();
-            _manufacturers.Add(_manufacturer_Rossmanith);
-            _manufacturers.Add(_manufacturer_Innotech);
-        }
-
-        public static void SetCurrentManufacturer(ManufacturerInfo manufacturer)
-        {
-            CurrentManufacturer = manufacturer;
+            _manufacturers.Add(Manufacturer_Rossmanith);
+            _manufacturers.Add(Manufacturer_Innotech);
         }
 
         public static bool IsValidManufacturer(ManufacturerInfo manufacturerUnderTest)
@@ -107,7 +100,6 @@ namespace ProfiConfig.Model
                 writer.WriteStringValue(value.ToString());
             }
         }
-
 
     }
 }

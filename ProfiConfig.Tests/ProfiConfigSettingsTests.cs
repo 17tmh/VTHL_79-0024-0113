@@ -27,7 +27,7 @@ namespace ProfiConfig.Tests
             _instance = new ProfiConfigSettings(
                 now,
                 now,
-                ManufacturerInfoService.Manufacturer_Innotech,
+                ManufacturerInfo.Manufacturer_Innotech,
                 macMin,
                 macMax,
                 serialMin,
@@ -91,7 +91,7 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_contain_valid_manufacturer()
         {
-            Assert.DoesNotThrow(() => _instance.ValidateManufacturer(ManufacturerInfoService.Manufacturers));
+            Assert.IsTrue(ManufacturerInfo.IsValidManufacturer(_instance.Manufacturer));
         }
 
     }
