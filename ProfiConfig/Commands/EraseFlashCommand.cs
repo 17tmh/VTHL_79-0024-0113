@@ -9,6 +9,7 @@ namespace ProfiConfig.Commands
         public EraseFlashCommand()
         {
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<EnterTps1UpdaterServiceEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object _)

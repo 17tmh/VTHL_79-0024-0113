@@ -62,40 +62,18 @@ namespace ProfiConfig.Provider
 
                 _serialPort.DataReceived += (_, _) => OnDataReceived();
                 _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
-                EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 _serialPort.Dispose();
                 _serialPort = null;
                 _circularByteBuffer = null;
-                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex)));
                 throw;
             }
             finally
             {
                 _ctsOpen.Dispose();
                 _ctsOpen = null;
-            }
-        }
-
-        private static string GetExceptionMessage(Exception ex)
-        {
-            if (ex is UnauthorizedAccessException)
-            {
-                return "Serial port is already open.";
-            }
-            else if (ex is IOException)
-            {
-                return "Serial port IOException.";
-            }
-            else if (ex is OperationCanceledException)
-            {
-                return ex.Message;
-            }
-            else
-            {
-                return ex.Message;
             }
         }
 
