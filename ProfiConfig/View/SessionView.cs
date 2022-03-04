@@ -15,15 +15,21 @@ namespace ProfiConfig.View
             // Handle the HelpRequested event, stop it from bubbling up.
             HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
 
-            _profinetDeviceComboBox.Items.AddRange(ProfinetDeviceInfo.GetAllDevices());
-
+            _profinetDeviceComboBox.DropDown += (_, _) => FillWithAvailableDevices();
             _continueButton.Click += (_, _) => DialogResult = DialogResult.OK;
             _quitButton.Click += (_, _) => DialogResult = DialogResult.Abort;
 
 #if DEBUG
             _orderIdTextBox.Text = "123";
+            FillWithAvailableDevices();
             _profinetDeviceComboBox.SelectedIndex = 0;
 #endif
+        }
+
+        private void FillWithAvailableDevices()
+        {
+            _profinetDeviceComboBox.Items.Clear();
+            _profinetDeviceComboBox.Items.AddRange(ProfinetDeviceInfo.GetAllDevices());
         }
     }
 }

@@ -19,7 +19,7 @@ namespace ProfiConfig.View
         {
             InitializeComponent();
             InitTestButtons();
-            _serialPortComboBox.DropDown += (_, _) => ShowAvailableSerialPorts();
+            _serialPortComboBox.DropDown += (_, _) => FillWithAvailableSerialPorts();
         }
 
         private void InitTestButtons()
@@ -32,11 +32,10 @@ namespace ProfiConfig.View
             _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new StatusMessageEvent("Test02 publish async")));
         }
 
-        private void ShowAvailableSerialPorts()
+        private void FillWithAvailableSerialPorts()
         {
-            string[] availableSerialPorts = SerialPort.GetPortNames();
             _serialPortComboBox.Items.Clear();
-            _serialPortComboBox.Items.AddRange(availableSerialPorts);
+            _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
         }
 
         public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands)
