@@ -60,8 +60,8 @@ namespace ProfiConfig.Provider
                     }
                 }
 
-                _serialPort.DataReceived += (_, _) => OnDataReceived();
-                _serialPort.ErrorReceived += (_, ea) => OnErrorReceived(ea.EventType);
+                _serialPort.DataReceived += OnDataReceived;
+                _serialPort.ErrorReceived += OnErrorReceived;
             }
             catch (Exception)
             {
@@ -75,6 +75,17 @@ namespace ProfiConfig.Provider
                 _ctsOpen.Dispose();
                 _ctsOpen = null;
             }
+        }
+
+        private void OnErrorReceived(object sender, SerialErrorReceivedEventArgs e)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent($"Serial error: {e.EventType}."));
+        }
+
+        private void OnDataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            string data = _serialPort.ReadExisting();
+            EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
         }
 
         public void CleanUp()
@@ -95,17 +106,6 @@ namespace ProfiConfig.Provider
                     EventAggregator.Instance.Publish(new SerialPortClosedEvent());
                 }
             }
-        }
-
-        private void OnErrorReceived(SerialError error)
-        {
-            EventAggregator.Instance.Publish(new LogInfoEvent($"Serial error: {error}."));
-        }
-
-        private void OnDataReceived()
-        {
-            string data = _serialPort.ReadExisting();
-            EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
         }
 
         public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)
