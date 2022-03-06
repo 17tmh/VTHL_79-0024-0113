@@ -11,7 +11,7 @@ namespace ProfiConfig.Commands
         public bool IsEnabled
         {
             get { return _isEnabled; }
-            set
+            protected set
             {
                 if (_isEnabled != value)
                 {
@@ -19,6 +19,28 @@ namespace ProfiConfig.Commands
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("IsEnabled"));
                 }
             }
+        }
+
+        protected void WireIsEnabledSymmetricWith(IToolsCommand otherCommand)
+        {
+            otherCommand.PropertyChanged += (_, ea) =>
+            {
+                if (ea.PropertyName == "IsEnabled")
+                {
+                    IsEnabled = otherCommand.IsEnabled;
+                }
+            };
+        }
+
+        protected void WireIsEnabledAntisymmetricWith(IToolsCommand otherCommand)
+        {
+            otherCommand.PropertyChanged += (_, ea) =>
+            {
+                if (ea.PropertyName == "IsEnabled")
+                {
+                    IsEnabled = !otherCommand.IsEnabled;
+                }
+            };
         }
 
         public void Init()

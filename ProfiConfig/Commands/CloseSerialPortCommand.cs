@@ -12,11 +12,12 @@ namespace ProfiConfig.Commands
         {
             _serialProvider = serialProvider;
             EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = false);
         }
 
         public override void Execute(object _)
         {
-            Debug.Assert(IsEnabled == true);
+            Debug.Assert(IsEnabled);
             _serialProvider.CleanUp();
         }
     }

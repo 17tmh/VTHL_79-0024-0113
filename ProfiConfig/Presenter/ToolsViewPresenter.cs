@@ -13,7 +13,7 @@ namespace ProfiConfig.Presenter
         public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands)
         {
             toolsView.WireControlsWithCommands(commands);
-            WireCommandsInternally(commands);
+            //WireCommandsInternally(commands);
 
             foreach (var command in commands)
             {
@@ -21,34 +21,34 @@ namespace ProfiConfig.Presenter
             }
         }
 
-        private void WireCommandsInternally(Dictionary<Type, IToolsCommand> commands)
-        {
-            WireIsEnabledAntiSymmetricOnTrue(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
-            WireIsEnabledAntiSymmetricOnTrue(commands[typeof(CloseSerialPortCommand)], commands[typeof(OpenSerialPortCommand)]);
-            WireIsEnabledSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
-            WireIsEnabledSymmetric(commands[typeof(EraseFlashCommand)], commands[typeof(FullInitCommand)]);
-        }
+        //private void WireCommandsInternally(Dictionary<Type, IToolsCommand> commands)
+        //{
+        //    WireIsEnabledAntiSymmetricOnTrue(commands[typeof(OpenSerialPortCommand)], commands[typeof(CloseSerialPortCommand)]);
+        //    WireIsEnabledAntiSymmetricOnTrue(commands[typeof(CloseSerialPortCommand)], commands[typeof(OpenSerialPortCommand)]);
+        //    WireIsEnabledSymmetric(commands[typeof(OpenSerialPortCommand)], commands[typeof(InfoCommand)]);
+        //    WireIsEnabledSymmetric(commands[typeof(SelectModeCommand)], commands[typeof(FullInitCommand)]);
+        //}
 
-        private void WireIsEnabledSymmetric(IToolsCommand master, IToolsCommand slave)
-        {
-            master.PropertyChanged += (_, ea) =>
-            {
-                if(ea.PropertyName == "IsEnabled")
-                {
-                    slave.IsEnabled = master.IsEnabled;
-                }
-            };
-        }
+        //private void WireIsEnabledSymmetric(IToolsCommand master, IToolsCommand slave)
+        //{
+        //    master.PropertyChanged += (_, ea) =>
+        //    {
+        //        if(ea.PropertyName == "IsEnabled")
+        //        {
+        //            slave.IsEnabled = master.IsEnabled;
+        //        }
+        //    };
+        //}
 
-        private void WireIsEnabledAntiSymmetricOnTrue(IToolsCommand master, IToolsCommand slave)
-        {
-            master.PropertyChanged += (_, ea) =>
-            {
-                if (ea.PropertyName == "IsEnabled" && master.IsEnabled == true)
-                {
-                    slave.IsEnabled = !master.IsEnabled;
-                }
-            };
-        }
+        //private void WireIsEnabledAntiSymmetricOnTrue(IToolsCommand master, IToolsCommand slave)
+        //{
+        //    master.PropertyChanged += (_, ea) =>
+        //    {
+        //        if (ea.PropertyName == "IsEnabled" && master.IsEnabled == true)
+        //        {
+        //            slave.IsEnabled = !master.IsEnabled;
+        //        }
+        //    };
+        //}
     }
 }

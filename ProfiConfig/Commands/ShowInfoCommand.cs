@@ -4,18 +4,19 @@ using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
-    public class InfoCommand : CommandBase
+    public class ShowInfoCommand : CommandBase
     {
         private readonly IInfoService _infoViewService;
 
-        public InfoCommand(IInfoService infoViewService)
+        public ShowInfoCommand(IInfoService infoViewService, IToolsCommand otherCommand)
         {
             _infoViewService = infoViewService;
+            WireIsEnabledSymmetricWith(otherCommand);
         }
 
         public override void Execute(object _)
         {
-            Debug.Assert(IsEnabled == true);
+            Debug.Assert(IsEnabled);
             _infoViewService.ShowInfo();
         }
     }

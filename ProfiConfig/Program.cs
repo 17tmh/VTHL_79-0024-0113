@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using ProfiConfig.Provider;
 using System.Collections.Generic;
 using System.Globalization;
+using ProfiConfig.StateMachine;
 
 namespace ProfiConfig
 {
@@ -46,15 +47,21 @@ namespace ProfiConfig
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
-            
+
+            var _configStateMachine = new ConfigStateMachine();
+
+            var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
+            var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);
+            var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
+            var _selectModeCommand = new SelectModeCommand(_configStateMachine);
+            var _startCommand = new StartCommand();
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();
-            _toolsCommands.Add(typeof(InfoCommand), new InfoCommand(_infoViewService));
-            _toolsCommands.Add(typeof(OpenSerialPortCommand), new OpenSerialPortCommand(_serialProvider));
-            _toolsCommands.Add(typeof(CloseSerialPortCommand), new CloseSerialPortCommand(_serialProvider));
-            _toolsCommands.Add(typeof(EraseFlashCommand), new EraseFlashCommand());
-            _toolsCommands.Add(typeof(FullInitCommand), new FullInitCommand());
-            _toolsCommands.Add(typeof(ForceStartCommand), new ForceStartCommand());
+            _toolsCommands.Add(_openSerialPortCommand.GetType(), _openSerialPortCommand);
+            _toolsCommands.Add(_closeSerialPortCommand.GetType(), _closeSerialPortCommand);
+            _toolsCommands.Add(_showInfoViewCommand.GetType(), _showInfoViewCommand);
+            _toolsCommands.Add(_selectModeCommand.GetType(), _selectModeCommand);
+            _toolsCommands.Add(_startCommand.GetType(), _startCommand);
 
             var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
             

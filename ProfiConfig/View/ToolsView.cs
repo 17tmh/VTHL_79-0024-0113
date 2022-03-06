@@ -41,11 +41,11 @@ namespace ProfiConfig.View
         public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands)
         {
             WireComboBoxToCommand(_serialPortComboBox, commands[typeof(OpenSerialPortCommand)]);
-            WireButtonToCommand(_infoButton, commands[typeof(InfoCommand)]);
-            WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)]);
-            WireButtonToCommand(_eraseFlashButton, commands[typeof(EraseFlashCommand)]);
-            WireButtonToCommand(_fullInitButton, commands[typeof(FullInitCommand)]);
-            WireButtonToCommand(_forceStartButton, commands[typeof(ForceStartCommand)]);
+            WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
+            WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)], null);
+            WireButtonToCommand(_forceStartButton, commands[typeof(StartCommand)], null);
+            WireButtonToCommand(_eraseFlashButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeEraseFlash);
+            WireButtonToCommand(_fullInitButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeFullInit);
         }
 
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
@@ -54,10 +54,10 @@ namespace ProfiConfig.View
             comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
         }
 
-        private void WireButtonToCommand(Button button, IToolsCommand command)
+        private void WireButtonToCommand(Button button, IToolsCommand command, object arg)
         {
             WireIsEnabledSymmetric(command, button);
-            button.Click += (_, _) => command.Execute(null);
+            button.Click += (_, _) => command.Execute(arg);
         }
 
         private void WireIsEnabledSymmetric(IToolsCommand master, Control slave)

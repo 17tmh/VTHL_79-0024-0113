@@ -4,7 +4,7 @@ namespace ProfiConfig.Commands
 {
     public interface IToolsCommand : INotifyPropertyChanged
     {
-        bool IsEnabled { get; set; }
+        bool IsEnabled { get; }
 
         void Init();
         void Execute(object argument);

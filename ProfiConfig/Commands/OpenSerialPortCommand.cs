@@ -9,7 +9,7 @@ namespace ProfiConfig.Commands
 {
     public class OpenSerialPortCommand : CommandBase
     {
-        private ISerialProvider _serialProvider;
+        private readonly ISerialProvider _serialProvider;
 
         public OpenSerialPortCommand(ISerialProvider serialProvider)
         {
@@ -21,7 +21,7 @@ namespace ProfiConfig.Commands
 
         public override async void Execute(object argument)
         {
-            Debug.Assert(IsEnabled == true);
+            Debug.Assert(IsEnabled);
             IsEnabled = false;
 
             string port = (string)argument;
@@ -30,7 +30,7 @@ namespace ProfiConfig.Commands
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.OpenSerialPortAsync(port, 1000, new Progress<object>(Waiting));
                 EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
-                //EventAggregator.Instance.Publish(new EnterTps1UpdaterServiceEvent());
+                EventAggregator.Instance.Publish(new ReadyForNewModule());
             }
             catch (Exception ex)
             {

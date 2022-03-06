@@ -1,0 +1,7 @@
+﻿namespace ProfiConfig.StateMachine
+{
+    public interface IConfigStateMachine
+    {
+        ConfigStateMachine.ConfigMode Mode { get; set; }
+    }
+}

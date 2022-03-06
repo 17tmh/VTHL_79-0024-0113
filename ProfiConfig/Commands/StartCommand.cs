@@ -4,16 +4,15 @@ using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
-    public class FullInitCommand : CommandBase
+    public class StartCommand : CommandBase
     {
-        public FullInitCommand()
+        public StartCommand()
         {
-            //EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
         }
 
         public override void Execute(object _)
         {
-            Debug.Assert(IsEnabled == true);
+            Debug.Assert(IsEnabled);
             throw new NotImplementedException();
         }
     }
