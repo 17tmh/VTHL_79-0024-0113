@@ -1,5 +1,6 @@
 ﻿using Appccelerate.StateMachine;
 using Appccelerate.StateMachine.AsyncMachine;
+using ProfiConfig.Events;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -22,11 +23,26 @@ namespace ProfiConfig.StateMachine
             Idle,
             Active,
             WaitingForStart,
+            Download,
+            WaitingForPrecessingEraseFlash,
+            WaitingForPrecessingStarter,
+            TransmitConfiguration,
+            UpdateUpdater,
+            UpdateTarget,
         }
 
         public enum Event
         {
-            BeginNewModule,
+            ModeSelected,
+            Start,
+            Tps1ExpectsCommand,
+            Tps1ShowsDownloadProgress,
+            Tps1ExpectsConfiguration,
+            Tps1ExpectsUpdaterImage,
+            Tps1ExpectsTargetImage,
+            Tps1ShowsSuccessfulConfiguration,
+            DownloadFinished,
+            Abort,
         }
 
         public ConfigMode Mode { get; set; }
@@ -34,11 +50,10 @@ namespace ProfiConfig.StateMachine
 
         public ConfigStateMachine()
         {
-            BuildStateMachine();
-            SetUpDebugInfo();
+            BuildAndStartStateMachine();
         }
 
-        private void BuildStateMachine()
+        private void BuildAndStartStateMachine()
         {
             var builder = new StateMachineDefinitionBuilder<State, Event>();
 
@@ -47,13 +62,34 @@ namespace ProfiConfig.StateMachine
             builder
                 .DefineHierarchyOn(State.Active)
                 .WithHistoryType(HistoryType.None)
-                .WithInitialSubState(State.WaitingForStart);
+                .WithInitialSubState(State.WaitingForStart)
+                .WithSubState(State.Download)
+                .WithSubState(State.WaitingForPrecessingEraseFlash)
+                .WithSubState(State.WaitingForPrecessingStarter)
+                .WithSubState(State.TransmitConfiguration)
+                .WithSubState(State.UpdateUpdater)
+                .WithSubState(State.UpdateTarget);
 
-            //builder
-            //    .In(State.Active)
-            //    .On
+            builder
+                .In(State.Idle)
+                .On(Event.ModeSelected)
+                .Goto(State.WaitingForStart);
+
+            builder
+                .In(State.Active)
+                .On(Event.Abort)
+                .Goto(State.Idle);
 
             _sm = builder.Build().CreateActiveStateMachine();
+
+            SetUpDebugInfo();
+
+            _sm.Start();
+        }
+
+        public void Fire(Event @event)
+        {
+            _sm.Fire(@event);
         }
 
         private void SetUpDebugInfo()
@@ -63,5 +99,6 @@ namespace ProfiConfig.StateMachine
             _sm.TransitionBegin += (_, ea) => Debug.WriteLine($"TransitionBegin: {ea.StateId} / {ea.EventId}");
             _sm.TransitionCompleted += (_, ea) => Debug.WriteLine($"TransitionCompleted: {ea.StateId} / {ea.EventId}");
         }
+
     }
 }

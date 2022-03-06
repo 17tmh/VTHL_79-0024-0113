@@ -37,6 +37,7 @@ namespace ProfiConfig.Commands
                 EventAggregator.Instance.Publish(new LogInfoEvent("Full Init selected."));
             }
 
+            _configStateMachine.Fire(ConfigStateMachine.Event.ModeSelected);
         }
 
     }
