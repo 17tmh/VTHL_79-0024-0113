@@ -18,17 +18,17 @@ namespace ProfiConfig.Provider
         private const int _tps1Baudrate = 115200;
         private const int progressTimeout = 300;
 
-        private IConfigStateMachine _configStateMachine;
-
         private SerialPort _serialPort;
         private ITps1UartParser _tps1UartParser;
         private CancellationTokenSource _ctsOpen;
         private bool IsTryingToOpenSerialPort { get { return _ctsOpen != null; } }
         private bool HasOpenSerialPort { get {return _serialPort != null && _serialPort.IsOpen; } }
 
-        public SerialProvider(IConfigStateMachine configStateMachine)
+        public Tps1UartParser.ParsingResult Tps1ParsingResult { get; private set; }
+        public event EventHandler Tps1Event;
+
+        public SerialProvider()
         {
-            _configStateMachine = configStateMachine;
             EventAggregator.Instance.Subscribe<ExitEvent>(_ => CleanUp());
         }
 
@@ -91,30 +91,10 @@ namespace ProfiConfig.Provider
             EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
 
             _tps1UartParser.Feed(data);
-            switch (_tps1UartParser.Result)
+            Tps1ParsingResult = _tps1UartParser.Parse();
+            if(Tps1ParsingResult != Tps1UartParser.ParsingResult.None)
             {
-                case Tps1UartParser.ParsingResult.None:
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ExpectsCommand:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ExpectsCommand);
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ShowsDownloadProgress:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ShowsDownloadProgress);
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ExpectsConfiguration);
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ExpectsUpdaterImage);
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ExpectsTargetImage);
-                    break;
-                case Tps1UartParser.ParsingResult.Tps1ShowsSuccessfulConfiguration:
-                    _configStateMachine.Fire(ConfigStateMachine.Event.Tps1ShowsSuccessfulConfiguration);
-                    break;
-                default:
-                    throw new ReachedUnreachableCodeException();
+                Tps1Event?.Invoke(this, EventArgs.Empty);
             }
         }
 

@@ -37,17 +37,19 @@ namespace ProfiConfig
             var _statusAndTps1View = new StatusAndTps1View();
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
+            var _serialProvider = new SerialProvider();
+
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
             var _profiConfigSettingsService = new ProfiConfigSettingsService();
-            var _tps1BootLoaderService = new Tps1BootLoaderService();
+            var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider);
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
 
-            var _configStateMachine = new ConfigStateMachine(_tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService);
-            var _serialProvider = new SerialProvider(_configStateMachine);
+            var _configStateMachine = new ConfigStateMachine(_serialProvider, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService);
+            
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);

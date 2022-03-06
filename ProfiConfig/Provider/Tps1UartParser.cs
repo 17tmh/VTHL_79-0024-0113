@@ -35,8 +35,6 @@ namespace ProfiConfig.Provider
             Debug.Assert(BufferSize == _whenModuleConfiguredSuccessfully.Length);
         }
 
-        public ParsingResult Result { get { return Parse(); } }
-
         public Tps1UartParser()
         {
             _buffer = new CircularByteBuffer(BufferSize, '-');
@@ -44,7 +42,7 @@ namespace ProfiConfig.Provider
 
         public void Feed(string fromTps1Uart) => _buffer.WriteString(fromTps1Uart);
 
-        private ParsingResult Parse()
+        public ParsingResult Parse()
         {
             string buffer = _buffer.ContentAsString;
 
