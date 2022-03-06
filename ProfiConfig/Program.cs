@@ -54,7 +54,7 @@ namespace ProfiConfig
             var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
             var _selectModeCommand = new SelectModeCommand(_configStateMachine);
-            var _startCommand = new StartCommand();
+            var _startCommand = new StartCommand(_configStateMachine);
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();
             _toolsCommands.Add(_openSerialPortCommand.GetType(), _openSerialPortCommand);

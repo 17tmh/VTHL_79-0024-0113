@@ -18,7 +18,7 @@ namespace ProfiConfig.StateMachine
             FullInit,
         }
 
-        enum State
+        public enum State
         {
             Idle,
             Active,
@@ -81,6 +81,9 @@ namespace ProfiConfig.StateMachine
                 .Goto(State.Idle);
 
             _sm = builder.Build().CreateActiveStateMachine();
+
+            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
+            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
 
             SetUpDebugInfo();
 

@@ -27,6 +27,12 @@ namespace ProfiConfig.Presenter
             
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(
                 _ => statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
+
+            EventAggregator.Instance.Subscribe<LeaveStateEvent>(
+                ea => statusAndTps1View.StatusTextBoxAppendLine($"Left state: {ea.OldState}"));
+
+            EventAggregator.Instance.Subscribe<EnterStateEvent>(
+                ea => statusAndTps1View.StatusTextBoxAppendLine($"Reached state: {ea.NewState}"));
         }
 
         private string GetWelcomeMessage()

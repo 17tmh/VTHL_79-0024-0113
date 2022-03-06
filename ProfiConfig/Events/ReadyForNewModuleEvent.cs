@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Events
 {
-    public class ReadyForNewModule : IApplicationEvent
+    public class ReadyForNewModuleEvent : IApplicationEvent
     {
     }
 }

@@ -16,7 +16,7 @@ namespace ProfiConfig.Commands
         {
             _configStateMachine = configStateMachine;
             EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = false);
-            EventAggregator.Instance.Subscribe<ReadyForNewModule>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<ReadyForNewModuleEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object modeObject)
