@@ -1,15 +1,14 @@
 ﻿using ProfiConfig.Commands;
-using ProfiConfig.Events;
+using ProfiConfig.Utils;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.IO.Ports;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
+#if DEBUG
+using ProfiConfig.Events;
+#endif
 
 namespace ProfiConfig.View
 {
@@ -28,8 +27,10 @@ namespace ProfiConfig.View
             _test01Button.Visible = false;
             _test02Button.Visible = false;
 #endif
+#if DEBUG
             _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new LogInfoEvent("Test01 publish sync"));
             _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new LogInfoEvent("Test02 publish async")));
+#endif
         }
 
         private void FillWithAvailableSerialPorts()
