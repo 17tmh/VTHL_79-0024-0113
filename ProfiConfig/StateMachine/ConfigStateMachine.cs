@@ -1,6 +1,7 @@
 ﻿using Appccelerate.StateMachine;
 using Appccelerate.StateMachine.AsyncMachine;
 using ProfiConfig.Events;
+using ProfiConfig.Services;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -48,8 +49,18 @@ namespace ProfiConfig.StateMachine
         public ConfigMode Mode { get; set; }
         private AsyncActiveStateMachine<State, Event> _sm;
 
-        public ConfigStateMachine()
+        private ITps1BootLoaderService _tps1BootLoaderService;
+        private ITps1ConfigService _tps1ConfigService;
+        private ITps1UpdaterService _tps1UpdaterService;
+
+        public ConfigStateMachine(ITps1BootLoaderService tps1BootLoaderService,
+                                  ITps1ConfigService tps1ConfigService,
+                                  ITps1UpdaterService tps1UpdaterService)
         {
+            _tps1BootLoaderService = tps1BootLoaderService;
+            _tps1ConfigService = tps1ConfigService;
+            _tps1UpdaterService = tps1UpdaterService;
+
             BuildStateMachine();
             _sm.Start();
             SetUpEventAggregrator();
