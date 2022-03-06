@@ -50,15 +50,44 @@ namespace ProfiConfig.StateMachine
 
         public ConfigStateMachine()
         {
-            BuildAndStartStateMachine();
+            BuildStateMachine();
+            _sm.Start();
+            SetUpEventAggregrator();
+            SetUpDebugInfo();
         }
 
-        private void BuildAndStartStateMachine()
+        private void BuildStateMachine()
         {
             var builder = new StateMachineDefinitionBuilder<State, Event>();
 
-            builder.WithInitialState(State.Idle);
+            SetUpInitialState(builder);
+            SetUpHierarchy(builder);
+            SetUpStates(builder);
 
+            _sm = builder.Build().CreateActiveStateMachine();
+        }
+
+        private void SetUpEventAggregrator()
+        {
+            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
+            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
+        }
+
+        private void SetUpStates(StateMachineDefinitionBuilder<State, Event> builder)
+        {
+            builder
+                .In(State.Idle)
+                .On(Event.ModeSelected)
+                .Goto(State.WaitingForStart);
+
+            builder
+                .In(State.Active)
+                .On(Event.Abort)
+                .Goto(State.Idle);
+        }
+
+        private void SetUpHierarchy(StateMachineDefinitionBuilder<State, Event> builder)
+        {
             builder
                 .DefineHierarchyOn(State.Active)
                 .WithHistoryType(HistoryType.None)
@@ -69,25 +98,11 @@ namespace ProfiConfig.StateMachine
                 .WithSubState(State.TransmitConfiguration)
                 .WithSubState(State.UpdateUpdater)
                 .WithSubState(State.UpdateTarget);
+        }
 
-            builder
-                .In(State.Idle)
-                .On(Event.ModeSelected)
-                .Goto(State.WaitingForStart);
-
-            builder
-                .In(State.Active)
-                .On(Event.Abort)
-                .Goto(State.Idle);
-
-            _sm = builder.Build().CreateActiveStateMachine();
-
-            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
-            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
-
-            SetUpDebugInfo();
-
-            _sm.Start();
+        private void SetUpInitialState(StateMachineDefinitionBuilder<State, Event> builder)
+        {
+            builder.WithInitialState(State.Idle);
         }
 
         public void Fire(Event @event)
