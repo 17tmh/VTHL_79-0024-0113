@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Events;
+using ProfiConfig.Exceptions;
 using ProfiConfig.Utils;
 using System;
 using System.Diagnostics;
@@ -14,12 +15,10 @@ namespace ProfiConfig.Provider
     public class SerialProvider : ISerialProvider
     {
         private const int _tps1Baudrate = 115200;
-        private const int _circularByteBufferSize = 20;
         private const int progressTimeout = 300;
-        private static readonly string onlyDots = new string('.', _circularByteBufferSize);
 
         private SerialPort _serialPort;
-        private CircularByteBuffer _circularByteBuffer;
+        private ITps1UartParser _tps1UartParser;
         private CancellationTokenSource _ctsOpen;
         private bool IsTryingToOpenSerialPort { get { return _ctsOpen != null; } }
         private bool HasOpenSerialPort { get {return _serialPort != null && _serialPort.IsOpen; } }
@@ -34,7 +33,7 @@ namespace ProfiConfig.Provider
             try
             {
                 _serialPort = new SerialPort(port, _tps1Baudrate);
-                _circularByteBuffer = new CircularByteBuffer(_circularByteBufferSize, '-');
+                _tps1UartParser = new Tps1UartParser();
                 _ctsOpen = new CancellationTokenSource();
                 var openTask = Task.Run(() => _serialPort.Open()).WithCancellation(_ctsOpen.Token);
                 var progressTask = Task.Delay(progressTimeout);
@@ -67,7 +66,7 @@ namespace ProfiConfig.Provider
             {
                 _serialPort.Dispose();
                 _serialPort = null;
-                _circularByteBuffer = null;
+                _tps1UartParser = null;
                 throw;
             }
             finally
@@ -86,6 +85,27 @@ namespace ProfiConfig.Provider
         {
             string data = _serialPort.ReadExisting();
             EventAggregator.Instance.Publish(new LogTp1UartEvent(data.Replace("\n\r", "\r\n")));
+
+            _tps1UartParser.Feed(data);
+            switch (_tps1UartParser.Result)
+            {
+                case Tps1UartParser.ParsingResult.None:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ExpectsCommand:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ShowsDownloadProgress:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
+                    break;
+                case Tps1UartParser.ParsingResult.Tps1ShowsSuccessfulConfiguration:
+                    break;
+                default:
+                    throw new ReachedUnreachableCodeException();
+            }
         }
 
         public void CleanUp()
@@ -98,11 +118,11 @@ namespace ProfiConfig.Provider
             {
                 if (HasOpenSerialPort)
                 {
-                    Debug.Assert(_circularByteBuffer != null);
+                    Debug.Assert(_tps1UartParser != null);
                     _serialPort.Close();
                     _serialPort.Dispose();
                     _serialPort = null;
-                    _circularByteBuffer = null;
+                    _tps1UartParser = null;
                     EventAggregator.Instance.Publish(new SerialPortClosedEvent());
                 }
             }
