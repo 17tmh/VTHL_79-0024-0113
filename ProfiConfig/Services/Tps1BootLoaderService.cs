@@ -50,8 +50,9 @@ namespace ProfiConfig.Services
         //{
         //    try
         //    {
-        //        var maintask = PerformMotorolaSrecFileDownload
-        //        var timeoutTask
+
+        //        var maintask = _serialProvider.PerformMotorolaSrecFileDownloadAsync(globalStateMachineToken);
+        //        var timeoutTask 
         //    }
         //    catch (System.Exception)
         //    {
