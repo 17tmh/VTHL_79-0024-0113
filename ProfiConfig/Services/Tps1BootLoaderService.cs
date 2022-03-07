@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Properties;
+﻿using ProfiConfig.Exceptions;
+using ProfiConfig.Properties;
 using ProfiConfig.Provider;
 using System;
 using System.IO;
@@ -9,7 +10,7 @@ namespace ProfiConfig.Services
 {
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
-        enum DownloadFile
+        public enum File
         {
             EraseFlash,
             Starter,
@@ -32,14 +33,14 @@ namespace ProfiConfig.Services
 
         public void ValidateFiles()
         {
-            if (!File.Exists(_tps1EraseFlashFilePath))
+            if (!System.IO.File.Exists(_tps1EraseFlashFilePath))
             {
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{_tps1EraseFlashFilePath}\r\n" +
                                                 $"Please check your setup!");
             }
 
-            if (!File.Exists(_tps1StarterFilePath))
+            if (!System.IO.File.Exists(_tps1StarterFilePath))
             {
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{_tps1StarterFilePath}\r\n" +
@@ -68,8 +69,8 @@ namespace ProfiConfig.Services
         /// </summary>
         private async Task WriteCommandAsync(char command, int timeout, CancellationToken token)
         {
-            var ctsTimeout = new CancellationTokenSource(timeout);
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, ctsTimeout.Token);
+            var timeoutCts = new CancellationTokenSource(timeout);
+            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token);
 
             try
             {
@@ -77,61 +78,76 @@ namespace ProfiConfig.Services
             }
             catch (Exception ex)
             {
-                if (ex is OperationCanceledException && ctsTimeout.IsCancellationRequested)
+                if (ex is OperationCanceledException && timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
                 else
                     throw;
             }
             finally
             {
-                ctsTimeout.Dispose();
+                timeoutCts.Dispose();
                 linkedCts.Dispose();
             }
         }
 
+        public async Task DownloadFile(File file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
+        {
+            var timeoutCts = new CancellationTokenSource(timeout);
+            var noProgressCts = new CancellationTokenSource();
+            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token, noProgressCts.Token);
 
-        //private async Task DownloadAndStartFileAsync(DownloadFile file)
-        //{
-        //    try
-        //    {
-        //        string path;
-        //        switch (file)
-        //        {
-        //            case DownloadFile.EraseFlash:
-        //                path = _tpsEraseFlash;
-        //                break;
-        //            case DownloadFile.Starter:
-        //                path = _tpsStarter;
-        //                break;
-        //            default:
-        //                throw new InvalidOperationException("Invalid function argument.");
-        //        }
+            try
+            {
+                _tps1UartParser.GetAndResetProgressFlag();
+                _ = CancelIfNoProgressAsync(3, 2000, noProgressCts);
+                await _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
+            }
+            catch (Exception ex)
+            {
+                if (ex is OperationCanceledException && timeoutCts.IsCancellationRequested)
+                    throw new TimeoutException();
+                else if (ex is OperationCanceledException && noProgressCts.IsCancellationRequested)
+                    throw new NoProgressDetectedException();
+                else
+                    throw;
+            }
+            finally
+            {
+                timeoutCts.Dispose();
+                noProgressCts.Dispose();
+                linkedCts.Dispose();
+            }
+        }
 
-        //        _ctsDownload = new CancellationTokenSource();
-        //        _mainView.StatusTextBoxAppendLine($"Starting download ...");
-        //        await _serialProvider.PerformMotorolaSrecFileDownload(_ctsDownload.Token);
-        //        await Task.Delay(500);
-        //        await _serialProvider.DownloadFileAsync(path, _ctsDownload.Token,
-        //            new Progress<int>(percent => _mainView.StatusTextBoxAppendLine($"Download progress: {percent}%")));
-        //        await Task.Delay(500);
-        //        await _serialProvider.StartDownloadedProgram(_ctsDownload.Token);
-        //        await _sm.Fire(Event.DownloadFinished);
-        //    }
-        //    catch (OperationCanceledException)
-        //    {
-        //        _mainView.StatusTextBoxAppendLine("Download was canceld.");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _mainView.StatusTextBoxAppendLine($"Download error:");
-        //        _mainView.StatusTextBoxAppendLine(ex.Message);
-        //        await _sm.Fire(Event.Terminate);
-        //    }
-        //    finally
-        //    {
-        //        _ctsDownload.Dispose();
-        //        _ctsDownload = null;
-        //    }
-        //}
+        private async Task CancelIfNoProgressAsync(int iterations, int waitTime, CancellationTokenSource cts)
+        {
+            for (int i = 0; i < iterations; i++)
+            {
+                await Task.Delay(waitTime);
+                if (_tps1UartParser.GetAndResetProgressFlag() == false)
+                {
+                    //try
+                    //{
+                        cts.Cancel();
+                    //}
+                    //catch (ObjectDisposedException)
+                    //{
+                    //}
+                }
+            }
+        }
+
+        private string GetPath(File file)
+        {
+            switch (file)
+            {
+                case File.EraseFlash:
+                    return _tps1EraseFlashFilePath;
+                case File.Starter:
+                    return _tps1StarterFilePath;
+                default:
+                    throw new ReachedUnreachableCodeException();
+            }
+        }
     }
 }

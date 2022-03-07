@@ -31,8 +31,8 @@ namespace ProfiConfig.Provider
             _serialPort = new SerialPort(port, baudrate);
             _ctsCancelFromCleanUp = new CancellationTokenSource();
 
-            var ctsTimeout = new CancellationTokenSource(timeout);
-            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsCancelFromCleanUp.Token, ctsTimeout.Token);
+            var timeoutCts = new CancellationTokenSource(timeout);
+            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsCancelFromCleanUp.Token, timeoutCts.Token);
 
             try
             {
@@ -55,7 +55,7 @@ namespace ProfiConfig.Provider
                 _serialPort.Dispose();
                 _serialPort = null;
 
-                if (ex is OperationCanceledException && ctsTimeout.IsCancellationRequested)
+                if (ex is OperationCanceledException && timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
                 else
                     throw;
@@ -65,7 +65,7 @@ namespace ProfiConfig.Provider
                 _ctsCancelFromCleanUp.Dispose();
                 _ctsCancelFromCleanUp = null;
 
-                ctsTimeout.Dispose();
+                timeoutCts.Dispose();
                 linkedCts.Dispose();
             }
         }
