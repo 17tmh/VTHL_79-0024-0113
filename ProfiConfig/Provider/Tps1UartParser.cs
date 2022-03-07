@@ -28,11 +28,11 @@ namespace ProfiConfig.Provider
         private ISerialProvider _serialProvider;
         private ICircularByteBuffer _buffer;
 
-        //private object progressLock = new object();
+        private object progressLock = new object();
 
         public ParsingResult Result { get; private set; }
         public event EventHandler EventFound;
-        //public bool progressDetected;
+        public bool progressDetected;
 
         static Tps1UartParser()
         {
@@ -54,9 +54,13 @@ namespace ProfiConfig.Provider
         {
             _buffer.WriteString(_serialProvider.Data);
             Result = Parse();
+
             if(Result != ParsingResult.None)
             {
-                EventFound?.Invoke(this, EventArgs.Empty);
+                if (Result == ParsingResult.Tps1ShowsDownloadProgress)
+                    SetProgressFlag();
+                else
+                    EventFound?.Invoke(this, EventArgs.Empty);
             }
         }
 
@@ -64,37 +68,42 @@ namespace ProfiConfig.Provider
         {
             string buffer = _buffer.ContentAsString;
 
-            if (ResetIfTrue(buffer.Contains(" >")))
+            if (ResetBufferIfTrue(buffer.Contains(" >")))
                 return ParsingResult.Tps1ExpectsCommand;
-            if (ResetIfTrue(buffer == _whenDownloadProgresses))
+            if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
                 return ParsingResult.Tps1ShowsDownloadProgress;
-            if (ResetIfTrue(buffer == _whenReadyForConfiguration))
+            if (ResetBufferIfTrue(buffer == _whenReadyForConfiguration))
                 return ParsingResult.Tps1ExpectsConfiguration;
-            if (ResetIfTrue(buffer == _whenReadyForUpdaterImage))
+            if (ResetBufferIfTrue(buffer == _whenReadyForUpdaterImage))
                 return ParsingResult.Tps1ExpectsUpdaterImage;
-            if (ResetIfTrue(buffer == _whenReadyForTargetImage))
+            if (ResetBufferIfTrue(buffer == _whenReadyForTargetImage))
                 return ParsingResult.Tps1ExpectsTargetImage;
-            if (ResetIfTrue(buffer == _whenModuleConfiguredSuccessfully))
+            if (ResetBufferIfTrue(buffer == _whenModuleConfiguredSuccessfully))
                 return ParsingResult.Tps1ShowsSuccessfulConfiguration;
 
             return ParsingResult.None;
         }
 
-        //public bool PollForProgress()
-        //{
-        //    bool copy;
-        //    lock(progressLock)
-        //    {
-        //        copy = progressDetected;
-        //        if (progressDetected)
-        //        {
-        //            progressDetected = false;
-        //        }
-        //    }
-        //    return copy;
-        //}
+        public bool GetAndResetProgressFlag()
+        {
+            bool copy;
+            lock (progressLock)
+            {
+                copy = progressDetected;
+                progressDetected = false;
+            }
+            return copy;
+        }
 
-        private bool ResetIfTrue(bool value)
+        private void SetProgressFlag()
+        {
+            lock (progressLock)
+            {
+                progressDetected = true;
+            }
+        }
+
+        private bool ResetBufferIfTrue(bool value)
         {
             if(value)
             {

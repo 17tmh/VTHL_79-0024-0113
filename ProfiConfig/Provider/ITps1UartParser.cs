@@ -6,7 +6,7 @@ namespace ProfiConfig.Provider
     {
         public Tps1UartParser.ParsingResult Result { get; }
         public event EventHandler EventFound;
-        //bool PollForProgress();
+        bool GetAndResetProgressFlag();
 
         //Tps1UartParser.ParsingResult Parse();
         //void Feed(string fromTps1Uart);
