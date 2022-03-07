@@ -7,6 +7,8 @@ using System;
 
 using System.Diagnostics;
 using ProfiConfig.Exceptions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace ProfiConfig.StateMachine
 {
@@ -46,6 +48,10 @@ namespace ProfiConfig.StateMachine
 
         public ConfigMode Mode { get; set; }
         private AsyncActiveStateMachine<State, Event> _sm;
+
+        private CancellationTokenSource _smCts;
+
+        private Tps1BootLoaderService.BootLoaderFile _file;
 
         private ITps1UartParser _tps1UartParser;
         private ITps1BootLoaderService _tps1BootLoaderService;
@@ -121,12 +127,6 @@ namespace ProfiConfig.StateMachine
             _sm = builder.Build().CreateActiveStateMachine();
         }
 
-        private void SetUpEventAggregrator()
-        {
-            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
-            _sm.TransitionCompleted += (_, ea) => EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
-        }
-
         private void SetUpStates(StateMachineDefinitionBuilder<State, Event> builder)
         {
             builder
@@ -136,9 +136,35 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.Active)
+                .ExecuteOnEntry(SetUpCts)
+                .ExecuteOnExit(CleanUpCts)
                 .On(Event.Abort)
                 .Goto(State.Idle);
+
+            builder
+                .In(State.WaitingForStart)
+                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.EraseFlash)
+                .On(Event.ForceStart)
+                .Goto(State.Download)
+                .On(Event.Tps1ExpectsCommand)
+                .Goto(State.Download);
+
+            builder
+                .In(State.Download)
+                .ExecuteOnEntry(async () => await DownloadAsync(_file, _smCts.Token));
         }
+
+        private void SetUpCts()
+        {
+            _smCts = new CancellationTokenSource();
+        }
+
+        private void CleanUpCts()
+        {
+            _smCts?.Dispose();
+            _smCts = null;
+        }
+
 
         private void SetUpHierarchy(StateMachineDefinitionBuilder<State, Event> builder)
         {
@@ -159,6 +185,17 @@ namespace ProfiConfig.StateMachine
             builder.WithInitialState(State.Idle);
         }
 
+        private void SetUpEventAggregrator()
+        {
+            _sm.TransitionCompleted += (_, ea) => {
+                if(ea.StateId != ea.NewStateId)
+                {
+                    EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
+                    EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
+                }
+            }; 
+        }
+
         private void SetUpDebugInfo()
         {
             _sm.TransitionDeclined += (_, ea) => Debug.WriteLine($"TransitionDeclined: State {ea.StateId} does not handle {ea.EventId}!");
@@ -167,6 +204,22 @@ namespace ProfiConfig.StateMachine
             _sm.TransitionCompleted += (_, ea) => Debug.WriteLine($"TransitionCompleted: From {ea.StateId} on {ea.EventId} to {ea.NewStateId}.");
         }
 
+
+        private async Task DownloadAsync(Tps1BootLoaderService.BootLoaderFile file, CancellationToken token)
+        {
+            try
+            {
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownloadAsync(1000, token);
+                await Task.Delay(500, token);
+                await _tps1BootLoaderService.DownloadFileAsync(file, 30000, token, null);
+                await Task.Delay(500, token);
+                await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, token);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
 
         //private async Task DownloadAndStartFileAsync(DownloadFile file)
         //{

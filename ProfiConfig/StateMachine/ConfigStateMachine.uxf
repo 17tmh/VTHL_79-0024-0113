@@ -5,13 +5,13 @@
     <id>Relation</id>
     <coordinates>
       <x>416</x>
-      <y>96</y>
-      <w>520</w>
+      <y>80</y>
+      <w>648</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *ModeSelected*</panel_attributes>
-    <additional_attributes>10.0;20.0;630.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;790.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -28,18 +28,15 @@
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>920</x>
+      <x>1048</x>
       <y>40</y>
       <w>192</w>
-      <h>112</h>
+      <h>72</h>
     </coordinates>
     <panel_attributes>WaitingForStart
 --
-_Entry_
-Enable button "Force Start"
 _Exit_
-Disable button "Force Start"
-_downloadFile = EraseFlash
+_file = EraseFlash
 
 
 valign=top
@@ -62,11 +59,11 @@ valign=top
     <coordinates>
       <x>848</x>
       <y>64</y>
-      <w>88</w>
+      <w>216</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;90.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;250.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -100,40 +97,40 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1064</x>
-      <y>144</y>
-      <w>208</w>
-      <h>272</h>
+      <x>1192</x>
+      <y>104</y>
+      <w>144</w>
+      <h>312</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1ExpectsCommand*</panel_attributes>
-    <additional_attributes>10.0;10.0;170.0;320.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;370.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>704</x>
-      <y>112</y>
-      <w>256</w>
-      <h>224</h>
+      <x>352</x>
+      <y>184</y>
+      <w>264</w>
+      <h>216</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1ExpectsCommand*
 *[_stropAfterEraseFlash == true]*
 "Erase Flash finished successfully."</panel_attributes>
-    <additional_attributes>10.0;260.0;160.0;10.0;210.0;10.0</additional_attributes>
+    <additional_attributes>310.0;230.0;10.0;230.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>944</x>
-      <y>144</y>
-      <w>152</w>
-      <h>272</h>
+      <x>1072</x>
+      <y>104</y>
+      <w>80</w>
+      <h>312</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *ForceStart*</panel_attributes>
-    <additional_attributes>10.0;10.0;170.0;320.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;370.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -146,6 +143,7 @@ valign=top
     <panel_attributes>SerialConnectionEstablished
 --
 _Entry_
+
 
 _Exit_
 

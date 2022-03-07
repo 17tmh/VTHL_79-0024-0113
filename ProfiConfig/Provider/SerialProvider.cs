@@ -111,7 +111,7 @@ namespace ProfiConfig.Provider
                 counter++;
                 if (100 * counter / lines.Length >= nextProgessReportThreshold)
                 {
-                    progressInPercent.Report(nextProgessReportThreshold);
+                    progressInPercent?.Report(nextProgessReportThreshold);
                     nextProgessReportThreshold += 10;
                 }
             }

@@ -33,14 +33,14 @@ namespace ProfiConfig.Services
 
         public void ValidateFiles()
         {
-            if (!System.IO.File.Exists(_tps1EraseFlashFilePath))
+            if (!File.Exists(_tps1EraseFlashFilePath))
             {
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{_tps1EraseFlashFilePath}\r\n" +
                                                 $"Please check your setup!");
             }
 
-            if (!System.IO.File.Exists(_tps1StarterFilePath))
+            if (!File.Exists(_tps1StarterFilePath))
             {
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{_tps1StarterFilePath}\r\n" +
@@ -89,7 +89,7 @@ namespace ProfiConfig.Services
             }
         }
 
-        public async Task DownloadFile(BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
+        public async Task DownloadFileAsync(BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
         {
             var timeoutCts = new CancellationTokenSource(timeout);
             var noProgressCts = new CancellationTokenSource();
