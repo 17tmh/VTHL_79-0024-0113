@@ -7,7 +7,7 @@ namespace ProfiConfig.StateMachine
         ConfigStateMachine.ConfigMode Mode { get; set; }
 
         void ModeSelected();
-        void StartManually();
+        void ForceStart();
         void Abort();
     }
 }

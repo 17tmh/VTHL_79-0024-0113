@@ -34,7 +34,7 @@ namespace ProfiConfig.StateMachine
         public enum Event
         {
             ModeSelected,
-            StartManually,
+            ForceStart,
             Tps1ExpectsCommand,
             Tps1ExpectsConfiguration,
             Tps1ExpectsUpdaterImage,
@@ -76,7 +76,7 @@ namespace ProfiConfig.StateMachine
         }
 
         public void ModeSelected() => _sm.Fire(Event.ModeSelected);
-        public void StartManually() => _sm.Fire(Event.StartManually);
+        public void ForceStart() => _sm.Fire(Event.ForceStart);
         public void Abort() => _sm.Fire(Event.Abort);
 
         private void SetUpTps1ParserEvents()
