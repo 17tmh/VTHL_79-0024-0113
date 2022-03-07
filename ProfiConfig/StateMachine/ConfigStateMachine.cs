@@ -34,9 +34,8 @@ namespace ProfiConfig.StateMachine
         public enum Event
         {
             ModeSelected,
-            Start,
+            StartManually,
             Tps1ExpectsCommand,
-            Tps1ShowsDownloadProgress,
             Tps1ExpectsConfiguration,
             Tps1ExpectsUpdaterImage,
             Tps1ExpectsTargetImage,
@@ -48,60 +47,68 @@ namespace ProfiConfig.StateMachine
         public ConfigMode Mode { get; set; }
         private AsyncActiveStateMachine<State, Event> _sm;
 
-        private ISerialProvider _serialProvider;
+        private ITps1UartParser _tps1UartParser;
         private ITps1BootLoaderService _tps1BootLoaderService;
         private ITps1ConfigService _tps1ConfigService;
         private ITps1UpdaterService _tps1UpdaterService;
+        private IReportingService _reportingService;
 
-        public ConfigStateMachine(ISerialProvider serialProvider,
+        public ConfigStateMachine(ITps1UartParser tps1UartParser,
                                   ITps1BootLoaderService tps1BootLoaderService,
                                   ITps1ConfigService tps1ConfigService,
-                                  ITps1UpdaterService tps1UpdaterService)
+                                  ITps1UpdaterService tps1UpdaterService,
+                                  IReportingService reportingService)
         {
-            _serialProvider = serialProvider;
+            _tps1UartParser = tps1UartParser;
             _tps1BootLoaderService = tps1BootLoaderService;
             _tps1ConfigService = tps1ConfigService;
             _tps1UpdaterService = tps1UpdaterService;
+            _reportingService = reportingService;
 
             BuildStateMachine();
-            //SubscribeTps1Events();
+            
+            SetUpTps1ParserEvents();
+
             SetUpEventAggregrator();
             SetUpDebugInfo();
 
             _sm.Start();
         }
 
-        //private void SubscribeTps1Events()
-        //{
-        //    _serialProvider.DataReceived += (_, _) =>
-        //    {
-        //        switch (_serialProvider.Tps1ParsingResult)
-        //        {
-        //            case Tps1UartParser.ParsingResult.None:
-        //                throw new ReachedUnreachableCodeException();
-        //            case Tps1UartParser.ParsingResult.Tps1ExpectsCommand:
-        //                _sm.Fire(Event.Tps1ExpectsCommand);
-        //                break;
-        //            case Tps1UartParser.ParsingResult.Tps1ShowsDownloadProgress:
-        //                _sm.Fire(Event.Tps1ShowsDownloadProgress);
-        //                break;
-        //            case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
-        //                _sm.Fire(Event.Tps1ExpectsConfiguration);
-        //                break;
-        //            case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
-        //                _sm.Fire(Event.Tps1ExpectsUpdaterImage);
-        //                break;
-        //            case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
-        //                _sm.Fire(Event.Tps1ExpectsTargetImage);
-        //                break;
-        //            case Tps1UartParser.ParsingResult.Tps1ShowsSuccessfulConfiguration:
-        //                _sm.Fire(Event.Tps1ShowsSuccessfulConfiguration);
-        //                break;
-        //            default:
-        //                throw new ReachedUnreachableCodeException();
-        //        }
-        //    };
-        //}
+        public void ModeSelected() => _sm.Fire(Event.ModeSelected);
+        public void StartManually() => _sm.Fire(Event.StartManually);
+        public void Abort() => _sm.Fire(Event.Abort);
+
+        private void SetUpTps1ParserEvents()
+        {
+            _tps1UartParser.EventFound += (_, _) =>
+            {
+                switch (_tps1UartParser.Result)
+                {
+                    case Tps1UartParser.ParsingResult.None:
+                        throw new ReachedUnreachableCodeException();
+                    case Tps1UartParser.ParsingResult.Tps1ExpectsCommand:
+                        _sm.Fire(Event.Tps1ExpectsCommand);
+                        break;
+                    case Tps1UartParser.ParsingResult.Tps1ShowsDownloadProgress:
+                        throw new ReachedUnreachableCodeException();
+                    case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
+                        _sm.Fire(Event.Tps1ExpectsConfiguration);
+                        break;
+                    case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
+                        _sm.Fire(Event.Tps1ExpectsUpdaterImage);
+                        break;
+                    case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
+                        _sm.Fire(Event.Tps1ExpectsTargetImage);
+                        break;
+                    case Tps1UartParser.ParsingResult.Tps1ShowsSuccessfulConfiguration:
+                        _sm.Fire(Event.Tps1ShowsSuccessfulConfiguration);
+                        break;
+                    default:
+                        throw new ReachedUnreachableCodeException();
+                }
+            };
+        }
 
         private void BuildStateMachine()
         {

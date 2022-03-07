@@ -5,5 +5,9 @@ namespace ProfiConfig.StateMachine
     public interface IConfigStateMachine
     {
         ConfigStateMachine.ConfigMode Mode { get; set; }
+
+        void ModeSelected();
+        void StartManually();
+        void Abort();
     }
 }

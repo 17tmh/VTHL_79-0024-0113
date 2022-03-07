@@ -10,7 +10,7 @@ namespace ProfiConfig.Services
 {
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
-        public enum File
+        public enum BootLoaderFile
         {
             EraseFlash,
             Starter,
@@ -58,7 +58,6 @@ namespace ProfiConfig.Services
             await WriteCommandAsync('g', timeout, cancellationToken);
         }
 
-
         /// <summary>
         /// s:   Perform Motorola SREC File download
         /// g:   Start downloaded program
@@ -90,7 +89,7 @@ namespace ProfiConfig.Services
             }
         }
 
-        public async Task DownloadFile(File file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
+        public async Task DownloadFile(BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
         {
             var timeoutCts = new CancellationTokenSource(timeout);
             var noProgressCts = new CancellationTokenSource();
@@ -137,13 +136,13 @@ namespace ProfiConfig.Services
             }
         }
 
-        private string GetPath(File file)
+        private string GetPath(BootLoaderFile file)
         {
             switch (file)
             {
-                case File.EraseFlash:
+                case BootLoaderFile.EraseFlash:
                     return _tps1EraseFlashFilePath;
-                case File.Starter:
+                case BootLoaderFile.Starter:
                     return _tps1StarterFilePath;
                 default:
                     throw new ReachedUnreachableCodeException();

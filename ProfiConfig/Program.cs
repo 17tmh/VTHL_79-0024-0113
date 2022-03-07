@@ -49,7 +49,11 @@ namespace ProfiConfig
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
 
-            var _configStateMachine = new ConfigStateMachine(_serialProvider, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService);
+            var _configStateMachine = new ConfigStateMachine(_tps1UartParser,
+                                                             _tps1BootLoaderService,
+                                                             _tps1ConfigService,
+                                                             _tps1UpdaterService,
+                                                             _reportingService);
             
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
