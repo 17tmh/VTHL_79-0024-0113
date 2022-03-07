@@ -1,9 +1,9 @@
 ﻿using System;
-using ProfiConfig.Events;
-using System.Threading;
-using ProfiConfig.Provider;
 using System.Diagnostics;
 using System.IO;
+using ProfiConfig.Events;
+using ProfiConfig.Provider;
+using ProfiConfig.Properties;
 
 namespace ProfiConfig.Commands
 {
@@ -25,10 +25,13 @@ namespace ProfiConfig.Commands
             IsEnabled = false;
 
             string port = (string)argument;
+            int baudrate = int.Parse(Resources.Tps1UartBaudrate);
+            var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
+
             try
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
-                await _serialProvider.OpenSerialPortAsync(port, 1000, new Progress<object>(Waiting));
+                await _serialProvider.OpenSerialPortAsync(port, baudrate, 1000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
                 EventAggregator.Instance.Publish(new ReadyForNewModuleEvent());
             }
@@ -39,29 +42,14 @@ namespace ProfiConfig.Commands
             }
         }
 
-        private void Waiting(object _)
-        {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Please wait..."));
-        }
-
         private static string GetExceptionMessage(Exception ex)
         {
             if (ex is UnauthorizedAccessException)
-            {
                 return "Serial port is already open.";
-            }
             else if (ex is IOException)
-            {
-                return "Serial port IOException.";
-            }
-            else if (ex is OperationCanceledException)
-            {
-                return ex.Message;
-            }
+                return "IOException. Something is wrong with the selected serial port.";
             else
-            {
                 return ex.Message;
-            }
         }
     }
 }

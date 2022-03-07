@@ -151,6 +151,15 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 115200.
+        /// </summary>
+        internal static string Tps1UartBaudrate {
+            get {
+                return ResourceManager.GetString("Tps1UartBaudrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap voith_logo {

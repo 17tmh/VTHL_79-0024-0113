@@ -15,7 +15,7 @@ namespace ProfiConfig.Provider
 
         void CleanUp();
         Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
-        Task OpenSerialPortAsync(string port, int timeout, IProgress<object> p);
+        Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
         Task PerformMotorolaSrecFileDownloadAsync(CancellationToken cancellationToken);
         Task StartDownloadedProgramAsync(CancellationToken cancellationToken);
     }

@@ -13,13 +13,9 @@ namespace ProfiConfig.Provider
 {
     public class SerialProvider : ISerialProvider
     {
-        private const int _tps1Baudrate = 115200;
-        private const int progressTimeout = 300;
-
         private SerialPort _serialPort;
-        //private ITps1UartParser _tps1UartParser;
-        private CancellationTokenSource _ctsCleanUp;
-        private bool IsTryingToOpenSerialPort { get { return _ctsCleanUp != null; } }
+        private CancellationTokenSource _ctsCancelFromCleanUp;
+        private bool IsTryingToOpenSerialPort { get { return _ctsCancelFromCleanUp != null; } }
         private bool HasOpenSerialPort { get {return _serialPort != null && _serialPort.IsOpen; } }
 
         public string Data { get; private set; }
@@ -30,65 +26,47 @@ namespace ProfiConfig.Provider
             EventAggregator.Instance.Subscribe<ExitEvent>(_ => CleanUp());
         }
 
-        public async Task OpenSerialPortAsync(string port, int timeout, IProgress<object> p)
+        public async Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress)
         {
+            _serialPort = new SerialPort(port, baudrate);
+            _ctsCancelFromCleanUp = new CancellationTokenSource();
+
+            var ctsTimeout = new CancellationTokenSource(timeout);
+            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsCancelFromCleanUp.Token, ctsTimeout.Token);
+
             try
             {
-                _serialPort = new SerialPort(port, _tps1Baudrate);
-                _ctsCleanUp = new CancellationTokenSource();
+                var openTask = Task.Run(() => _serialPort.Open()).WithCancellation(linkedCts.Token);
+                var progressTask = Task.Delay(progressTimeout);
 
-                using (CancellationTokenSource ctsTimeout = new CancellationTokenSource(timeout))
-                using (CancellationTokenSource linkedCts = CancellationTokenSource.CreateLinkedTokenSource(
-                    _ctsCleanUp.Token, ctsTimeout.Token))
+                while(progressTask == await Task.WhenAny(openTask, progressTask))
                 {
-                    try
-                    {
-                        var openTask = Task.Run(() => _serialPort.Open()).WithCancellation(linkedCts.Token);
-                        var progressTask = Task.Delay(progressTimeout);
-
-                        while (true)
-                        {
-                            var firstFinished = await Task.WhenAny(openTask, progressTask);
-                            if (firstFinished == progressTask)
-                            {
-                                p?.Report(null);
-                                progressTask = Task.Delay(progressTimeout);
-                            }
-                            else
-                            {
-                                Debug.Assert(firstFinished == openTask);
-                                await openTask;
-                                break;
-                            }
-                        }
-
-                        _serialPort.DataReceived += OnDataReceived;
-                        _serialPort.ErrorReceived += OnErrorReceived;
-                    }
-                    catch(OperationCanceledException)
-                    {
-                        if (ctsTimeout.IsCancellationRequested)
-                            throw new TimeoutException();
-                        if (_ctsCleanUp.IsCancellationRequested)
-                            throw;
-                    }
-
-                    catch (Exception)
-                    {
-                        throw;
-                    }
+                    progress?.Report(null);
+                    progressTask = Task.Delay(progressTimeout);
                 }
+
+                await openTask;
+
+                _serialPort.DataReceived += OnDataReceived;
+                _serialPort.ErrorReceived += OnErrorReceived;
             }
-            catch (Exception)
+            catch (Exception ex )
             {
                 _serialPort.Dispose();
                 _serialPort = null;
-                throw;
+
+                if (ex is OperationCanceledException && ctsTimeout.IsCancellationRequested)
+                    throw new TimeoutException();
+                else
+                    throw;
             }
             finally
             {
-                _ctsCleanUp.Dispose();
-                _ctsCleanUp = null;
+                _ctsCancelFromCleanUp.Dispose();
+                _ctsCancelFromCleanUp = null;
+
+                ctsTimeout.Dispose();
+                linkedCts.Dispose();
             }
         }
 
@@ -99,33 +77,24 @@ namespace ProfiConfig.Provider
 
         private void OnDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            string Data = _serialPort.ReadExisting();
+            Data = _serialPort.ReadExisting();
             EventAggregator.Instance.Publish(new LogTp1UartEvent(Data.Replace("\n\r", "\r\n")));
             DataReceived?.Invoke(this, EventArgs.Empty);
-
-            //_tps1UartParser.Feed(data);
-            //Tps1ParsingResult = _tps1UartParser.Parse();
-            //if(Tps1ParsingResult != Tps1UartParser.ParsingResult.None)
-            //{
-            //    DataReceived?.Invoke(this, EventArgs.Empty);
-            //}
         }
 
         public void CleanUp()
         {
             if(IsTryingToOpenSerialPort)
             {
-                _ctsCleanUp.Cancel();
+                _ctsCancelFromCleanUp.Cancel();
             }
             else
             {
                 if (HasOpenSerialPort)
                 {
-                    //Debug.Assert(_tps1UartParser != null);
                     _serialPort.Close();
                     _serialPort.Dispose();
                     _serialPort = null;
-                    //_tps1UartParser = null;
                     EventAggregator.Instance.Publish(new SerialPortClosedEvent());
                 }
             }
