@@ -1,6 +1,8 @@
 ﻿using ProfiConfig.Properties;
 using ProfiConfig.Provider;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace ProfiConfig.Services
 {
@@ -43,6 +45,23 @@ namespace ProfiConfig.Services
                                                 $"Please check your setup!");
             }
         }
+
+        //public async Task InitiateDownload(int timeout, CancellationToken globalStateMachineToken)
+        //{
+        //    try
+        //    {
+        //        var maintask = PerformMotorolaSrecFileDownload
+        //        var timeoutTask
+        //    }
+        //    catch (System.Exception)
+        //    {
+
+        //        throw;
+        //    }
+
+
+        //}
+
 
         //private async Task DownloadAndStartFileAsync(DownloadFile file)
         //{

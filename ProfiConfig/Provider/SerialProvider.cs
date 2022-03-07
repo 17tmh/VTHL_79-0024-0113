@@ -136,12 +136,12 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task PerformMotorolaSrecFileDownload(CancellationToken cancellationToken)
+        public async Task PerformMotorolaSrecFileDownloadAsync(CancellationToken cancellationToken)
         {
             await WriteCommandAsync('s', cancellationToken);
         }
 
-        public async Task StartDownloadedProgram(CancellationToken cancellationToken)
+        public async Task StartDownloadedProgramAsync(CancellationToken cancellationToken)
         {
             await WriteCommandAsync('g', cancellationToken);
         }
