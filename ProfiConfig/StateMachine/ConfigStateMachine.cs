@@ -152,11 +152,6 @@ namespace ProfiConfig.StateMachine
             builder.WithInitialState(State.Idle);
         }
 
-        public void Fire(Event @event)
-        {
-            _sm.Fire(@event);
-        }
-
         private void SetUpDebugInfo()
         {
             _sm.TransitionDeclined += (_, ea) => Debug.WriteLine($"TransitionDeclined: State {ea.StateId} does not handle {ea.EventId}!");
