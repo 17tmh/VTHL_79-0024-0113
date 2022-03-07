@@ -6,6 +6,12 @@ namespace ProfiConfig.Services
 {
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
+        enum DownloadFile
+        {
+            EraseFlash,
+            Starter,
+        }
+
         private ISerialProvider _serialProvider;
         private ITps1UartParser _tps1UartParser;
 
