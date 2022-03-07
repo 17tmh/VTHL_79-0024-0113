@@ -38,6 +38,7 @@ namespace ProfiConfig
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
             var _serialProvider = new SerialProvider();
+            var _tps1UartParser = new Tps1UartParser(_serialProvider);
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();

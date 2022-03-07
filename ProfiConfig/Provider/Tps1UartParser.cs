@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Utils;
+using System;
 using System.Diagnostics;
 
 namespace ProfiConfig.Provider
@@ -24,7 +25,14 @@ namespace ProfiConfig.Provider
         private static readonly string _whenReadyForTargetImage = "store updater image\n";
         private static readonly string _whenModuleConfiguredSuccessfully = "ng for HOST-CPU...\n\r";
 
+        private ISerialProvider _serialProvider;
         private ICircularByteBuffer _buffer;
+
+        //private object progressLock = new object();
+
+        public ParsingResult Result { get; private set; }
+        public event EventHandler EventFound;
+        //public bool progressDetected;
 
         static Tps1UartParser()
         {
@@ -35,22 +43,32 @@ namespace ProfiConfig.Provider
             Debug.Assert(BufferSize == _whenModuleConfiguredSuccessfully.Length);
         }
 
-        public Tps1UartParser()
+        public Tps1UartParser(ISerialProvider serialProvider)
         {
+            _serialProvider = serialProvider;
             _buffer = new CircularByteBuffer(BufferSize, '-');
+            _serialProvider.DataReceived += OnDataReceived;
         }
 
-        public void Feed(string fromTps1Uart) => _buffer.WriteString(fromTps1Uart);
+        private void OnDataReceived(object sender, EventArgs e)
+        {
+            _buffer.WriteString(_serialProvider.Data);
+            Result = Parse();
+            if(Result != ParsingResult.None)
+            {
+                EventFound?.Invoke(this, EventArgs.Empty);
+            }
+        }
 
-        public ParsingResult Parse()
+        private ParsingResult Parse()
         {
             string buffer = _buffer.ContentAsString;
 
-            if (ResetIfTrue(buffer.Contains(" >")))                
+            if (ResetIfTrue(buffer.Contains(" >")))
                 return ParsingResult.Tps1ExpectsCommand;
-            if (ResetIfTrue(buffer == _whenDownloadProgresses))    
+            if (ResetIfTrue(buffer == _whenDownloadProgresses))
                 return ParsingResult.Tps1ShowsDownloadProgress;
-            if (ResetIfTrue(buffer == _whenReadyForConfiguration)) 
+            if (ResetIfTrue(buffer == _whenReadyForConfiguration))
                 return ParsingResult.Tps1ExpectsConfiguration;
             if (ResetIfTrue(buffer == _whenReadyForUpdaterImage))
                 return ParsingResult.Tps1ExpectsUpdaterImage;
@@ -61,6 +79,20 @@ namespace ProfiConfig.Provider
 
             return ParsingResult.None;
         }
+
+        //public bool PollForProgress()
+        //{
+        //    bool copy;
+        //    lock(progressLock)
+        //    {
+        //        copy = progressDetected;
+        //        if (progressDetected)
+        //        {
+        //            progressDetected = false;
+        //        }
+        //    }
+        //    return copy;
+        //}
 
         private bool ResetIfTrue(bool value)
         {

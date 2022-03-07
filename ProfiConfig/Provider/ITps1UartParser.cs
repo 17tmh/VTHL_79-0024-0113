@@ -1,8 +1,14 @@
-﻿namespace ProfiConfig.Provider
+﻿using System;
+
+namespace ProfiConfig.Provider
 {
     public interface ITps1UartParser
     {
-        Tps1UartParser.ParsingResult Parse();
-        void Feed(string fromTps1Uart);
+        public Tps1UartParser.ParsingResult Result { get; }
+        public event EventHandler EventFound;
+        //bool PollForProgress();
+
+        //Tps1UartParser.ParsingResult Parse();
+        //void Feed(string fromTps1Uart);
     }
 }
