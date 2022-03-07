@@ -32,7 +32,7 @@ namespace ProfiConfig.Commands
         public override void Execute(object _)
         {
             Debug.Assert(IsEnabled);
-            _configStateMachine.Fire(ConfigStateMachine.Event.Start);
+            //_configStateMachine.Fire(ConfigStateMachine.Event.Start);
         }
     }
 }

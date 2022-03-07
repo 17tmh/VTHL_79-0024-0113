@@ -7,8 +7,11 @@ namespace ProfiConfig.Provider
 {
     public interface ISerialProvider
     {
-        Tps1UartParser.ParsingResult Tps1ParsingResult { get; }
-        event EventHandler Tps1Event;
+        //Tps1UartParser.ParsingResult Tps1ParsingResult { get; }
+        //event EventHandler DataReceived;
+
+        string Data { get; }
+        event EventHandler DataReceived;
 
         void CleanUp();
         Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
