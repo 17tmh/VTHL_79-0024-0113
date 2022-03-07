@@ -100,14 +100,14 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task DownloadFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent)
+        public async Task WriteFileAsync(string filePath, CancellationToken token, IProgress<int> progressInPercent)
         {
-            var lines = await File.ReadAllLinesAsync(filePath, cancellationToken);
+            var lines = await File.ReadAllLinesAsync(filePath, token);
             int counter = 0;
             int nextProgessReportThreshold = 10;
             foreach (var line in lines)
             {
-                await WriteLineAsync(line, cancellationToken);
+                await WriteLineAsync(line, token);
                 counter++;
                 if (100 * counter / lines.Length >= nextProgessReportThreshold)
                 {
@@ -117,38 +117,16 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task PerformMotorolaSrecFileDownloadAsync(CancellationToken cancellationToken)
-        {
-            await WriteCommandAsync('s', cancellationToken);
-        }
-
-        public async Task StartDownloadedProgramAsync(CancellationToken cancellationToken)
-        {
-            await WriteCommandAsync('g', cancellationToken);
-        }
-
-        /// <summary>
-        /// s:   Perform Motorola SREC File download
-        /// g:   Start downloaded program
-        /// r:   Wait for Bootmode & perform softreset
-        /// t:   Perform hex dump of Target image
-        /// u:   Perform hex dump of Updater image
-        /// h:   Help function to show input options
-        /// </summary>
-        /// <param name="command"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        private async Task WriteCommandAsync(char command, CancellationToken cancellationToken)
+        public async Task WriteCharacterAsync(char command, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(command + "\r\n"), 0, 3)).WithCancellation(cancellationToken);
+                Encoding.UTF8.GetBytes(command + "\r\n"), 0, 3)).WithCancellation(token);
         }
 
-        private async Task WriteLineAsync(string line, CancellationToken cancellationToken)
+        public async Task WriteLineAsync(string line, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).WithCancellation(cancellationToken);
+                Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).WithCancellation(token);
         }
-
     }
 }

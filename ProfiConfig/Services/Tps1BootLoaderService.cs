@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Properties;
 using ProfiConfig.Provider;
+using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -46,22 +47,47 @@ namespace ProfiConfig.Services
             }
         }
 
-        //public async Task InitiateDownload(int timeout, CancellationToken globalStateMachineToken)
-        //{
-        //    try
-        //    {
+        public async Task PerformMotorolaSrecFileDownloadAsync(int timeout, CancellationToken cancellationToken)
+        {
+            await WriteCommandAsync('s', timeout, cancellationToken);
+        }
 
-        //        var maintask = _serialProvider.PerformMotorolaSrecFileDownloadAsync(globalStateMachineToken);
-        //        var timeoutTask 
-        //    }
-        //    catch (System.Exception)
-        //    {
-
-        //        throw;
-        //    }
+        public async Task StartDownloadedProgramAsync(int timeout, CancellationToken cancellationToken)
+        {
+            await WriteCommandAsync('g', timeout, cancellationToken);
+        }
 
 
-        //}
+        /// <summary>
+        /// s:   Perform Motorola SREC File download
+        /// g:   Start downloaded program
+        /// r:   Wait for Bootmode & perform softreset
+        /// t:   Perform hex dump of Target image
+        /// u:   Perform hex dump of Updater image
+        /// h:   Help function to show input options
+        /// </summary>
+        private async Task WriteCommandAsync(char command, int timeout, CancellationToken token)
+        {
+            var ctsTimeout = new CancellationTokenSource(timeout);
+            var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, ctsTimeout.Token);
+
+            try
+            {
+                await _serialProvider.WriteCharacterAsync(command, linkedCts.Token);
+            }
+            catch (Exception ex)
+            {
+                if (ex is OperationCanceledException && ctsTimeout.IsCancellationRequested)
+                    throw new TimeoutException();
+                else
+                    throw;
+            }
+            finally
+            {
+                ctsTimeout.Dispose();
+                linkedCts.Dispose();
+            }
+        }
 
 
         //private async Task DownloadAndStartFileAsync(DownloadFile file)
