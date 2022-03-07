@@ -2,6 +2,7 @@
 using ProfiConfig.Properties;
 using ProfiConfig.Provider;
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -125,15 +126,21 @@ namespace ProfiConfig.Services
                 await Task.Delay(waitTime);
                 if (_tps1UartParser.GetAndResetProgressFlag() == false)
                 {
-                    //try
-                    //{
+                    try
+                    {
                         cts.Cancel();
-                    //}
-                    //catch (ObjectDisposedException)
-                    //{
-                    //}
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        Debug.WriteLine("CancellationTokenSource is already disposed!");
+                    }
+                }
+                else
+                {
+                    Debug.WriteLine("Progress detected!");
                 }
             }
+            Debug.WriteLine("Progress detection finished!");
         }
 
         private string GetPath(BootLoaderFile file)

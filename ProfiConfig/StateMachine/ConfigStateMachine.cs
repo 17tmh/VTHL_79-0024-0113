@@ -78,6 +78,8 @@ namespace ProfiConfig.StateMachine
             SetUpEventAggregrator();
             SetUpDebugInfo();
 
+            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => _sm.Fire(Event.Abort));
+
             _sm.Start();
         }
 
@@ -214,6 +216,11 @@ namespace ProfiConfig.StateMachine
                 await _tps1BootLoaderService.DownloadFileAsync(file, 30000, token, null);
                 await Task.Delay(500, token);
                 await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, token);
+                await _sm.Fire(Event.DownloadFinished);
+            }
+            catch (NoProgressDetectedException)
+            {
+                throw;
             }
             catch (Exception)
             {
