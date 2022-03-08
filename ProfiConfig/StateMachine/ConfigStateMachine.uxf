@@ -144,7 +144,10 @@ valign=top
     </coordinates>
     <panel_attributes>WaitForTps1ProcessEraseFlash
 --
+_Entry_
+StartTimeoutTps1Task(10000)
 _Exit_
+StopTimeoutTps1Task()
 _file = Starter
 
 valign=top</panel_attributes>
@@ -272,7 +275,7 @@ valign=top</panel_attributes>
       <x>712</x>
       <y>496</y>
       <w>200</w>
-      <h>104</h>
+      <h>88</h>
     </coordinates>
     <panel_attributes>TransmitConfiguration
 --

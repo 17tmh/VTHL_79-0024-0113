@@ -57,6 +57,7 @@ namespace ProfiConfig.StateMachine
         private AsyncActiveStateMachine<State, Event> _sm;
 
         private CancellationTokenSource _abortCts;
+        private CancellationTokenSource _timeoutTps1Cts;
 
         private Tps1BootLoaderService.BootLoaderFile _file;
 
@@ -173,7 +174,12 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.WaitForTps1ProcessEraseFlash)
-                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.Starter)
+                .ExecuteOnEntry(() => StartTimeoutTps1Task(15000))
+                .ExecuteOnExit(() =>
+                {
+                    StopTimeoutTps1Task();
+                    _file = Tps1BootLoaderService.BootLoaderFile.Starter;
+                })
                 .On(Event.Tps1EnteredBootloader)
                 .If(() => Mode == ConfigMode.EraseFlash)
                 .Goto(State.Idle)
@@ -182,6 +188,8 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.WaitForTps1ProcessStarter)
+                .ExecuteOnEntry(() => StartTimeoutTps1Task(150000))
+                .ExecuteOnExit(() => StopTimeoutTps1Task())
                 .On(Event.Tps1ExpectsConfiguration)
                 .Goto(State.TransmitConfiguration);
 
@@ -263,7 +271,34 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        
+        private void StartTimeoutTps1Task(int timeout)
+        {
+            _ = FireTimeoutTp1After(timeout);
+        }
 
+        private void StopTimeoutTps1Task()
+        {
+            _timeoutTps1Cts?.Cancel();
+        }
+
+        private async Task FireTimeoutTp1After(int timeout)
+        {
+            try
+            {
+                _timeoutTps1Cts = new CancellationTokenSource();
+                await Task.Delay(timeout, _timeoutTps1Cts.Token);
+                await _sm.Fire(Event.TimeoutTps1);
+            }
+            catch (TaskCanceledException)
+            {
+            }
+            finally
+            {
+                _timeoutTps1Cts.Dispose();
+                _timeoutTps1Cts = null;
+            }
+        }
+
+        
     }
 }
