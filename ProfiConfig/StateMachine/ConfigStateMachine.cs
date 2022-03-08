@@ -95,10 +95,10 @@ namespace ProfiConfig.StateMachine
                 {
                     case Tps1UartParser.ParsingResult.None:
                         throw new ReachedUnreachableCodeException();
-                    case Tps1UartParser.ParsingResult.Tps1ExpectsCommand:
+                    case Tps1UartParser.ParsingResult.Tps1InBootloader:
                         _sm.Fire(Event.Tps1ExpectsCommand);
                         break;
-                    case Tps1UartParser.ParsingResult.Tps1ShowsDownloadProgress:
+                    case Tps1UartParser.ParsingResult.Tps1DownloadProgresses:
                         throw new ReachedUnreachableCodeException();
                     case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
                         _sm.Fire(Event.Tps1ExpectsConfiguration);
@@ -109,7 +109,7 @@ namespace ProfiConfig.StateMachine
                     case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
                         _sm.Fire(Event.Tps1ExpectsTargetImage);
                         break;
-                    case Tps1UartParser.ParsingResult.Tps1ShowsSuccessfulConfiguration:
+                    case Tps1UartParser.ParsingResult.Tps1SuccessfulConfiguration:
                         _sm.Fire(Event.Tps1ShowsSuccessfulConfiguration);
                         break;
                     default:

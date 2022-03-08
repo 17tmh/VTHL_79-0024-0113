@@ -9,21 +9,25 @@ namespace ProfiConfig.Provider
         public enum ParsingResult
         {
             None,
-            Tps1ExpectsCommand,
-            Tps1ShowsDownloadProgress,
+            Tps1InBootloader,
+            Tps1DownloadProgresses,
+            Tps1FinishedDownload,
             Tps1ExpectsConfiguration,
             Tps1ExpectsUpdaterImage,
             Tps1ExpectsTargetImage,
-            Tps1ShowsSuccessfulConfiguration
+            Tps1SuccessfulConfiguration
         }
 
         private const int BufferSize = 20;
 
-        private static readonly string _whenDownloadProgresses = new string('.', BufferSize);
-        private static readonly string _whenReadyForConfiguration = "factory settings...\n";
-        private static readonly string _whenReadyForUpdaterImage = " BOOTP request sent\n";
-        private static readonly string _whenReadyForTargetImage = "store updater image\n";
-        private static readonly string _whenModuleConfiguredSuccessfully = "ng for HOST-CPU...\n\r";
+
+        private static readonly string _whenInBootloader = "ssibilities.\r\n \n\r\n >";
+        private static readonly string _whenDownloadProgresses = "....................";
+        private static readonly string _whenFinishedDownload = "eturn key !!\r\n \n\r\n >";
+        private static readonly string _whenExpectsConfiguration = "factory settings...\n";
+        private static readonly string _whenExpectsUpdaterImage = " BOOTP request sent\n";
+        private static readonly string _whenExpectsTargetImage = "store updater image\n";
+        private static readonly string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
         private ISerialProvider _serialProvider;
         private ICircularByteBuffer _buffer;
@@ -36,11 +40,13 @@ namespace ProfiConfig.Provider
 
         static Tps1UartParser()
         {
+            Debug.Assert(BufferSize == _whenInBootloader.Length);
             Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
-            Debug.Assert(BufferSize == _whenReadyForConfiguration.Length);
-            Debug.Assert(BufferSize == _whenReadyForUpdaterImage.Length);
-            Debug.Assert(BufferSize == _whenReadyForTargetImage.Length);
-            Debug.Assert(BufferSize == _whenModuleConfiguredSuccessfully.Length);
+            Debug.Assert(BufferSize == _whenFinishedDownload.Length);
+            Debug.Assert(BufferSize == _whenExpectsConfiguration.Length);
+            Debug.Assert(BufferSize == _whenExpectsUpdaterImage.Length);
+            Debug.Assert(BufferSize == _whenExpectsTargetImage.Length);
+            Debug.Assert(BufferSize == _whenSuccessfulConfiguration.Length);
         }
 
         public Tps1UartParser(ISerialProvider serialProvider)
@@ -54,10 +60,9 @@ namespace ProfiConfig.Provider
         {
             _buffer.WriteString(_serialProvider.Data);
             Result = Parse();
-
             if(Result != ParsingResult.None)
             {
-                if (Result == ParsingResult.Tps1ShowsDownloadProgress)
+                if (Result == ParsingResult.Tps1DownloadProgresses)
                     SetProgressFlag();
                 else
                     EventFound?.Invoke(this, EventArgs.Empty);
@@ -68,18 +73,20 @@ namespace ProfiConfig.Provider
         {
             string buffer = _buffer.ContentAsString;
 
-            if (ResetBufferIfTrue(buffer.Contains(" >")))
-                return ParsingResult.Tps1ExpectsCommand;
+            if (ResetBufferIfTrue(buffer == _whenInBootloader))
+                return ParsingResult.Tps1InBootloader;
             if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
-                return ParsingResult.Tps1ShowsDownloadProgress;
-            if (ResetBufferIfTrue(buffer == _whenReadyForConfiguration))
+                return ParsingResult.Tps1DownloadProgresses;
+            if (ResetBufferIfTrue(buffer == _whenFinishedDownload))
+                return ParsingResult.Tps1FinishedDownload;
+            if (ResetBufferIfTrue(buffer == _whenExpectsConfiguration))
                 return ParsingResult.Tps1ExpectsConfiguration;
-            if (ResetBufferIfTrue(buffer == _whenReadyForUpdaterImage))
+            if (ResetBufferIfTrue(buffer == _whenExpectsUpdaterImage))
                 return ParsingResult.Tps1ExpectsUpdaterImage;
-            if (ResetBufferIfTrue(buffer == _whenReadyForTargetImage))
+            if (ResetBufferIfTrue(buffer == _whenExpectsTargetImage))
                 return ParsingResult.Tps1ExpectsTargetImage;
-            if (ResetBufferIfTrue(buffer == _whenModuleConfiguredSuccessfully))
-                return ParsingResult.Tps1ShowsSuccessfulConfiguration;
+            if (ResetBufferIfTrue(buffer == _whenSuccessfulConfiguration))
+                return ParsingResult.Tps1SuccessfulConfiguration;
 
             return ParsingResult.None;
         }
