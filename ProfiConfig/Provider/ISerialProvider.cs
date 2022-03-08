@@ -7,9 +7,6 @@ namespace ProfiConfig.Provider
 {
     public interface ISerialProvider
     {
-        string Data { get; }
-        event EventHandler DataReceived;
-
         void CleanUp();
         Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
         Task WriteFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);

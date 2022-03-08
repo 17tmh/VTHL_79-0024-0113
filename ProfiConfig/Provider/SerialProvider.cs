@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
-using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,9 +15,6 @@ namespace ProfiConfig.Provider
         private CancellationTokenSource _ctsCancelFromCleanUp;
         private bool IsTryingToOpenSerialPort { get { return _ctsCancelFromCleanUp != null; } }
         private bool HasOpenSerialPort { get {return _serialPort != null && _serialPort.IsOpen; } }
-
-        public string Data { get; private set; }
-        public event EventHandler DataReceived;
 
         public SerialProvider()
         {
@@ -47,8 +42,8 @@ namespace ProfiConfig.Provider
 
                 await openTask;
 
-                _serialPort.DataReceived += OnDataReceived;
-                _serialPort.ErrorReceived += OnErrorReceived;
+                _serialPort.DataReceived += (_, _) => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(_serialPort.ReadExisting()));
+                _serialPort.ErrorReceived += (_, ea) => EventAggregator.Instance.Publish(new SerialErrorReceivedEvent($"{ea.EventType}"));
             }
             catch (Exception ex )
             {
@@ -70,18 +65,6 @@ namespace ProfiConfig.Provider
             }
         }
 
-        private void OnErrorReceived(object sender, SerialErrorReceivedEventArgs e)
-        {
-            EventAggregator.Instance.Publish(new LogInfoEvent($"Serial error: {e.EventType}."));
-        }
-
-        private void OnDataReceived(object sender, SerialDataReceivedEventArgs e)
-        {
-            Data = _serialPort.ReadExisting();
-            EventAggregator.Instance.Publish(new LogTp1UartEvent(Data.Replace("\n\r", "\r\n")));
-            DataReceived?.Invoke(this, EventArgs.Empty);
-        }
-
         public void CleanUp()
         {
             if(IsTryingToOpenSerialPort)
@@ -95,7 +78,7 @@ namespace ProfiConfig.Provider
                     _serialPort.Close();
                     _serialPort.Dispose();
                     _serialPort = null;
-                    EventAggregator.Instance.Publish(new SerialPortClosedEvent());
+                    EventAggregator.Instance.Publish(new SerialClosedEvent());
                 }
             }
         }

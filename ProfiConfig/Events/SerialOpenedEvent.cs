@@ -1,10 +1,10 @@
 ﻿namespace ProfiConfig.Events
 {
-    public class SerialPortOpenedEvent : IApplicationEvent
+    public class SerialOpenedEvent : IApplicationEvent
     {
         public string Port { get; private set; }
 
-        public SerialPortOpenedEvent(string port)
+        public SerialOpenedEvent(string port)
         {
             Port = port;
         }

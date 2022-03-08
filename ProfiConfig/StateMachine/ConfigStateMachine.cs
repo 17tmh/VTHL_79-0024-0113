@@ -81,7 +81,7 @@ namespace ProfiConfig.StateMachine
             SetUpEventAggregrator();
             SetUpDebugInfo();
 
-            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => _sm.Fire(Event.Abort));
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => _sm.Fire(Event.Abort));
 
             _sm.Start();
         }

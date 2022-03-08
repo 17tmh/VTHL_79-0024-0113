@@ -15,7 +15,7 @@ namespace ProfiConfig.Commands
         public SelectModeCommand(IConfigStateMachine configStateMachine)
         {
             _configStateMachine = configStateMachine;
-            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<ReadyForNewModuleEvent>(_ => IsEnabled = true);
         }
 

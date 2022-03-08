@@ -16,7 +16,7 @@ namespace ProfiConfig.Commands
             _serialProvider = serialProvider;
 
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
-            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = true);
         }
 
         public override async void Execute(object argument)
@@ -32,7 +32,7 @@ namespace ProfiConfig.Commands
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.OpenSerialPortAsync(port, baudrate, 1000, 300, onProgress);
-                EventAggregator.Instance.Publish(new SerialPortOpenedEvent(port));
+                EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
                 EventAggregator.Instance.Publish(new ReadyForNewModuleEvent());
             }
             catch (Exception ex)

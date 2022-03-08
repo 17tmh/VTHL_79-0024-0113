@@ -1,6 +1,7 @@
-﻿using ProfiConfig.Utils;
-using System;
+﻿using System;
 using System.Diagnostics;
+using ProfiConfig.Utils;
+using ProfiConfig.Events;
 
 namespace ProfiConfig.Provider
 {
@@ -29,7 +30,6 @@ namespace ProfiConfig.Provider
         private static readonly string _whenExpectsTargetImage = "store updater image\n";
         private static readonly string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
-        private ISerialProvider _serialProvider;
         private ICircularByteBuffer _buffer;
 
         private object progressLock = new object();
@@ -49,18 +49,17 @@ namespace ProfiConfig.Provider
             Debug.Assert(BufferSize == _whenSuccessfulConfiguration.Length);
         }
 
-        public Tps1UartParser(ISerialProvider serialProvider)
+        public Tps1UartParser()
         {
-            _serialProvider = serialProvider;
             _buffer = new CircularByteBuffer(BufferSize, '-');
-            _serialProvider.DataReceived += OnDataReceived;
+            EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(OnDataReceived);
         }
 
-        private void OnDataReceived(object sender, EventArgs e)
+        private void OnDataReceived(SerialDataReceivedEvent message)
         {
-            _buffer.WriteString(_serialProvider.Data);
+            _buffer.WriteString(message.Data);
             Result = Parse();
-            if(Result != ParsingResult.None)
+            if (Result != ParsingResult.None)
             {
                 if (Result == ParsingResult.Tps1DownloadProgresses)
                     SetProgressFlag();

@@ -19,13 +19,16 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<LogInfoEvent>(
                 ea => statusAndTps1View.StatusTextBoxAppendLine(ea.InfoText));
 
-            EventAggregator.Instance.Subscribe<LogTp1UartEvent>(
-                ea => statusAndTps1View.Tps1UartTextBoxAppend(ea.Tps1UartText));
+            EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
+                ea => statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
 
-            EventAggregator.Instance.Subscribe<SerialPortOpenedEvent>(
+            EventAggregator.Instance.Subscribe<SerialErrorReceivedEvent>(
+                ea => statusAndTps1View.StatusTextBoxAppendLine($"Serial error: {ea.ErrorName}"));
+
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
                 ea => statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
             
-            EventAggregator.Instance.Subscribe<SerialPortClosedEvent>(
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(
                 _ => statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
 
             EventAggregator.Instance.Subscribe<LeaveStateEvent>(
