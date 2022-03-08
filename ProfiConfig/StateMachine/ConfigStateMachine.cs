@@ -37,13 +37,16 @@ namespace ProfiConfig.StateMachine
         {
             ModeSelected,
             ForceStart,
-            Tps1ExpectsCommand,
+            DownloadFinished,
+            Abort,
+
+            // From Tps1UartParser
+            Tps1EnteredBootloader,
+            Tps1FinishedDownload,
             Tps1ExpectsConfiguration,
             Tps1ExpectsUpdaterImage,
             Tps1ExpectsTargetImage,
-            Tps1ShowsSuccessfulConfiguration,
-            DownloadFinished,
-            Abort,
+            Tps1SuccessfulConfiguration
         }
 
         public ConfigMode Mode { get; set; }
@@ -95,11 +98,14 @@ namespace ProfiConfig.StateMachine
                 {
                     case Tps1UartParser.ParsingResult.None:
                         throw new ReachedUnreachableCodeException();
-                    case Tps1UartParser.ParsingResult.Tps1InBootloader:
-                        _sm.Fire(Event.Tps1ExpectsCommand);
+                    case Tps1UartParser.ParsingResult.Tps1EnteredBootloader:
+                        _sm.Fire(Event.Tps1EnteredBootloader);
                         break;
                     case Tps1UartParser.ParsingResult.Tps1DownloadProgresses:
                         throw new ReachedUnreachableCodeException();
+                    case Tps1UartParser.ParsingResult.Tps1FinishedDownload:
+                        _sm.Fire(Event.Tps1FinishedDownload);
+                        break;
                     case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
                         _sm.Fire(Event.Tps1ExpectsConfiguration);
                         break;
@@ -110,7 +116,7 @@ namespace ProfiConfig.StateMachine
                         _sm.Fire(Event.Tps1ExpectsTargetImage);
                         break;
                     case Tps1UartParser.ParsingResult.Tps1SuccessfulConfiguration:
-                        _sm.Fire(Event.Tps1ShowsSuccessfulConfiguration);
+                        _sm.Fire(Event.Tps1SuccessfulConfiguration);
                         break;
                     default:
                         throw new ReachedUnreachableCodeException();
@@ -148,7 +154,7 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.EraseFlash)
                 .On(Event.ForceStart)
                 .Goto(State.Download)
-                .On(Event.Tps1ExpectsCommand)
+                .On(Event.Tps1EnteredBootloader)
                 .Goto(State.Download);
 
             builder

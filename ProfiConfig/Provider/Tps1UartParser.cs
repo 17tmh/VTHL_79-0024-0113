@@ -9,7 +9,7 @@ namespace ProfiConfig.Provider
         public enum ParsingResult
         {
             None,
-            Tps1InBootloader,
+            Tps1EnteredBootloader,
             Tps1DownloadProgresses,
             Tps1FinishedDownload,
             Tps1ExpectsConfiguration,
@@ -21,7 +21,7 @@ namespace ProfiConfig.Provider
         private const int BufferSize = 20;
 
 
-        private static readonly string _whenInBootloader = "ssibilities.\r\n \n\r\n >";
+        private static readonly string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private static readonly string _whenDownloadProgresses = "....................";
         private static readonly string _whenFinishedDownload = "eturn key !!\r\n \n\r\n >";
         private static readonly string _whenExpectsConfiguration = "factory settings...\n";
@@ -40,7 +40,7 @@ namespace ProfiConfig.Provider
 
         static Tps1UartParser()
         {
-            Debug.Assert(BufferSize == _whenInBootloader.Length);
+            Debug.Assert(BufferSize == _whenEnteredBootloader.Length);
             Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
             Debug.Assert(BufferSize == _whenFinishedDownload.Length);
             Debug.Assert(BufferSize == _whenExpectsConfiguration.Length);
@@ -73,8 +73,8 @@ namespace ProfiConfig.Provider
         {
             string buffer = _buffer.ContentAsString;
 
-            if (ResetBufferIfTrue(buffer == _whenInBootloader))
-                return ParsingResult.Tps1InBootloader;
+            if (ResetBufferIfTrue(buffer == _whenEnteredBootloader))
+                return ParsingResult.Tps1EnteredBootloader;
             if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
                 return ParsingResult.Tps1DownloadProgresses;
             if (ResetBufferIfTrue(buffer == _whenFinishedDownload))
