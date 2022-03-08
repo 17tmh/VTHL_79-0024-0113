@@ -13,6 +13,8 @@ namespace ProfiConfig.Model
 {
     public class ProfiConfigSettings
     {
+        public static ProfiConfigSettings CurrentSettings { get; private set; }
+
         private static readonly JsonSerializerOptions _jsonOptions;
 
         public DateTimeOffset TimestampCreated { get; private set; }
@@ -73,40 +75,69 @@ namespace ProfiConfig.Model
             TimestampLastModified = now;
         }
 
-        public string ToJson()
+        private string ToJson()
         {
             return JsonSerializer.Serialize(this, typeof(ProfiConfigSettings), _jsonOptions);
         }
 
-        public static ProfiConfigSettings FromJson(string json)
+        private static ProfiConfigSettings FromJson(string json)
         {
             return JsonSerializer.Deserialize<ProfiConfigSettings>(json, _jsonOptions);
         }
 
-        public void ValidateManufacturer()
+        public static void LoadCurrentSettings(string filePath)
         {
-            if(ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
+            try
+            {
+                CurrentSettings = ProfiConfigSettings.FromJson(File.ReadAllText(filePath));
+            }
+            catch (FileNotFoundException)
+            {
+                throw new FileNotFoundException($"File not found:\r\n" +
+                                                $"{filePath}\r\n" +
+                                                $"Please check your setup!");
+            }
+            catch (JsonException)
+            {
+                throw new JsonException($"Invalid JSON in file:\r\n" +
+                                        $"{filePath}\r\n" +
+                                        $"Please check your setup!");
+            }
+        }
+
+        public void Validate()
+        {
+#if RELEASE
+            ValidateFsprogExePath();
+#endif
+            ValidateManufacturer();
+            ValidateMacSerialRatio();
+        }
+
+        private void ValidateFsprogExePath()
+        {
+            if (!File.Exists(FsprogExePath))
+                throw new FileNotFoundException($"File not found:\r\n" +
+                                                $"{FsprogExePath}\r\n" +
+                                                $"Please check your setup!");
+        }
+
+        private void ValidateManufacturer()
+        {
+            if (ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
             {
                 throw new InvalidStateException($"Invalid manufacturer found!\r\n" +
                                                 $"Please contact VTHL.");
             }
         }
 
-        public void ValidateMacSerialRatio()
+        private void ValidateMacSerialRatio()
         {
-            if(!HasCorrectMacLeftSerialLeftRatio)
+            if (!HasCorrectMacLeftSerialLeftRatio)
             {
                 throw new InvalidStateException($"Number of free MacAddresses and number of free SerialNumbers do not match!\r\n" +
                                                 $"Please contact VTHL.");
             }
-        }
-
-        public void ValidateFsprogExePath()
-        {
-            if (!File.Exists(FsprogExePath))
-                throw new FileNotFoundException($"File not found:\r\n" +
-                                                $"{FsprogExePath}\r\n" +
-                                                $"Please check your setup!");
         }
     }
 }

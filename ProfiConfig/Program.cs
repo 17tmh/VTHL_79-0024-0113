@@ -43,7 +43,6 @@ namespace ProfiConfig
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
-            var _profiConfigSettingsService = new ProfiConfigSettingsService();
             var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1UartParser);
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
@@ -77,7 +76,6 @@ namespace ProfiConfig
             
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,
-                                                           _profiConfigSettingsService,
                                                            _sessionService,
                                                            _tps1BootLoaderService,
                                                            _tps1ConfigService,

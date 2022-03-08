@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -42,7 +43,32 @@ namespace ProfiConfig.Services
         }
 
 
+        public async Task SendConfig(CancellationToken token)
+        {
+            MacAddress macEthernet = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress;
+            MacAddress macPort1 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(1);
+            MacAddress macPort2 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(2);
 
+            ProcessStartInfo info = new ProcessStartInfo();
+            info.FileName = ProfiConfigSettings.CurrentSettings.FsprogExePath;
+            info.ArgumentList.Add(_configXmlFilePath);
+            info.ArgumentList.Add(_destinationIp.ToString());
+            info.ArgumentList.Add(_sourceIp.ToString());
+            info.ArgumentList.Add(macPort1.ToStringNoSeperator());
+            info.ArgumentList.Add(macPort2.ToStringNoSeperator());
+            info.ArgumentList.Add(macEthernet.ToStringNoSeperator());
+            info.ArgumentList.Add(ProfiConfigSettings.CurrentSettings.NextFreeSerialNumber.ToString());
+
+            using (Process process = Process.Start(info))
+            {
+                await process.WaitForExitAsync(token);
+                if (process.ExitCode != 0)
+                {
+                    throw new Exception($"Error in FS_PROG.exe, ended with exit code {process.ExitCode}");
+                }
+            }
+
+        }
 
 
         //private async Task ConfigAsync()

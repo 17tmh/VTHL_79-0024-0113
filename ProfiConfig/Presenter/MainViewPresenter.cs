@@ -4,6 +4,7 @@ using ProfiConfig.View;
 using ProfiConfig.Services;
 using ProfiConfig.Model;
 using ProfiConfig.Events;
+using ProfiConfig.Properties;
 
 namespace ProfiConfig.Presenter
 {
@@ -11,7 +12,6 @@ namespace ProfiConfig.Presenter
     {
         private readonly IMainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
-        private readonly IProfiConfigSettingsService _profiConfigSettingsService;
         private readonly ISessionService _sessionService;
         private readonly ITps1BootLoaderService _tps1BootLoaderService;
         private readonly ITps1ConfigService _tps1ConfigService;
@@ -22,7 +22,6 @@ namespace ProfiConfig.Presenter
 
         public MainViewPresenter(IMainView mainView,
                                  IMessageBoxDisplayService messageBoxDisplayService,
-                                 IProfiConfigSettingsService profiConfigSettingsService,
                                  ISessionService sessionService,
                                  ITps1BootLoaderService tps1BootLoaderService,
                                  ITps1ConfigService tps1ConfigService,
@@ -31,7 +30,6 @@ namespace ProfiConfig.Presenter
         {
             _mainView = mainView;
             _messageBoxDisplayService = messageBoxDisplayService;
-            _profiConfigSettingsService = profiConfigSettingsService;
             _sessionService = sessionService;
             _tps1BootLoaderService = tps1BootLoaderService;
             _tps1ConfigService = tps1ConfigService;
@@ -70,9 +68,9 @@ namespace ProfiConfig.Presenter
             {
                 _mainView.Enabled = false;
 
-                _profiConfigSettingsService.LoadSettings();
-                _profiConfigSettingsService.ValidateSettings();
-                EvaluateSerialLeft(_profiConfigSettingsService.GetSerialLeft());
+                ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFilePath);
+                ProfiConfigSettings.CurrentSettings.Validate();
+                EvaluateSerialLeft(ProfiConfigSettings.CurrentSettings.SerialLeft);
 
                 if (_sessionService.GetSessionInformation())
                 {
