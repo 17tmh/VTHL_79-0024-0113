@@ -228,48 +228,5 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        //private async Task DownloadAndStartFileAsync(DownloadFile file)
-        //{
-        //    try
-        //    {
-        //        string path;
-        //        switch (file)
-        //        {
-        //            case DownloadFile.EraseFlash:
-        //                path = _tpsEraseFlash;
-        //                break;
-        //            case DownloadFile.Starter:
-        //                path = _tpsStarter;
-        //                break;
-        //            default:
-        //                throw new InvalidOperationException("Invalid function argument.");
-        //        }
-
-        //        _ctsDownload = new CancellationTokenSource();
-        //        _mainView.StatusTextBoxAppendLine($"Starting download ...");
-        //        await _serialProvider.PerformMotorolaSrecFileDownload(_ctsDownload.Token);
-        //        await Task.Delay(500);
-        //        await _serialProvider.DownloadFileAsync(path, _ctsDownload.Token,
-        //            new Progress<int>(percent => _mainView.StatusTextBoxAppendLine($"Download progress: {percent}%")));
-        //        await Task.Delay(500);
-        //        await _serialProvider.StartDownloadedProgram(_ctsDownload.Token);
-        //        await _sm.Fire(Event.DownloadFinished);
-        //    }
-        //    catch (OperationCanceledException)
-        //    {
-        //        _mainView.StatusTextBoxAppendLine("Download was canceld.");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _mainView.StatusTextBoxAppendLine($"Download error:");
-        //        _mainView.StatusTextBoxAppendLine(ex.Message);
-        //        await _sm.Fire(Event.Terminate);
-        //    }
-        //    finally
-        //    {
-        //        _ctsDownload.Dispose();
-        //        _ctsDownload = null;
-        //    }
-        //}
     }
 }
