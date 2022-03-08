@@ -14,7 +14,7 @@ namespace ProfiConfig.Commands
 
             EventAggregator.Instance.Subscribe<EnterStateEvent>(ea =>
             {
-                if (ea.NewState == ConfigStateMachine.State.WaitingForStart)
+                if (ea.NewState == ConfigStateMachine.State.WaitForStart)
                 {
                     IsEnabled = true;
                 }
@@ -22,7 +22,7 @@ namespace ProfiConfig.Commands
 
             EventAggregator.Instance.Subscribe<LeaveStateEvent>(ea =>
             {
-                if (ea.OldState == ConfigStateMachine.State.WaitingForStart)
+                if (ea.OldState == ConfigStateMachine.State.WaitForStart)
                 {
                     IsEnabled = false;
                 }

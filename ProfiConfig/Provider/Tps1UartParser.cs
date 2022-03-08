@@ -12,7 +12,6 @@ namespace ProfiConfig.Provider
             None,
             Tps1EnteredBootloader,
             Tps1DownloadProgresses,
-            Tps1FinishedDownload,
             Tps1ExpectsConfiguration,
             Tps1ExpectsUpdaterImage,
             Tps1ExpectsTargetImage,
@@ -24,7 +23,6 @@ namespace ProfiConfig.Provider
 
         private static readonly string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private static readonly string _whenDownloadProgresses = "....................";
-        private static readonly string _whenFinishedDownload = "eturn key !!\r\n \n\r\n >";
         private static readonly string _whenExpectsConfiguration = "factory settings...\n";
         private static readonly string _whenExpectsUpdaterImage = " BOOTP request sent\n";
         private static readonly string _whenExpectsTargetImage = "store updater image\n";
@@ -42,7 +40,6 @@ namespace ProfiConfig.Provider
         {
             Debug.Assert(BufferSize == _whenEnteredBootloader.Length);
             Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
-            Debug.Assert(BufferSize == _whenFinishedDownload.Length);
             Debug.Assert(BufferSize == _whenExpectsConfiguration.Length);
             Debug.Assert(BufferSize == _whenExpectsUpdaterImage.Length);
             Debug.Assert(BufferSize == _whenExpectsTargetImage.Length);
@@ -76,8 +73,6 @@ namespace ProfiConfig.Provider
                 return ParsingResult.Tps1EnteredBootloader;
             if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
                 return ParsingResult.Tps1DownloadProgresses;
-            if (ResetBufferIfTrue(buffer == _whenFinishedDownload))
-                return ParsingResult.Tps1FinishedDownload;
             if (ResetBufferIfTrue(buffer == _whenExpectsConfiguration))
                 return ParsingResult.Tps1ExpectsConfiguration;
             if (ResetBufferIfTrue(buffer == _whenExpectsUpdaterImage))
