@@ -83,7 +83,7 @@ valign=top
       <x>464</x>
       <y>40</y>
       <w>680</w>
-      <h>856</h>
+      <h>920</h>
     </coordinates>
     <panel_attributes>Active
 --
@@ -245,14 +245,14 @@ valign=top</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>952</x>
+      <x>904</x>
       <y>448</y>
-      <w>168</w>
-      <h>96</h>
+      <w>248</w>
+      <h>104</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1ExpectsConfiguration*</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;100.0</additional_attributes>
+    <additional_attributes>110.0;10.0;110.0;110.0;10.0;110.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -265,5 +265,72 @@ valign=top</panel_attributes>
     <panel_attributes>lt=-&gt;
 *Error*</panel_attributes>
     <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>712</x>
+      <y>496</y>
+      <w>200</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>TransmitConfiguration
+--
+_Entry_
+
+_Exit_
+
+
+
+
+
+valign=top</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>720</x>
+      <y>616</y>
+      <w>200</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>UpdateUpdater
+--
+_Entry_
+Create file
+Start timeout task (20s)
+_Exit_
+Delete file
+Cancel timeout task
+
+*Timeout*
+Print error message
+Fire(CloseCom)
+valign=top</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>720</x>
+      <y>792</y>
+      <w>200</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>UpdateTarget
+--
+_Entry_
+Create file
+Start timeout task (30s)
+_Exit_
+Delete file
+Cancel timeout task
+
+*Timeout*
+Print error message
+Fire(CloseCom)
+valign=top</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>

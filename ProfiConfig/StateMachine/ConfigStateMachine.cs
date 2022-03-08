@@ -28,9 +28,9 @@ namespace ProfiConfig.StateMachine
             Download,
             WaitForTps1ProcessEraseFlash,
             WaitForTps1ProcessStarter,
-            //TransmitConfiguration,
-            //UpdateUpdater,
-            //UpdateTarget,
+            TransmitConfiguration,
+            UpdateUpdater,
+            UpdateTarget,
         }
 
         public enum Event
@@ -171,6 +171,20 @@ namespace ProfiConfig.StateMachine
                 .If(() => _file == Tps1BootLoaderService.BootLoaderFile.Starter)
                 .Goto(State.WaitForTps1ProcessStarter);
 
+            builder
+                .In(State.WaitForTps1ProcessEraseFlash)
+                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.Starter)
+                .On(Event.Tps1EnteredBootloader)
+                .If(() => Mode == ConfigMode.EraseFlash)
+                .Goto(State.Idle)
+                .If(() => Mode == ConfigMode.FullInit)
+                .Goto(State.Download);
+
+            builder
+                .In(State.WaitForTps1ProcessStarter)
+                .On(Event.Tps1ExpectsConfiguration)
+                .Goto(State.TransmitConfiguration);
+
 
         }
 
@@ -197,12 +211,6 @@ namespace ProfiConfig.StateMachine
                 .WithSubState(State.Download)
                 .WithSubState(State.WaitForTps1ProcessEraseFlash)
                 .WithSubState(State.WaitForTps1ProcessStarter);
-
-                //.WithSubState(State.WaitingForPrecessingEraseFlash)
-                //.WithSubState(State.WaitingForPrecessingStarter)
-                //.WithSubState(State.TransmitConfiguration)
-                //.WithSubState(State.UpdateUpdater)
-                //.WithSubState(State.UpdateTarget);
         }
 
         private void SetUpEventAggregrator()
@@ -254,6 +262,8 @@ namespace ProfiConfig.StateMachine
                 throw;
             }
         }
+
+        
 
     }
 }
