@@ -54,6 +54,7 @@ namespace ProfiConfig.StateMachine
         }
 
         public ConfigMode Mode { get; set; }
+
         private AsyncActiveStateMachine<State, Event> _sm;
 
         private CancellationTokenSource _abortCts;
@@ -94,7 +95,7 @@ namespace ProfiConfig.StateMachine
         public void ModeSelected() => _sm.Fire(Event.ModeSelected);
         public void ForceStart() => _sm.Fire(Event.ForceStart);
 
-        public void Abort() => _abortCts?.Cancel();
+
 
         private void SetUpTps1ParserEvents()
         {
@@ -194,6 +195,12 @@ namespace ProfiConfig.StateMachine
                 .Goto(State.TransmitConfiguration);
 
 
+        }
+
+        public void Abort()
+        {
+            _abortCts?.Cancel();
+            _sm.Fire(Event.Error);
         }
 
         private void EnableAbort()
@@ -299,6 +306,10 @@ namespace ProfiConfig.StateMachine
             }
         }
 
+        //private async Task TransmitConifgurationAsync()
+        //{
+
+        //}
         
     }
 }
