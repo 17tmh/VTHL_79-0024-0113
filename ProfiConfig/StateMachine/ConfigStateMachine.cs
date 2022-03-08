@@ -23,20 +23,25 @@ namespace ProfiConfig.StateMachine
         public enum State
         {
             Idle,
-            Active,
+
+            Running,
             WaitForStart,
-            Download,
-            WaitForTps1ProcessEraseFlash,
-            WaitForTps1ProcessStarter,
+            DownloadFile,
             TransmitConfiguration,
-            UpdateUpdater,
-            UpdateTarget,
+            PrepareControlFile,
+
+            WaitForTps1,
+            ProcessEraseFlash,
+            ProcessStarter,
+            ProcessConfiguration,
+            ProcessUpdater,
+            ProcessTarget,
         }
 
         public enum Event
         {  
             // Internal
-            DownloadFinished,
+            Finished,
             TimeoutInternal,
             TimeoutTps1,
             Error,
@@ -53,14 +58,15 @@ namespace ProfiConfig.StateMachine
             Tps1SuccessfulConfiguration,
         }
 
-        public ConfigMode Mode { get; set; }
-
         private AsyncActiveStateMachine<State, Event> _sm;
+
+        public ConfigMode Mode { get; set; }
+        private Tps1BootLoaderService.BootLoaderFile _file;
+        private Tps1UpdaterService.LoadSelector _selector;
+        private int _timeout;
 
         private CancellationTokenSource _abortCts;
         private CancellationTokenSource _timeoutTps1Cts;
-
-        private Tps1BootLoaderService.BootLoaderFile _file;
 
         private ITps1UartParser _tps1UartParser;
         private ITps1BootLoaderService _tps1BootLoaderService;
@@ -131,11 +137,32 @@ namespace ProfiConfig.StateMachine
         private void BuildStateMachine()
         {
             var builder = new StateMachineDefinitionBuilder<State, Event>();
-
-            SetUpHierarchy(builder);
+            SetUpStateHierarchy(builder);
             SetUpStateBehavior(builder);
-
             _sm = builder.Build().CreateActiveStateMachine();
+        }
+
+        private void SetUpStateHierarchy(StateMachineDefinitionBuilder<State, Event> builder)
+        {
+            builder.WithInitialState(State.Idle);
+
+            builder
+                .DefineHierarchyOn(State.Running)
+                .WithHistoryType(HistoryType.None)
+                .WithInitialSubState(State.WaitForStart)
+                .WithSubState(State.DownloadFile)
+                .WithSubState(State.TransmitConfiguration)
+                .WithSubState(State.PrepareControlFile)
+                .WithSubState(State.WaitForTps1);
+
+            builder
+                .DefineHierarchyOn(State.WaitForTps1)
+                .WithHistoryType(HistoryType.None)
+                .WithInitialSubState(State.ProcessEraseFlash)
+                .WithSubState(State.ProcessStarter)
+                .WithSubState(State.ProcessConfiguration)
+                .WithSubState(State.ProcessUpdater)
+                .WithSubState(State.ProcessTarget);
         }
 
         private void SetUpStateBehavior(StateMachineDefinitionBuilder<State, Event> builder)
@@ -146,55 +173,70 @@ namespace ProfiConfig.StateMachine
                 .Goto(State.WaitForStart);
 
             builder
-                .In(State.Active)
+                .In(State.Running)
                 .ExecuteOnEntry(EnableAbort)
                 .ExecuteOnExit(DisableAbort)
-                .On(Event.TimeoutInternal)
-                .Goto(State.Idle)
-                .On(Event.TimeoutTps1)
-                .Goto(State.Idle)
-                .On(Event.Error)
-                .Goto(State.Idle);
+                .On(Event.TimeoutInternal).Goto(State.Idle)
+                .On(Event.TimeoutTps1).Goto(State.Idle)
+                .On(Event.Error).Goto(State.Idle);
+
+            builder
+                .In(State.WaitForTps1)
+                .ExecuteOnEntry(() => StartTimeoutTps1Task(_timeout))
+                .ExecuteOnExit(() => StopTimeoutTps1Task());
 
             builder
                 .In(State.WaitForStart)
                 .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.EraseFlash)
-                .On(Event.ForceStart)
-                .Goto(State.Download)
+                .On(Event.ForceStart).Goto(State.DownloadFile)
+                .On(Event.Tps1EnteredBootloader).Goto(State.DownloadFile);
+
+            builder
+                .In(State.DownloadFile)
+                .ExecuteOnEntry(() => DownloadAsync(_file, _abortCts.Token))
+                .ExecuteOnExit(() => _timeout = 15000)
+                .On(Event.Finished)
+                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.EraseFlash).Goto(State.ProcessEraseFlash)
+                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.Starter).Goto(State.ProcessStarter);
+
+            builder
+                .In(State.TransmitConfiguration)
+                .ExecuteOnEntry(() => TransmitConifgurationAsync(_abortCts.Token))
+                .ExecuteOnExit(() => _timeout = 15000)
+                .On(Event.Finished).Goto(State.ProcessConfiguration);
+
+            builder
+                .In(State.PrepareControlFile)
+                .ExecuteOnEntry(() => PrepareControlFileAsync(_selector, _abortCts.Token))
+                .ExecuteOnExit(() => _timeout = 30000)
+                .On(Event.Finished)
+                .If(() => _selector == Tps1UpdaterService.LoadSelector.Updater).Goto(State.ProcessUpdater)
+                .If(() => _selector == Tps1UpdaterService.LoadSelector.Target).Goto(State.ProcessTarget);
+
+            builder
+                .In(State.ProcessEraseFlash)
+                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.Starter)
                 .On(Event.Tps1EnteredBootloader)
-                .Goto(State.Download);
+                .If(() => Mode == ConfigMode.EraseFlash).Goto(State.Idle)
+                .If(() => Mode == ConfigMode.FullInit).Goto(State.DownloadFile);
 
             builder
-                .In(State.Download)
-                .ExecuteOnEntry(async () => await DownloadAsync(_file, _abortCts.Token))
-                .On(Event.DownloadFinished)
-                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.EraseFlash)
-                .Goto(State.WaitForTps1ProcessEraseFlash)
-                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.Starter)
-                .Goto(State.WaitForTps1ProcessStarter);
+                .In(State.ProcessStarter)
+                .On(Event.Tps1ExpectsConfiguration).Goto(State.TransmitConfiguration);
 
             builder
-                .In(State.WaitForTps1ProcessEraseFlash)
-                .ExecuteOnEntry(() => StartTimeoutTps1Task(15000))
-                .ExecuteOnExit(() =>
-                {
-                    StopTimeoutTps1Task();
-                    _file = Tps1BootLoaderService.BootLoaderFile.Starter;
-                })
-                .On(Event.Tps1EnteredBootloader)
-                .If(() => Mode == ConfigMode.EraseFlash)
-                .Goto(State.Idle)
-                .If(() => Mode == ConfigMode.FullInit)
-                .Goto(State.Download);
+                .In(State.ProcessConfiguration)
+                .ExecuteOnExit(() => _selector = Tps1UpdaterService.LoadSelector.Updater)
+                .On(Event.Tps1ExpectsUpdaterImage).Goto(State.PrepareControlFile);
 
             builder
-                .In(State.WaitForTps1ProcessStarter)
-                .ExecuteOnEntry(() => StartTimeoutTps1Task(150000))
-                .ExecuteOnExit(() => StopTimeoutTps1Task())
-                .On(Event.Tps1ExpectsConfiguration)
-                .Goto(State.TransmitConfiguration);
+                .In(State.ProcessUpdater)
+                .ExecuteOnExit(() => _selector = Tps1UpdaterService.LoadSelector.Target)
+                .On(Event.Tps1ExpectsTargetImage).Goto(State.PrepareControlFile);
 
-
+            builder
+                .In(State.ProcessTarget)
+                .On(Event.Tps1SuccessfulConfiguration).Goto(State.Idle);
         }
 
         public void Abort()
@@ -212,20 +254,6 @@ namespace ProfiConfig.StateMachine
         {
             _abortCts?.Dispose();
             _abortCts = null;
-        }
-
-
-        private void SetUpHierarchy(StateMachineDefinitionBuilder<State, Event> builder)
-        {
-            builder.WithInitialState(State.Idle);
-
-            builder
-                .DefineHierarchyOn(State.Active)
-                .WithHistoryType(HistoryType.None)
-                .WithInitialSubState(State.WaitForStart)
-                .WithSubState(State.Download)
-                .WithSubState(State.WaitForTps1ProcessEraseFlash)
-                .WithSubState(State.WaitForTps1ProcessStarter);
         }
 
         private void SetUpEventAggregrator()
@@ -252,6 +280,34 @@ namespace ProfiConfig.StateMachine
             _sm.TransitionCompleted += (_, ea) => Debug.WriteLine($"TransitionCompleted: From {ea.StateId} on {ea.EventId} to {ea.NewStateId}.");
         }
 
+        private void StartTimeoutTps1Task(int timeout)
+        {
+            _ = FireTimeoutTps1Async(timeout);
+        }
+
+        private void StopTimeoutTps1Task()
+        {
+            _timeoutTps1Cts?.Cancel();
+        }
+
+        private async Task FireTimeoutTps1Async(int timeout)
+        {
+            try
+            {
+                _timeoutTps1Cts = new CancellationTokenSource();
+                await Task.Delay(timeout, _timeoutTps1Cts.Token);
+                await _sm.Fire(Event.TimeoutTps1);
+            }
+            catch (TaskCanceledException)
+            {
+                Debug.WriteLine("Timeout task canceled!");
+            }
+            finally
+            {
+                _timeoutTps1Cts.Dispose();
+                _timeoutTps1Cts = null;
+            }
+        }
 
         private async Task DownloadAsync(Tps1BootLoaderService.BootLoaderFile file, CancellationToken token)
         {
@@ -262,7 +318,7 @@ namespace ProfiConfig.StateMachine
                 await _tps1BootLoaderService.DownloadFileAsync(file, 30000, token, null);
                 await Task.Delay(500, token);
                 await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, token);
-                await _sm.Fire(Event.DownloadFinished);
+                await _sm.Fire(Event.Finished);
             }
             catch(TimeoutException)
             {
@@ -278,38 +334,17 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        private void StartTimeoutTps1Task(int timeout)
+        private async Task TransmitConifgurationAsync(CancellationToken token)
         {
-            _ = FireTimeoutTp1After(timeout);
+            await Task.Delay(1000);
+            throw new NotImplementedException();
         }
 
-        private void StopTimeoutTps1Task()
+        private async Task PrepareControlFileAsync(Tps1UpdaterService.LoadSelector selector, CancellationToken token)
         {
-            _timeoutTps1Cts?.Cancel();
+            await Task.Delay(1000);
+            throw new NotImplementedException();
         }
 
-        private async Task FireTimeoutTp1After(int timeout)
-        {
-            try
-            {
-                _timeoutTps1Cts = new CancellationTokenSource();
-                await Task.Delay(timeout, _timeoutTps1Cts.Token);
-                await _sm.Fire(Event.TimeoutTps1);
-            }
-            catch (TaskCanceledException)
-            {
-            }
-            finally
-            {
-                _timeoutTps1Cts.Dispose();
-                _timeoutTps1Cts = null;
-            }
-        }
-
-        //private async Task TransmitConifgurationAsync()
-        //{
-
-        //}
-        
     }
 }

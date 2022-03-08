@@ -13,7 +13,7 @@ namespace ProfiConfig.Services
 {
     public class Tps1UpdaterService : ITps1UpdaterService
     {
-        enum LoadSelector
+        public enum LoadSelector
         {
             Updater,
             Target
