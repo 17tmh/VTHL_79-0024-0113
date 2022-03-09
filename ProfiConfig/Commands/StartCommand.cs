@@ -12,21 +12,23 @@ namespace ProfiConfig.Commands
         {
             _configStateMachine = configStateMachine;
 
-            EventAggregator.Instance.Subscribe<EnterStateEvent>(ea =>
-            {
-                if (ea.NewState == ConfigStateMachineState.WaitForStart)
-                {
-                    IsEnabled = true;
-                }
-            });
+            //EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(ea =>
+            //{
+            //    if (ea.State == ConfigStateMachineState.Idle &&
+            //        ea.Event == ConfigStateMachineEvent.ModeSelected)
+            //    {
+            //        IsEnabled = true;
+            //    }
+            //});
 
-            EventAggregator.Instance.Subscribe<LeaveStateEvent>(ea =>
-            {
-                if (ea.OldState == ConfigStateMachineState.WaitForStart)
-                {
-                    IsEnabled = false;
-                }
-            });
+            //EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(ea =>
+            //{
+            //    if (ea.State == ConfigStateMachineState.WaitForStart &&
+            //        ea.Event == ConfigStateMachineEvent.ModeSelected)
+            //    {
+            //        IsEnabled = true;
+            //    }
+            //});
         }
 
         public override void Execute(object _)

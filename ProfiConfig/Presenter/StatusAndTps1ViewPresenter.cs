@@ -11,31 +11,43 @@ namespace ProfiConfig.Presenter
 {
     public class StatusAndTps1ViewPresenter
     {
+        IStatusAndTps1View _statusAndTps1View;
+
         public StatusAndTps1ViewPresenter(IStatusAndTps1View statusAndTps1View)
         {
+            _statusAndTps1View = statusAndTps1View;
+
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(
-                _ => statusAndTps1View.StatusTextBoxAppendLine(GetWelcomeMessage()));
+                _ => _statusAndTps1View.StatusTextBoxAppendLine(GetWelcomeMessage()));
 
             EventAggregator.Instance.Subscribe<LogInfoEvent>(
-                ea => statusAndTps1View.StatusTextBoxAppendLine(ea.InfoText));
+                ea => _statusAndTps1View.StatusTextBoxAppendLine(ea.InfoText));
 
             EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
-                ea => statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
+                ea => _statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
 
             EventAggregator.Instance.Subscribe<SerialErrorReceivedEvent>(
-                ea => statusAndTps1View.StatusTextBoxAppendLine($"Serial error: {ea.ErrorName}"));
+                ea => _statusAndTps1View.StatusTextBoxAppendLine($"Serial error: {ea.ErrorName}"));
 
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
-                ea => statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
+                ea => _statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
             
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(
-                _ => statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
+                _ => _statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
 
-            EventAggregator.Instance.Subscribe<LeaveStateEvent>(
-                ea => statusAndTps1View.StatusTextBoxAppendLine($"Left state: {ea.OldState}"));
+            EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(OnTransitionEvent);
 
-            EventAggregator.Instance.Subscribe<EnterStateEvent>(
-                ea => statusAndTps1View.StatusTextBoxAppendLine($"Reached state: {ea.NewState}"));
+            //EventAggregator.Instance.Subscribe<LeaveStateEvent>(
+            //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Left state: {ea.OldState}"));
+
+            //EventAggregator.Instance.Subscribe<EnterStateEvent>(
+            //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Reached state: {ea.NewState}"));
+        }
+
+        private void OnTransitionEvent(StateMachineTransitionEvent ea)
+        {
+            string arg = (ea.Arg == null) ? "null" : ea.Arg.ToString();
+            _statusAndTps1View.StatusTextBoxAppendLine($"StateMachineTransitionEvent: State {ea.State} / Event {ea.Event} / Arg {arg}");
         }
 
         private string GetWelcomeMessage()

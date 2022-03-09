@@ -98,12 +98,16 @@ namespace ProfiConfig.StateMachine
 
             BuildStateMachine();
             SubscribeTps1ParserEvents();
-            SetUpEventAggregrator();
+            SetUpEventAggregator();
             SetUpDebugInfo();
 
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => UserAbort());
-
             _sm.Start();
+        }
+
+        private void SetUpEventAggregator()
+        {
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => UserAbort());
+            _sm.TransitionBegin += (_, ea) => EventAggregator.Instance.Publish(new StateMachineTransitionEvent(ea.StateId, ea.EventId, ea.EventArgument));
         }
 
         private void SubscribeTps1ParserEvents()
@@ -259,17 +263,6 @@ namespace ProfiConfig.StateMachine
         {
             _abortCts?.Dispose();
             _abortCts = null;
-        }
-
-        private void SetUpEventAggregrator()
-        {
-            _sm.TransitionCompleted += (_, ea) => {
-                if(ea.StateId != ea.NewStateId)
-                {
-                    EventAggregator.Instance.Publish(new LeaveStateEvent(ea.StateId));
-                    EventAggregator.Instance.Publish(new EnterStateEvent(ea.NewStateId));
-                }
-            }; 
         }
 
         private void SetUpDebugInfo()
