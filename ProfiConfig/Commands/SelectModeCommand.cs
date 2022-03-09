@@ -12,8 +12,12 @@ namespace ProfiConfig.Commands
         public SelectModeCommand(IConfigStateMachine configStateMachine)
         {
             _configStateMachine = configStateMachine;
-            EventAggregator.Instance.Subscribe<ReadyForNewModuleEvent>(_ => IsEnabled = true);
+
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
+
+            _configStateMachine.EraseFlashSuccess += (_, _) => IsEnabled = true;
+            _configStateMachine.FullInitSuccess += (_, _) => IsEnabled = true;
         }
 
         public override void Execute(object modeObject)

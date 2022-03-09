@@ -10,8 +10,8 @@
       <h>189</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*ExternalModeSelected*</panel_attributes>
-    <additional_attributes>10.0;250.0;280.0;250.0;280.0;10.0;450.0;10.0</additional_attributes>
+*ExternalModeSelected &lt;mode&gt;*</panel_attributes>
+    <additional_attributes>10.0;250.0;150.0;250.0;150.0;10.0;450.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -178,12 +178,13 @@ valign=top</panel_attributes>
     <coordinates>
       <x>154</x>
       <y>301</y>
-      <w>1260</w>
+      <w>1274</w>
       <h>518</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1EnteredBootloader*
-[Mode = EraseFlash]</panel_attributes>
+[_mode = EraseFlash]
+EraseFlashSuccess.Invoke()</panel_attributes>
     <additional_attributes>1430.0;10.0;1620.0;10.0;1620.0;720.0;10.0;720.0;10.0;230.0</additional_attributes>
   </element>
   <element>
@@ -196,7 +197,7 @@ valign=top</panel_attributes>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1EnteredBootloader*
-[Mode = FullInit]</panel_attributes>
+[_mode = FullInit]</panel_attributes>
     <additional_attributes>390.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -220,7 +221,7 @@ valign=top</panel_attributes>
       <h>28</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*InternalError*</panel_attributes>
+*InternalError &lt;error&gt;*</panel_attributes>
     <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -398,10 +399,11 @@ valign=top</panel_attributes>
       <x>168</x>
       <y>455</y>
       <w>826</w>
-      <h>294</h>
+      <h>301</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Tps1SuccessfulConfiguration*</panel_attributes>
+*Tps1SuccessfulConfiguration*
+FullInitSuccess.Invoke()</panel_attributes>
     <additional_attributes>1160.0;400.0;10.0;400.0;10.0;10.0</additional_attributes>
   </element>
   <element>

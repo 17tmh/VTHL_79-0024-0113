@@ -69,6 +69,8 @@ namespace ProfiConfig.StateMachine
     {
         public event EventHandler EnterWaitForStart;
         public event EventHandler LeaveWaitForStart;
+        public event EventHandler EraseFlashSuccess;
+        public event EventHandler FullInitSuccess;
 
         private AsyncActiveStateMachine<ConfigStateMachineState, ConfigStateMachineEvent> _sm;
 
@@ -108,8 +110,24 @@ namespace ProfiConfig.StateMachine
 
         private void SetUpEventAggregator()
         {
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => ExternalAbort());
             _sm.TransitionBegin += (_, ea) => EventAggregator.Instance.Publish(new StateMachineTransitionEvent(ea.StateId, ea.EventId, ea.EventArgument));
         }
+
+        public void ExternalModeSelected(ConfigStateMachineMode mode) => _sm.Fire(ConfigStateMachineEvent.ExternalModeSelected, mode);
+        public void ExternalForceStart() => _sm.Fire(ConfigStateMachineEvent.ExternalForceStart);
+
+        /// <summary>
+        /// ExternalAbort is called through the EventAggregator.
+        /// Therefore it is private and *not* part of the interface.
+        /// </summary>
+        private void ExternalAbort()
+        {
+            _abortCts?.Cancel();
+            _sm.Fire(ConfigStateMachineEvent.ExternalAbort);
+        }
+
+
 
         private void SubscribeTps1ParserEvents()
         {
@@ -229,6 +247,7 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnExit(() => _file = Tps1BootLoaderFile.Starter)
                 .On(ConfigStateMachineEvent.Tps1EnteredBootloader)
                 .If(() => _mode == ConfigStateMachineMode.EraseFlash).Goto(ConfigStateMachineState.Idle)
+                .Execute(() => EraseFlashSuccess?.Invoke(this, EventArgs.Empty))
                 .If(() => _mode == ConfigStateMachineMode.FullInit).Goto(ConfigStateMachineState.DownloadFile);
 
             builder
@@ -247,16 +266,8 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(ConfigStateMachineState.ProcessTarget)
-                .On(ConfigStateMachineEvent.Tps1SuccessfulConfiguration).Goto(ConfigStateMachineState.Idle);
-        }
-
-        public void ExternalModeSelected(ConfigStateMachineMode mode) => _sm.Fire(ConfigStateMachineEvent.ExternalModeSelected, mode);
-        public void ExternalForceStart() => _sm.Fire(ConfigStateMachineEvent.ExternalForceStart);
-        
-        public void ExternalAbort()
-        {
-            _abortCts?.Cancel();
-            _sm.Fire(ConfigStateMachineEvent.ExternalAbort);
+                .On(ConfigStateMachineEvent.Tps1SuccessfulConfiguration).Goto(ConfigStateMachineState.Idle)
+                .Execute(() => FullInitSuccess?.Invoke(this, EventArgs.Empty));
         }
 
         private void EnableExternalAbort()

@@ -33,7 +33,6 @@ namespace ProfiConfig.Commands
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.OpenSerialPortAsync(port, baudrate, 1000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
-                EventAggregator.Instance.Publish(new ReadyForNewModuleEvent());
             }
             catch (Exception ex)
             {
