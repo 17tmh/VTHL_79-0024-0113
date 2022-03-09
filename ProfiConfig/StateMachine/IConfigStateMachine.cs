@@ -8,6 +8,6 @@ namespace ProfiConfig.StateMachine
 
         void ModeSelected();
         void ForceStart();
-        void Abort();
+        void UserAbort();
     }
 }

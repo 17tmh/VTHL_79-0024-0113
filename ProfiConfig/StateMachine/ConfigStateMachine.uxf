@@ -7,17 +7,17 @@
       <x>203</x>
       <y>175</y>
       <w>329</w>
-      <h>28</h>
+      <h>189</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *ModeSelected*</panel_attributes>
-    <additional_attributes>10.0;20.0;450.0;20.0</additional_attributes>
+    <additional_attributes>10.0;250.0;280.0;250.0;280.0;10.0;450.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
       <x>518</x>
-      <y>133</y>
+      <y>126</y>
       <w>196</w>
       <h>70</h>
     </coordinates>
@@ -35,7 +35,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>644</x>
-      <y>196</y>
+      <y>189</y>
       <w>133</w>
       <h>63</h>
     </coordinates>
@@ -47,7 +47,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>539</x>
-      <y>196</y>
+      <y>189</y>
       <w>70</w>
       <h>63</h>
     </coordinates>
@@ -59,17 +59,17 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>343</x>
-      <y>98</y>
+      <y>91</y>
       <w>889</w>
       <h>693</h>
     </coordinates>
     <panel_attributes>Running
 --
 _Entry_
-EnableAbort()
+EnableUserAbort()
 
 _Exit_
-DisableAbort()
+DisableUserAbort()
 DeleteControlFile()
 
 valign=top
@@ -80,9 +80,9 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>133</x>
-      <y>98</y>
+      <y>315</y>
       <w>77</w>
-      <h>371</h>
+      <h>147</h>
     </coordinates>
     <panel_attributes>Idle
 --
@@ -95,7 +95,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>518</x>
-      <y>245</y>
+      <y>238</y>
       <w>196</w>
       <h>77</h>
     </coordinates>
@@ -116,7 +116,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>980</x>
-      <y>238</y>
+      <y>231</y>
       <w>175</w>
       <h>98</h>
     </coordinates>
@@ -132,7 +132,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>980</x>
-      <y>350</y>
+      <y>343</y>
       <w>175</w>
       <h>91</h>
     </coordinates>
@@ -147,7 +147,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>707</x>
-      <y>259</y>
+      <y>252</y>
       <w>287</w>
       <h>35</h>
     </coordinates>
@@ -160,7 +160,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>665</x>
-      <y>315</y>
+      <y>308</y>
       <w>329</w>
       <h>70</h>
     </coordinates>
@@ -172,32 +172,8 @@ valign=top</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>203</x>
-      <y>399</y>
-      <w>154</w>
-      <h>28</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-*TimeoutInternal*</panel_attributes>
-    <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>203</x>
-      <y>427</y>
-      <w>154</w>
-      <h>28</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-*TimeoutTps1*</panel_attributes>
-    <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
       <x>154</x>
-      <y>308</y>
+      <y>301</y>
       <w>1260</w>
       <h>518</h>
     </coordinates>
@@ -210,7 +186,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>707</x>
-      <y>287</y>
+      <y>280</y>
       <w>287</w>
       <h>35</h>
     </coordinates>
@@ -223,7 +199,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>728</x>
-      <y>406</y>
+      <y>399</y>
       <w>266</w>
       <h>28</h>
     </coordinates>
@@ -235,7 +211,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>203</x>
-      <y>371</y>
+      <y>364</y>
       <w>154</w>
       <h>28</h>
     </coordinates>
@@ -247,7 +223,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>532</x>
-      <y>392</y>
+      <y>385</y>
       <w>203</w>
       <h>98</h>
     </coordinates>
@@ -268,7 +244,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>532</x>
-      <y>504</y>
+      <y>497</y>
       <w>224</w>
       <h>112</h>
     </coordinates>
@@ -286,7 +262,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>924</x>
-      <y>161</y>
+      <y>154</y>
       <w>280</w>
       <h>616</h>
     </coordinates>
@@ -304,7 +280,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>980</x>
-      <y>448</y>
+      <y>441</y>
       <w>175</w>
       <h>112</h>
     </coordinates>
@@ -321,7 +297,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>980</x>
-      <y>574</y>
+      <y>567</y>
       <w>175</w>
       <h>91</h>
     </coordinates>
@@ -338,7 +314,7 @@ valign=top</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>980</x>
-      <y>672</y>
+      <y>665</y>
       <w>175</w>
       <h>91</h>
     </coordinates>
@@ -354,7 +330,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>728</x>
-      <y>455</y>
+      <y>448</y>
       <w>266</w>
       <h>28</h>
     </coordinates>
@@ -366,7 +342,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>749</x>
-      <y>581</y>
+      <y>574</y>
       <w>245</w>
       <h>35</h>
     </coordinates>
@@ -379,7 +355,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>609</x>
-      <y>609</y>
+      <y>602</y>
       <w>385</w>
       <h>105</h>
     </coordinates>
@@ -392,7 +368,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>749</x>
-      <y>518</y>
+      <y>511</y>
       <w>245</w>
       <h>28</h>
     </coordinates>
@@ -404,7 +380,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>672</x>
-      <y>609</y>
+      <y>602</y>
       <w>322</w>
       <h>56</h>
     </coordinates>
@@ -416,7 +392,7 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>168</x>
-      <y>462</y>
+      <y>455</y>
       <w>826</w>
       <h>294</h>
     </coordinates>
@@ -428,7 +404,7 @@ valign=top</panel_attributes>
     <id>UMLSpecialState</id>
     <coordinates>
       <x>84</x>
-      <y>196</y>
+      <y>350</y>
       <w>14</w>
       <h>14</h>
     </coordinates>
@@ -439,11 +415,23 @@ valign=top</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>91</x>
-      <y>196</y>
+      <y>350</y>
       <w>56</w>
       <h>21</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
     <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>203</x>
+      <y>399</y>
+      <w>154</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+*UserAbort*</panel_attributes>
+    <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

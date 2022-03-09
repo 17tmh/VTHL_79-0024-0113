@@ -38,14 +38,15 @@ namespace ProfiConfig.StateMachine
         }
 
         public enum Event
-        {  
-            // Internal
-            Finished,
-            Error,
-
+        {
             // From Application
             ModeSelected,
             ForceStart,
+            UserAbort,
+
+            // Internal
+            Finished,
+            Error,
 
             // From Tps1UartParser
             Tps1EnteredBootloader,
@@ -57,7 +58,6 @@ namespace ProfiConfig.StateMachine
 
         public enum ConfigError
         {
-            Abort,
             TimeoutTps1,
             // DownloadFile
             Download_Timeout,
@@ -108,7 +108,7 @@ namespace ProfiConfig.StateMachine
             SetUpEventAggregrator();
             SetUpDebugInfo();
 
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => Abort());
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => UserAbort());
 
             _sm.Start();
         }
@@ -189,10 +189,11 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.Running)
-                .ExecuteOnEntry(EnableAbort)
-                .ExecuteOnExit(DisableAbort)
+                .ExecuteOnEntry(EnableUserAbort)
+                .ExecuteOnExit(DisableDisableAbort)
                 .ExecuteOnExit(_tps1UpdaterService.DeleteControlFile)
-                .On(Event.Error).Goto(State.Idle);
+                .On(Event.Error).Goto(State.Idle)
+                .On(Event.UserAbort).Goto(State.Idle);
 
             builder
                 .In(State.WaitForTps1)
@@ -207,7 +208,7 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.DownloadFile)
-                .ExecuteOnEntry(() => DownloadAsync(_file, _abortCts.Token))
+                .ExecuteOnEntry(() => DownloadAsync(_file))
                 .ExecuteOnExit(() => _timeout = 15000)
                 .On(Event.Finished)
                 .If(() => _file == Tps1BootLoaderFile.EraseFlash).Goto(State.ProcessEraseFlash)
@@ -215,13 +216,13 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.TransmitConfiguration)
-                .ExecuteOnEntry(() => TransmitConifgurationAsync(_abortCts.Token))
+                .ExecuteOnEntry(() => TransmitConifgurationAsync())
                 .ExecuteOnExit(() => _timeout = 15000)
                 .On(Event.Finished).Goto(State.ProcessConfiguration);
 
             builder
                 .In(State.PrepareControlFile)
-                .ExecuteOnEntry(() => PrepareControlFileAsync(_selector, _abortCts.Token))
+                .ExecuteOnEntry(() => PrepareControlFileAsync(_selector))
                 .ExecuteOnExit(() => _timeout = 30000)
                 .On(Event.Finished)
                 .If(() => _selector == Tps1UpdaterSelector.Updater).Goto(State.ProcessUpdater)
@@ -253,18 +254,18 @@ namespace ProfiConfig.StateMachine
                 .On(Event.Tps1SuccessfulConfiguration).Goto(State.Idle);
         }
 
-        public void Abort()
+        public void UserAbort()
         {
             _abortCts?.Cancel();
-            _sm.Fire(Event.Error);
+            _sm.Fire(Event.UserAbort);
         }
 
-        private void EnableAbort()
+        private void EnableUserAbort()
         {
             _abortCts = new CancellationTokenSource();
         }
 
-        private void DisableAbort()
+        private void DisableDisableAbort()
         {
             _abortCts?.Dispose();
             _abortCts = null;
@@ -320,22 +321,20 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-
-
-        private async Task DownloadAsync(Tps1BootLoaderFile file, CancellationToken token)
+        private async Task DownloadAsync(Tps1BootLoaderFile file)
         {
             try
             {
-                await _tps1BootLoaderService.PerformMotorolaSrecFileDownloadAsync(1000, token);
-                await Task.Delay(500, token);
-                await _tps1BootLoaderService.DownloadFileAsync(file, 30000, token, null);
-                await Task.Delay(500, token);
-                await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, token);
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownloadAsync(1000, _abortCts.Token);
+                await Task.Delay(500, _abortCts.Token);
+                await _tps1BootLoaderService.DownloadFileAsync(file, 30000, _abortCts.Token, null);
+                await Task.Delay(500, _abortCts.Token);
+                await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, _abortCts.Token);
                 await _sm.Fire(Event.Finished);
             }
             catch (OperationCanceledException)
             {
-                await _sm.Fire(Event.Error, ConfigError.Abort);
+                Debug.Assert(_abortCts.Token.IsCancellationRequested);
             }
             catch (TimeoutException)
             {
@@ -351,13 +350,13 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        private async Task TransmitConifgurationAsync(CancellationToken token)
+        private async Task TransmitConifgurationAsync()
         {
             try
             {
-                if (await _tps1ConfigService.CanPingTps1Async(token))
+                if (await _tps1ConfigService.CanPingTps1Async(_abortCts.Token))
                 {
-                    await _tps1ConfigService.SendConfigAsync(5000, token);
+                    await _tps1ConfigService.SendConfigAsync(5000, _abortCts.Token);
                 }
                 else
                 {
@@ -366,7 +365,7 @@ namespace ProfiConfig.StateMachine
             }
             catch (OperationCanceledException)
             {
-                await _sm.Fire(Event.Error, ConfigError.Abort);
+                Debug.Assert(_abortCts.Token.IsCancellationRequested);
             }
             catch (TimeoutException)
             {
@@ -386,15 +385,15 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        private async Task PrepareControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)
+        private async Task PrepareControlFileAsync(Tps1UpdaterSelector selector)
         {
             try
             {
-                await _tps1UpdaterService.WriteControlFileAsync(selector, token);
+                await _tps1UpdaterService.WriteControlFileAsync(selector, _abortCts.Token);
             }
             catch (OperationCanceledException)
             {
-                await _sm.Fire(Event.Error, ConfigError.Abort);
+                Debug.Assert(_abortCts.Token.IsCancellationRequested);
             }
             catch (Exception)
             {
