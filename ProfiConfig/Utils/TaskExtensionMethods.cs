@@ -17,7 +17,7 @@ namespace ProfiConfig.Utils
             {
                 if (task != await Task.WhenAny(task, tcs.Task))
                 {
-                    throw new OperationCanceledException(cancellationToken);
+                    throw new OperationCanceledException("OperationCanceledException from extension method: WithCancellation().", cancellationToken);
                 }
             }
             return await task;
@@ -34,7 +34,7 @@ namespace ProfiConfig.Utils
             {
                 if (task != await Task.WhenAny(task, tcs.Task))
                 {
-                    throw new OperationCanceledException(cancellationToken);
+                    throw new OperationCanceledException("OperationCanceledException from extension method: WithCancellation().", cancellationToken);
                 }
             }
             await task;
