@@ -41,8 +41,6 @@ namespace ProfiConfig.StateMachine
         {  
             // Internal
             Finished,
-            TimeoutInternal,
-            TimeoutTps1,
             Error,
 
             // From Application
@@ -55,6 +53,24 @@ namespace ProfiConfig.StateMachine
             Tps1ExpectsUpdaterImage,
             Tps1ExpectsTargetImage,
             Tps1SuccessfulConfiguration,
+        }
+
+        public enum ConfigError
+        {
+            Abort,
+            TimeoutTps1,
+            // DownloadFile
+            Download_Timeout,
+            Download_NoProgress,
+            Download_Unspecified,
+            // TransmitConfiguration
+            TransmitConfig_Timeout,
+            TransmitConfig_Tps1Unreachable,
+            TransmitConfig_FsProg,
+            TransmitConfig_Unspecified,
+            // PrepareControlFile
+            PrepareControlFile_Timeout,
+            PrepareControlFile_Unspecified,
         }
 
         public ConfigMode Mode { get; set; }
@@ -177,8 +193,6 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnEntry(EnableAbort)
                 .ExecuteOnExit(DisableAbort)
                 .ExecuteOnExit(_tps1UpdaterService.DeleteControlFile)
-                .On(Event.TimeoutInternal).Goto(State.Idle)
-                .On(Event.TimeoutTps1).Goto(State.Idle)
                 .On(Event.Error).Goto(State.Idle);
 
             builder
@@ -280,7 +294,7 @@ namespace ProfiConfig.StateMachine
 
         private void StartTimeoutTps1Task(int timeout)
         {
-            _ = FireTimeoutTps1Async(timeout);
+            _ = ErrorTimeoutTps1AfterAsync(timeout);
         }
 
         private void StopTimeoutTps1Task()
@@ -288,13 +302,13 @@ namespace ProfiConfig.StateMachine
             _timeoutTps1Cts?.Cancel();
         }
 
-        private async Task FireTimeoutTps1Async(int timeout)
+        private async Task ErrorTimeoutTps1AfterAsync(int timeout)
         {
             try
             {
                 _timeoutTps1Cts = new CancellationTokenSource();
                 await Task.Delay(timeout, _timeoutTps1Cts.Token);
-                await _sm.Fire(Event.TimeoutTps1);
+                await _sm.Fire(Event.Error, ConfigError.TimeoutTps1);
             }
             catch (TaskCanceledException)
             {
@@ -307,6 +321,8 @@ namespace ProfiConfig.StateMachine
             }
         }
 
+
+
         private async Task DownloadAsync(Tps1BootLoaderFile file, CancellationToken token)
         {
             try
@@ -318,17 +334,21 @@ namespace ProfiConfig.StateMachine
                 await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, token);
                 await _sm.Fire(Event.Finished);
             }
-            catch(TimeoutException)
+            catch (OperationCanceledException)
             {
-                await _sm.Fire(Event.TimeoutInternal);
+                await _sm.Fire(Event.Error, ConfigError.Abort);
+            }
+            catch (TimeoutException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.Download_Timeout);
             }
             catch (NoProgressDetectedException)
             {
-                await _sm.Fire(Event.Error);
+                await _sm.Fire(Event.Error, ConfigError.Download_NoProgress);
             }
-            catch (Exception)
+            catch(Exception)
             {
-                throw;
+                await _sm.Fire(Event.Error, ConfigError.Download_Unspecified);
             }
         }
 
@@ -345,9 +365,25 @@ namespace ProfiConfig.StateMachine
                     throw new Tps1UnreachableException();
                 }
             }
+            catch (OperationCanceledException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.Abort);
+            }
+            catch (TimeoutException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.TransmitConfig_Timeout);
+            }
+            catch(Tps1UnreachableException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.TransmitConfig_Tps1Unreachable);
+            }
+            catch(FsProgExeException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.TransmitConfig_FsProg);
+            }
             catch (Exception)
             {
-                throw;
+                await _sm.Fire(Event.Error, ConfigError.TransmitConfig_Unspecified);
             }
         }
 
