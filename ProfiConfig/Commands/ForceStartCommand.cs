@@ -18,7 +18,7 @@ namespace ProfiConfig.Commands
         public override void Execute(object _)
         {
             Debug.Assert(IsEnabled);
-            _configStateMachine.ForceStart();
+            _configStateMachine.ExternalForceStart();
         }
     }
 }

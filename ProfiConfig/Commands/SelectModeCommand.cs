@@ -7,15 +7,13 @@ namespace ProfiConfig.Commands
 {
     public class SelectModeCommand : CommandBase
     {
-        public const string ModeEraseFlash = "EraseFLash";
-        public const string ModeFullInit = "FullInit";
-
         IConfigStateMachine _configStateMachine;
 
         public SelectModeCommand(IConfigStateMachine configStateMachine)
         {
             _configStateMachine = configStateMachine;
             EventAggregator.Instance.Subscribe<ReadyForNewModuleEvent>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
         }
 
         public override void Execute(object modeObject)
@@ -23,20 +21,8 @@ namespace ProfiConfig.Commands
             Debug.Assert(IsEnabled);
             IsEnabled = false;
 
-            string mode = modeObject as string;
-            if(mode == ModeEraseFlash)
-            {
-
-                _configStateMachine.Mode = ConfigStateMachineMode.EraseFlash;
-                EventAggregator.Instance.Publish(new LogInfoEvent("Erase Flash selected."));
-            }
-            else if(mode == ModeFullInit)
-            {
-                _configStateMachine.Mode = ConfigStateMachineMode.FullInit;
-                EventAggregator.Instance.Publish(new LogInfoEvent("Full Init selected."));
-            }
-
-            _configStateMachine.ModeSelected();
+            Debug.Assert(modeObject is ConfigStateMachineMode);
+            _configStateMachine.ExternalModeSelected((ConfigStateMachineMode)modeObject);
         }
 
     }

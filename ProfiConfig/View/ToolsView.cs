@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO.Ports;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ProfiConfig.StateMachine;
 
 #if DEBUG
 using ProfiConfig.Events;
@@ -45,8 +46,8 @@ namespace ProfiConfig.View
             WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
             WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)], null);
             WireButtonToCommand(_forceStartButton, commands[typeof(ForceStartCommand)], null);
-            WireButtonToCommand(_eraseFlashButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeEraseFlash);
-            WireButtonToCommand(_fullInitButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeFullInit);
+            WireButtonToCommand(_eraseFlashButton, commands[typeof(SelectModeCommand)], ConfigStateMachineMode.EraseFlash);
+            WireButtonToCommand(_fullInitButton, commands[typeof(SelectModeCommand)], ConfigStateMachineMode.FullInit);
         }
 
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)

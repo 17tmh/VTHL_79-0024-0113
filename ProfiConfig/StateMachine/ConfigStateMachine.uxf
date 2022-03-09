@@ -10,20 +10,24 @@
       <h>189</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*ModeSelected*</panel_attributes>
+*ExternalModeSelected*</panel_attributes>
     <additional_attributes>10.0;250.0;280.0;250.0;280.0;10.0;450.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
       <x>518</x>
-      <y>126</y>
+      <y>119</y>
       <w>196</w>
-      <h>70</h>
+      <h>91</h>
     </coordinates>
     <panel_attributes>WaitForStart
 --
+_Entry_
+EnterWaitForStart.Invoke()
+
 _Exit_
+LeaveWaitForStart.Invoke()
 _file = EraseFlash
 
 
@@ -35,25 +39,25 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>644</x>
-      <y>189</y>
+      <y>203</y>
       <w>133</w>
-      <h>63</h>
+      <h>49</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 *Tps1EnteredBootloader*</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>539</x>
-      <y>189</y>
-      <w>70</w>
-      <h>63</h>
+      <y>203</y>
+      <w>105</w>
+      <h>49</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*ForceStart*</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+*ExternalForceStart*</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -66,10 +70,10 @@ valign=top
     <panel_attributes>Running
 --
 _Entry_
-EnableUserAbort()
+EnableExternalAbort()
 
 _Exit_
-DisableUserAbort()
+DisableExternalAbort()
 DeleteControlFile()
 
 valign=top
@@ -152,7 +156,7 @@ valign=top</panel_attributes>
       <h>35</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Finished*
+*InternalFinished*
 [_file = EraseFlash]</panel_attributes>
     <additional_attributes>10.0;20.0;390.0;20.0</additional_attributes>
   </element>
@@ -165,7 +169,7 @@ valign=top</panel_attributes>
       <h>70</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Finished*
+*InternalFinished*
 [_file = Starter]</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;80.0;450.0;80.0</additional_attributes>
   </element>
@@ -216,7 +220,7 @@ valign=top</panel_attributes>
       <h>28</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Error*</panel_attributes>
+*InternalError*</panel_attributes>
     <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -335,7 +339,7 @@ valign=top</panel_attributes>
       <h>28</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Finished*</panel_attributes>
+*InternalFinished*</panel_attributes>
     <additional_attributes>10.0;20.0;360.0;20.0</additional_attributes>
   </element>
   <element>
@@ -347,7 +351,7 @@ valign=top</panel_attributes>
       <h>35</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Finished*
+*InternalFinished*
 [_selector = Updater]</panel_attributes>
     <additional_attributes>10.0;20.0;330.0;20.0</additional_attributes>
   </element>
@@ -360,7 +364,7 @@ valign=top</panel_attributes>
       <h>105</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*Finished*
+*InternalFinished*
 [_selector = Target]</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;130.0;530.0;130.0</additional_attributes>
   </element>
@@ -431,7 +435,7 @@ valign=top</panel_attributes>
       <h>28</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-*UserAbort*</panel_attributes>
+*ExternalAbort*</panel_attributes>
     <additional_attributes>200.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

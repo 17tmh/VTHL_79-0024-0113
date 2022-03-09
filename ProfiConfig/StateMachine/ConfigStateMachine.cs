@@ -35,14 +35,14 @@ namespace ProfiConfig.StateMachine
 
     public enum ConfigStateMachineEvent
     {
-        // From Application
-        ModeSelected,
-        ForceStart,
-        UserAbort,
+        // External
+        ExternalModeSelected,
+        ExternalForceStart,
+        ExternalAbort,
 
         // Internal
-        Finished,
-        Error,
+        InternalFinished,
+        InternalError,
 
         // From Tps1UartParser
         Tps1EnteredBootloader,
@@ -67,12 +67,12 @@ namespace ProfiConfig.StateMachine
 
     public class ConfigStateMachine : IConfigStateMachine
     {
-        public ConfigStateMachineMode Mode { get; set; }
         public event EventHandler EnterWaitForStart;
         public event EventHandler LeaveWaitForStart;
 
         private AsyncActiveStateMachine<ConfigStateMachineState, ConfigStateMachineEvent> _sm;
 
+        private ConfigStateMachineMode _mode;
         private Tps1BootLoaderFile _file;
         private Tps1UpdaterSelector _selector;
         private int _timeout;
@@ -100,15 +100,14 @@ namespace ProfiConfig.StateMachine
 
             BuildStateMachine();
             SubscribeTps1ParserEvents();
-            SetUpEventAggregator();
             SetUpDebugInfo();
+            SetUpEventAggregator();
 
             _sm.Start();
         }
 
         private void SetUpEventAggregator()
         {
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => UserAbort());
             _sm.TransitionBegin += (_, ea) => EventAggregator.Instance.Publish(new StateMachineTransitionEvent(ea.StateId, ea.EventId, ea.EventArgument));
         }
 
@@ -178,16 +177,17 @@ namespace ProfiConfig.StateMachine
         {
             builder
                 .In(ConfigStateMachineState.Idle)
-                .On(ConfigStateMachineEvent.ModeSelected)
-                .Goto(ConfigStateMachineState.WaitForStart);
+                .On(ConfigStateMachineEvent.ExternalModeSelected)
+                .Goto(ConfigStateMachineState.WaitForStart)
+                .Execute<ConfigStateMachineMode>(mode => _mode = mode);
 
             builder
                 .In(ConfigStateMachineState.Running)
-                .ExecuteOnEntry(EnableUserAbort)
-                .ExecuteOnExit(DisableDisableAbort)
+                .ExecuteOnEntry(EnableExternalAbort)
+                .ExecuteOnExit(DisableExternalAbort)
                 .ExecuteOnExit(_tps1UpdaterService.DeleteControlFile)
-                .On(ConfigStateMachineEvent.Error).Goto(ConfigStateMachineState.Idle)
-                .On(ConfigStateMachineEvent.UserAbort).Goto(ConfigStateMachineState.Idle);
+                .On(ConfigStateMachineEvent.InternalError).Goto(ConfigStateMachineState.Idle)
+                .On(ConfigStateMachineEvent.ExternalAbort).Goto(ConfigStateMachineState.Idle);
 
             builder
                 .In(ConfigStateMachineState.WaitForTps1)
@@ -199,14 +199,14 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnEntry(() => EnterWaitForStart?.Invoke(this, EventArgs.Empty))
                 .ExecuteOnExit(() => LeaveWaitForStart?.Invoke(this, EventArgs.Empty))
                 .ExecuteOnExit(() => _file = Tps1BootLoaderFile.EraseFlash)
-                .On(ConfigStateMachineEvent.ForceStart).Goto(ConfigStateMachineState.DownloadFile)
+                .On(ConfigStateMachineEvent.ExternalForceStart).Goto(ConfigStateMachineState.DownloadFile)
                 .On(ConfigStateMachineEvent.Tps1EnteredBootloader).Goto(ConfigStateMachineState.DownloadFile);
 
             builder
                 .In(ConfigStateMachineState.DownloadFile)
                 .ExecuteOnEntry(() => DownloadAsync(_file))
                 .ExecuteOnExit(() => _timeout = 15000)
-                .On(ConfigStateMachineEvent.Finished)
+                .On(ConfigStateMachineEvent.InternalFinished)
                 .If(() => _file == Tps1BootLoaderFile.EraseFlash).Goto(ConfigStateMachineState.ProcessEraseFlash)
                 .If(() => _file == Tps1BootLoaderFile.Starter).Goto(ConfigStateMachineState.ProcessStarter);
 
@@ -214,13 +214,13 @@ namespace ProfiConfig.StateMachine
                 .In(ConfigStateMachineState.TransmitConfiguration)
                 .ExecuteOnEntry(() => TransmitConifgurationAsync())
                 .ExecuteOnExit(() => _timeout = 15000)
-                .On(ConfigStateMachineEvent.Finished).Goto(ConfigStateMachineState.ProcessConfiguration);
+                .On(ConfigStateMachineEvent.InternalFinished).Goto(ConfigStateMachineState.ProcessConfiguration);
 
             builder
                 .In(ConfigStateMachineState.PrepareControlFile)
                 .ExecuteOnEntry(() => PrepareControlFileAsync(_selector))
                 .ExecuteOnExit(() => _timeout = 30000)
-                .On(ConfigStateMachineEvent.Finished)
+                .On(ConfigStateMachineEvent.InternalFinished)
                 .If(() => _selector == Tps1UpdaterSelector.Updater).Goto(ConfigStateMachineState.ProcessUpdater)
                 .If(() => _selector == Tps1UpdaterSelector.Target).Goto(ConfigStateMachineState.ProcessTarget);
 
@@ -228,8 +228,8 @@ namespace ProfiConfig.StateMachine
                 .In(ConfigStateMachineState.ProcessEraseFlash)
                 .ExecuteOnExit(() => _file = Tps1BootLoaderFile.Starter)
                 .On(ConfigStateMachineEvent.Tps1EnteredBootloader)
-                .If(() => Mode == ConfigStateMachineMode.EraseFlash).Goto(ConfigStateMachineState.Idle)
-                .If(() => Mode == ConfigStateMachineMode.FullInit).Goto(ConfigStateMachineState.DownloadFile);
+                .If(() => _mode == ConfigStateMachineMode.EraseFlash).Goto(ConfigStateMachineState.Idle)
+                .If(() => _mode == ConfigStateMachineMode.FullInit).Goto(ConfigStateMachineState.DownloadFile);
 
             builder
                 .In(ConfigStateMachineState.ProcessStarter)
@@ -250,20 +250,21 @@ namespace ProfiConfig.StateMachine
                 .On(ConfigStateMachineEvent.Tps1SuccessfulConfiguration).Goto(ConfigStateMachineState.Idle);
         }
 
-        public void ModeSelected() => _sm.Fire(ConfigStateMachineEvent.ModeSelected);
-        public void ForceStart() => _sm.Fire(ConfigStateMachineEvent.ForceStart);
-        public void UserAbort()
+        public void ExternalModeSelected(ConfigStateMachineMode mode) => _sm.Fire(ConfigStateMachineEvent.ExternalModeSelected, mode);
+        public void ExternalForceStart() => _sm.Fire(ConfigStateMachineEvent.ExternalForceStart);
+        
+        public void ExternalAbort()
         {
             _abortCts?.Cancel();
-            _sm.Fire(ConfigStateMachineEvent.UserAbort);
+            _sm.Fire(ConfigStateMachineEvent.ExternalAbort);
         }
 
-        private void EnableUserAbort()
+        private void EnableExternalAbort()
         {
             _abortCts = new CancellationTokenSource();
         }
 
-        private void DisableDisableAbort()
+        private void DisableExternalAbort()
         {
             _abortCts?.Dispose();
             _abortCts = null;
@@ -295,7 +296,7 @@ namespace ProfiConfig.StateMachine
             {
                 _timeoutTps1Cts = new CancellationTokenSource();
                 await Task.Delay(timeout, _timeoutTps1Cts.Token);
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.TimeoutTps1);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.TimeoutTps1);
             }
             catch (TaskCanceledException)
             {
@@ -317,7 +318,7 @@ namespace ProfiConfig.StateMachine
                 await _tps1BootLoaderService.DownloadFileAsync(file, 30000, _abortCts.Token, null);
                 await Task.Delay(500, _abortCts.Token);
                 await _tps1BootLoaderService.StartDownloadedProgramAsync(1000, _abortCts.Token);
-                await _sm.Fire(ConfigStateMachineEvent.Finished);
+                await _sm.Fire(ConfigStateMachineEvent.InternalFinished);
             }
             catch (OperationCanceledException)
             {
@@ -325,15 +326,15 @@ namespace ProfiConfig.StateMachine
             }
             catch (TimeoutException)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.Download_Timeout);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.Download_Timeout);
             }
             catch (NoProgressDetectedException)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.Download_NoProgress);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.Download_NoProgress);
             }
             catch(Exception)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.Download_Unspecified);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.Download_Unspecified);
             }
         }
 
@@ -356,19 +357,19 @@ namespace ProfiConfig.StateMachine
             }
             catch (TimeoutException)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.TransmitConfig_Timeout);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.TransmitConfig_Timeout);
             }
             catch(Tps1UnreachableException)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.TransmitConfig_Tps1Unreachable);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.TransmitConfig_Tps1Unreachable);
             }
             catch(FsProgExeException)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.TransmitConfig_FsProg);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.TransmitConfig_FsProg);
             }
             catch (Exception)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.TransmitConfig_Unspecified);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.TransmitConfig_Unspecified);
             }
         }
 
@@ -384,7 +385,7 @@ namespace ProfiConfig.StateMachine
             }
             catch (Exception)
             {
-                await _sm.Fire(ConfigStateMachineEvent.Error, ConfigStateMachineError.PrepareControlFile_Unspecified);
+                await _sm.Fire(ConfigStateMachineEvent.InternalError, ConfigStateMachineError.PrepareControlFile_Unspecified);
             }
         }
 
