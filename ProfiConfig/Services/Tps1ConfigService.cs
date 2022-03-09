@@ -41,7 +41,7 @@ namespace ProfiConfig.Services
         }
 
 
-        public async Task SendConfig(CancellationToken token)
+        public async Task SendConfigAsync(int timeout, CancellationToken token)
         {
             MacAddress macEthernet = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress;
             MacAddress macPort1 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(1);
@@ -57,10 +57,23 @@ namespace ProfiConfig.Services
             info.ArgumentList.Add(macEthernet.ToStringNoSeperator());
             info.ArgumentList.Add(ProfiConfigSettings.CurrentSettings.NextFreeSerialNumber.ToString());
 
-            using Process process = Process.Start(info);
-            await process.WaitForExitAsync(token);
-            if (process.ExitCode != 0)
-                throw new FsProgExeException(process.ExitCode);
+            using var timeoutCts = new CancellationTokenSource(timeout);
+            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token);
+
+            try
+            {
+                using Process process = Process.Start(info);
+                await process.WaitForExitAsync(linkedCts.Token);
+                if (process.ExitCode != 0)
+                    throw new FsProgExeException(process.ExitCode);
+            }
+            catch (Exception ex)
+            {
+                if (ex is OperationCanceledException && timeoutCts.IsCancellationRequested)
+                    throw new TimeoutException();
+                else
+                    throw;
+            }
         }
 
         public async Task<bool> CanPingTps1Async(CancellationToken token)

@@ -358,7 +358,7 @@ namespace ProfiConfig.StateMachine
             {
                 if (await _tps1ConfigService.CanPingTps1Async(token))
                 {
-                    await _tps1ConfigService.SendConfig(token);
+                    await _tps1ConfigService.SendConfigAsync(5000, token);
                 }
                 else
                 {

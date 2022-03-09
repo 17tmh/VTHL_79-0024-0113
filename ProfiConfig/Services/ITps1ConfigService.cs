@@ -8,6 +8,6 @@ namespace ProfiConfig.Services
     {
         void ValidateFiles();
         Task<bool> CanPingTps1Async(CancellationToken token);
-        Task SendConfig(CancellationToken token);
+        Task SendConfigAsync(int timeout, CancellationToken token);
     }
 }
