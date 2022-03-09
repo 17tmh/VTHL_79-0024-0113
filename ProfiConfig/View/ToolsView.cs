@@ -44,7 +44,7 @@ namespace ProfiConfig.View
             WireComboBoxToCommand(_serialPortComboBox, commands[typeof(OpenSerialPortCommand)]);
             WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
             WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)], null);
-            WireButtonToCommand(_forceStartButton, commands[typeof(StartCommand)], null);
+            WireButtonToCommand(_forceStartButton, commands[typeof(ForceStartCommand)], null);
             WireButtonToCommand(_eraseFlashButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeEraseFlash);
             WireButtonToCommand(_fullInitButton, commands[typeof(SelectModeCommand)], SelectModeCommand.ModeFullInit);
         }

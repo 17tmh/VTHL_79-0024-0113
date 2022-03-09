@@ -68,6 +68,8 @@ namespace ProfiConfig.StateMachine
     public class ConfigStateMachine : IConfigStateMachine
     {
         public ConfigStateMachineMode Mode { get; set; }
+        public event EventHandler EnterWaitForStart;
+        public event EventHandler LeaveWaitForStart;
 
         private AsyncActiveStateMachine<ConfigStateMachineState, ConfigStateMachineEvent> _sm;
 
@@ -194,6 +196,8 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(ConfigStateMachineState.WaitForStart)
+                .ExecuteOnEntry(() => EnterWaitForStart?.Invoke(this, EventArgs.Empty))
+                .ExecuteOnExit(() => LeaveWaitForStart?.Invoke(this, EventArgs.Empty))
                 .ExecuteOnExit(() => _file = Tps1BootLoaderFile.EraseFlash)
                 .On(ConfigStateMachineEvent.ForceStart).Goto(ConfigStateMachineState.DownloadFile)
                 .On(ConfigStateMachineEvent.Tps1EnteredBootloader).Goto(ConfigStateMachineState.DownloadFile);

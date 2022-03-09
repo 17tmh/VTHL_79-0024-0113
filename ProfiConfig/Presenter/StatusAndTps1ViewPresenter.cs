@@ -46,7 +46,7 @@ namespace ProfiConfig.Presenter
 
         private void OnTransitionEvent(StateMachineTransitionEvent ea)
         {
-            string arg = (ea.Arg == null) ? "null" : ea.Arg.ToString();
+            string arg = (ea.Arg is Appccelerate.StateMachine.AsyncMachine.Missing) ? "null" : ea.Arg.ToString();
             _statusAndTps1View.StatusTextBoxAppendLine($"StateMachineTransitionEvent: State {ea.State} / Event {ea.Event} / Arg {arg}");
         }
 

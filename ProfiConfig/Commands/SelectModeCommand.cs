@@ -15,19 +15,18 @@ namespace ProfiConfig.Commands
         public SelectModeCommand(IConfigStateMachine configStateMachine)
         {
             _configStateMachine = configStateMachine;
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<ReadyForNewModuleEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object modeObject)
         {
             Debug.Assert(IsEnabled);
-
             IsEnabled = false;
 
             string mode = modeObject as string;
             if(mode == ModeEraseFlash)
             {
+
                 _configStateMachine.Mode = ConfigStateMachineMode.EraseFlash;
                 EventAggregator.Instance.Publish(new LogInfoEvent("Erase Flash selected."));
             }
