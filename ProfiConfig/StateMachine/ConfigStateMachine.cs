@@ -270,12 +270,8 @@ namespace ProfiConfig.StateMachine
 
         private void SetUpDebugInfo()
         {
-            _sm.TransitionExceptionThrown += (_, ea) =>
-            {
-                Debug.WriteLine($"TransitionExceptionThrown: {ea.Exception.Message}");
-                Debug.Assert(false);
-                //throw new Exception("aaaaaaaaaaaaaaa");
-            };
+            _sm.TransitionExceptionThrown += (_, ea) => Debug.Assert(false, $"TransitionExceptionThrown: {ea.Exception.Message}" +
+                                                                            $"This is a bug! No exception should reach stet state machine.");
 
             _sm.TransitionDeclined += (_, ea) => Debug.WriteLine($"TransitionDeclined: State {ea.StateId} does not handle {ea.EventId}!");
             _sm.TransitionBegin += (_, ea) => Debug.WriteLine($"TransitionBegin: {ea.StateId} / {ea.EventId}");
