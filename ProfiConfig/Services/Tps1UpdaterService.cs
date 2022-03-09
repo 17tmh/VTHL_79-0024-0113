@@ -13,15 +13,14 @@ using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Services
 {
+    public enum Tps1UpdaterSelector
+    {
+        Updater,
+        Target
+    }
+
     public class Tps1UpdaterService : ITps1UpdaterService
     {
-
-        public enum LoadSelector
-        {
-            Updater,
-            Target
-        }
-
         private string _tps1UpdaterControlFilePath;
         private string _updaterImageFilePath;
         private string _targetImageFilePath;
@@ -74,18 +73,18 @@ namespace ProfiConfig.Services
             }
         }
 
-        public async Task WriteControlFileAsync(LoadSelector selector, CancellationToken token)
+        public async Task WriteControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)
         {
             await File.WriteAllTextAsync(_tps1UpdaterControlFilePath, GetContent(selector), token);
         }
 
-        private string GetContent(LoadSelector selector)
+        private string GetContent(Tps1UpdaterSelector selector)
         {
             switch (selector)
             {
-                case LoadSelector.Updater:
+                case Tps1UpdaterSelector.Updater:
                     return _controlFileContentUpdater;
-                case LoadSelector.Target:
+                case Tps1UpdaterSelector.Target:
                     return _controlFileContentTarget;
                 default:
                     throw new ReachedUnreachableCodeException();

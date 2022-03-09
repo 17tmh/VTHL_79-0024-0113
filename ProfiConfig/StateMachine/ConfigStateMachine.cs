@@ -4,7 +4,6 @@ using ProfiConfig.Events;
 using ProfiConfig.Services;
 using ProfiConfig.Provider;
 using System;
-
 using System.Diagnostics;
 using ProfiConfig.Exceptions;
 using System.Threading;
@@ -58,11 +57,12 @@ namespace ProfiConfig.StateMachine
             Tps1SuccessfulConfiguration,
         }
 
+        public ConfigMode Mode { get; set; }
+
         private AsyncActiveStateMachine<State, Event> _sm;
 
-        public ConfigMode Mode { get; set; }
-        private Tps1BootLoaderService.BootLoaderFile _file;
-        private Tps1UpdaterService.LoadSelector _selector;
+        private Tps1BootLoaderFile _file;
+        private Tps1UpdaterSelector _selector;
         private int _timeout;
 
         private CancellationTokenSource _abortCts;
@@ -187,7 +187,7 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.WaitForStart)
-                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.EraseFlash)
+                .ExecuteOnExit(() => _file = Tps1BootLoaderFile.EraseFlash)
                 .On(Event.ForceStart).Goto(State.DownloadFile)
                 .On(Event.Tps1EnteredBootloader).Goto(State.DownloadFile);
 
@@ -196,8 +196,8 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnEntry(() => DownloadAsync(_file, _abortCts.Token))
                 .ExecuteOnExit(() => _timeout = 15000)
                 .On(Event.Finished)
-                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.EraseFlash).Goto(State.ProcessEraseFlash)
-                .If(() => _file == Tps1BootLoaderService.BootLoaderFile.Starter).Goto(State.ProcessStarter);
+                .If(() => _file == Tps1BootLoaderFile.EraseFlash).Goto(State.ProcessEraseFlash)
+                .If(() => _file == Tps1BootLoaderFile.Starter).Goto(State.ProcessStarter);
 
             builder
                 .In(State.TransmitConfiguration)
@@ -210,12 +210,12 @@ namespace ProfiConfig.StateMachine
                 .ExecuteOnEntry(() => PrepareControlFileAsync(_selector, _abortCts.Token))
                 .ExecuteOnExit(() => _timeout = 30000)
                 .On(Event.Finished)
-                .If(() => _selector == Tps1UpdaterService.LoadSelector.Updater).Goto(State.ProcessUpdater)
-                .If(() => _selector == Tps1UpdaterService.LoadSelector.Target).Goto(State.ProcessTarget);
+                .If(() => _selector == Tps1UpdaterSelector.Updater).Goto(State.ProcessUpdater)
+                .If(() => _selector == Tps1UpdaterSelector.Target).Goto(State.ProcessTarget);
 
             builder
                 .In(State.ProcessEraseFlash)
-                .ExecuteOnExit(() => _file = Tps1BootLoaderService.BootLoaderFile.Starter)
+                .ExecuteOnExit(() => _file = Tps1BootLoaderFile.Starter)
                 .On(Event.Tps1EnteredBootloader)
                 .If(() => Mode == ConfigMode.EraseFlash).Goto(State.Idle)
                 .If(() => Mode == ConfigMode.FullInit).Goto(State.DownloadFile);
@@ -226,12 +226,12 @@ namespace ProfiConfig.StateMachine
 
             builder
                 .In(State.ProcessConfiguration)
-                .ExecuteOnExit(() => _selector = Tps1UpdaterService.LoadSelector.Updater)
+                .ExecuteOnExit(() => _selector = Tps1UpdaterSelector.Updater)
                 .On(Event.Tps1ExpectsUpdaterImage).Goto(State.PrepareControlFile);
 
             builder
                 .In(State.ProcessUpdater)
-                .ExecuteOnExit(() => _selector = Tps1UpdaterService.LoadSelector.Target)
+                .ExecuteOnExit(() => _selector = Tps1UpdaterSelector.Target)
                 .On(Event.Tps1ExpectsTargetImage).Goto(State.PrepareControlFile);
 
             builder
@@ -309,7 +309,7 @@ namespace ProfiConfig.StateMachine
             }
         }
 
-        private async Task DownloadAsync(Tps1BootLoaderService.BootLoaderFile file, CancellationToken token)
+        private async Task DownloadAsync(Tps1BootLoaderFile file, CancellationToken token)
         {
             try
             {
@@ -340,7 +340,7 @@ namespace ProfiConfig.StateMachine
             throw new NotImplementedException();
         }
 
-        private async Task PrepareControlFileAsync(Tps1UpdaterService.LoadSelector selector, CancellationToken token)
+        private async Task PrepareControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)
         {
             await Task.Delay(1000);
             throw new NotImplementedException();

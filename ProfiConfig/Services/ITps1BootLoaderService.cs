@@ -10,6 +10,6 @@ namespace ProfiConfig.Services
 
         Task PerformMotorolaSrecFileDownloadAsync(int timeout, CancellationToken cancellationToken);
         Task StartDownloadedProgramAsync(int timeout, CancellationToken cancellationToken);
-        Task DownloadFileAsync(Tps1BootLoaderService.BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent);
+        Task DownloadFileAsync(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent);
     }
 }

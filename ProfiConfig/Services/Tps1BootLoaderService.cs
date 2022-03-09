@@ -9,14 +9,14 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Services
 {
+    public enum Tps1BootLoaderFile
+    {
+        EraseFlash,
+        Starter,
+    }
+
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
-        public enum BootLoaderFile
-        {
-            EraseFlash,
-            Starter,
-        }
-
         private ISerialProvider _serialProvider;
         private ITps1UartParser _tps1UartParser;
 
@@ -90,7 +90,7 @@ namespace ProfiConfig.Services
             }
         }
 
-        public async Task DownloadFileAsync(BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
+        public async Task DownloadFileAsync(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
         {
             var timeoutCts = new CancellationTokenSource(timeout);
             var noProgressCts = new CancellationTokenSource();
@@ -143,13 +143,13 @@ namespace ProfiConfig.Services
             Debug.WriteLine("Progress detection finished!");
         }
 
-        private string GetPath(BootLoaderFile file)
+        private string GetPath(Tps1BootLoaderFile file)
         {
             switch (file)
             {
-                case BootLoaderFile.EraseFlash:
+                case Tps1BootLoaderFile.EraseFlash:
                     return _tps1EraseFlashFilePath;
-                case BootLoaderFile.Starter:
+                case Tps1BootLoaderFile.Starter:
                     return _tps1StarterFilePath;
                 default:
                     throw new ReachedUnreachableCodeException();
