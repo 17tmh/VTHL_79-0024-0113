@@ -7,12 +7,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
+using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Services
 {
     public class Tps1UpdaterService : ITps1UpdaterService
     {
+
         public enum LoadSelector
         {
             Updater,
@@ -68,6 +71,24 @@ namespace ProfiConfig.Services
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{_targetImageFilePath}\r\n" +
                                                 $"Please check your setup!");
+            }
+        }
+
+        public async Task WriteControlFileAsync(LoadSelector selector, CancellationToken token)
+        {
+            await File.WriteAllTextAsync(_tps1UpdaterControlFilePath, GetContent(selector), token);
+        }
+
+        private string GetContent(LoadSelector selector)
+        {
+            switch (selector)
+            {
+                case LoadSelector.Updater:
+                    return _controlFileContentUpdater;
+                case LoadSelector.Target:
+                    return _controlFileContentTarget;
+                default:
+                    throw new ReachedUnreachableCodeException();
             }
         }
     }
