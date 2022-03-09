@@ -28,12 +28,12 @@ namespace ProfiConfig.Commands
             string mode = modeObject as string;
             if(mode == ModeEraseFlash)
             {
-                _configStateMachine.Mode = ConfigStateMachine.ConfigMode.EraseFlash;
+                _configStateMachine.Mode = ConfigStateMachineMode.EraseFlash;
                 EventAggregator.Instance.Publish(new LogInfoEvent("Erase Flash selected."));
             }
             else if(mode == ModeFullInit)
             {
-                _configStateMachine.Mode = ConfigStateMachine.ConfigMode.FullInit;
+                _configStateMachine.Mode = ConfigStateMachineMode.FullInit;
                 EventAggregator.Instance.Publish(new LogInfoEvent("Full Init selected."));
             }
 

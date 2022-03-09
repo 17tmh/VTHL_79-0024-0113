@@ -4,9 +4,9 @@ namespace ProfiConfig.Events
 {
     public class LeaveStateEvent : IApplicationEvent
     {
-        public ConfigStateMachine.State OldState { get; private set; }
+        public ConfigStateMachineState OldState { get; private set; }
 
-        public LeaveStateEvent(ConfigStateMachine.State oldState)
+        public LeaveStateEvent(ConfigStateMachineState oldState)
         {
             OldState = oldState;
         }
