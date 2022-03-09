@@ -69,8 +69,7 @@ namespace ProfiConfig.StateMachine
             TransmitConfig_FsProg,
             TransmitConfig_Unspecified,
             // PrepareControlFile
-            PrepareControlFile_Timeout,
-            PrepareControlFile_Unspecified,
+            PrepareControlFile_Unspecified
         }
 
         public ConfigMode Mode { get; set; }
@@ -389,8 +388,18 @@ namespace ProfiConfig.StateMachine
 
         private async Task PrepareControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)
         {
-            await Task.Delay(1000);
-            throw new NotImplementedException();
+            try
+            {
+                await _tps1UpdaterService.WriteControlFileAsync(selector, token);
+            }
+            catch (OperationCanceledException)
+            {
+                await _sm.Fire(Event.Error, ConfigError.Abort);
+            }
+            catch (Exception)
+            {
+                await _sm.Fire(Event.Error, ConfigError.PrepareControlFile_Unspecified);
+            }
         }
 
     }
