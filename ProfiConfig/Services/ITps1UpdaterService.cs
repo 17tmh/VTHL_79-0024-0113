@@ -7,5 +7,6 @@ namespace ProfiConfig.Services
     {
         void ValidateFiles();
         Task WriteControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token);
+        void DeleteControlFile();
     }
 }

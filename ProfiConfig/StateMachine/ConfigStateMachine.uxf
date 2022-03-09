@@ -70,6 +70,7 @@ EnableAbort()
 
 _Exit_
 DisableAbort()
+DeleteControlFile()
 
 valign=top
 </panel_attributes>

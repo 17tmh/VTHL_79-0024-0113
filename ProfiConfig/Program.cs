@@ -9,6 +9,7 @@ using ProfiConfig.Provider;
 using System.Collections.Generic;
 using System.Globalization;
 using ProfiConfig.StateMachine;
+using System.Threading.Tasks;
 
 namespace ProfiConfig
 {

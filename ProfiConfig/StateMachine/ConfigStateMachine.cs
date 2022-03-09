@@ -176,6 +176,7 @@ namespace ProfiConfig.StateMachine
                 .In(State.Running)
                 .ExecuteOnEntry(EnableAbort)
                 .ExecuteOnExit(DisableAbort)
+                .ExecuteOnExit(_tps1UpdaterService.DeleteControlFile)
                 .On(Event.TimeoutInternal).Goto(State.Idle)
                 .On(Event.TimeoutTps1).Goto(State.Idle)
                 .On(Event.Error).Goto(State.Idle);
@@ -273,6 +274,7 @@ namespace ProfiConfig.StateMachine
             {
                 Debug.WriteLine($"TransitionExceptionThrown: {ea.Exception.Message}");
                 Debug.Assert(false);
+                //throw new Exception("aaaaaaaaaaaaaaa");
             };
 
             _sm.TransitionDeclined += (_, ea) => Debug.WriteLine($"TransitionDeclined: State {ea.StateId} does not handle {ea.EventId}!");
@@ -336,8 +338,21 @@ namespace ProfiConfig.StateMachine
 
         private async Task TransmitConifgurationAsync(CancellationToken token)
         {
-            await Task.Delay(1000);
-            throw new NotImplementedException();
+            try
+            {
+                if (await _tps1ConfigService.CanPingTps1Async(token))
+                {
+                    await _tps1ConfigService.SendConfig(token);
+                }
+                else
+                {
+                    throw new Tps1UnreachableException();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
 
         private async Task PrepareControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)

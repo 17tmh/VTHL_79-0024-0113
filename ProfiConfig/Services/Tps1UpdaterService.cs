@@ -73,6 +73,11 @@ namespace ProfiConfig.Services
             }
         }
 
+        public void DeleteControlFile()
+        {
+            File.Delete(_tps1UpdaterControlFilePath);
+        }
+
         public async Task WriteControlFileAsync(Tps1UpdaterSelector selector, CancellationToken token)
         {
             await File.WriteAllTextAsync(_tps1UpdaterControlFilePath, GetContent(selector), token);
