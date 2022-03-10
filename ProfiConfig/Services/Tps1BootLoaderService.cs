@@ -74,7 +74,7 @@ namespace ProfiConfig.Services
 
             try
             {
-                await _serialProvider.WriteCharacterAsync(command, linkedCts.Token);
+                await _serialProvider.WriteCharacter(command, linkedCts.Token);
             }
             catch (Exception ex)
             {

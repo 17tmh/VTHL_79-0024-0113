@@ -7,10 +7,12 @@ namespace ProfiConfig.Provider
 {
     public interface ISerialProvider
     {
-        void CleanUp();
+        bool IsOpen { get; }
+
+        bool TryCloseSerialPort();
         Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
-        Task WriteFileAsync(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
-        Task WriteCharacterAsync(char command, CancellationToken cancellationToken);
-        Task WriteLineAsync(string line, CancellationToken cancellationToken);
+        Task WriteFile(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
+        Task WriteCharacter(char command, CancellationToken cancellationToken);
+        Task WriteLine(string line, CancellationToken cancellationToken);
     }
 }

@@ -11,14 +11,18 @@ namespace ProfiConfig.Commands
         public CloseSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
-            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
+            //EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
+            //EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
         public override void Execute(object _)
         {
             Debug.Assert(IsEnabled);
-            _serialProvider.CleanUp();
+            if(_serialProvider.TryCloseSerialPort())
+            {
+                EventAggregator.Instance.Publish(new SerialClosedEvent());
+            }
         }
     }
 }
