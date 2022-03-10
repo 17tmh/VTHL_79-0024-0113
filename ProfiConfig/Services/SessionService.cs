@@ -1,26 +1,37 @@
-﻿using ProfiConfig.Model;
+﻿using System;
+using System.Windows.Forms;
+using ProfiConfig.Model;
 using ProfiConfig.View;
-using System;
 
 namespace ProfiConfig.Services
 {
     public class SessionService : ISessionService
     {
+        public enum Result
+        {
+            Valid,
+            Invalid,
+            Quit,
+        }
+
         public int OrderId { get; private set; }
         public ProfinetDeviceInfo Device { get; private set; }
 
-        public bool GetSessionInformation()
+        public Result GetSessionInformation()
         {
             var sessionView = new SessionView();
             var result = sessionView.ShowDialog();
 
-            if (result == System.Windows.Forms.DialogResult.OK)
+            if (result == DialogResult.OK)
             {
-                return TryGetResults(sessionView);
+                if (TryGetResults(sessionView))
+                    return Result.Valid;
+                else
+                    return Result.Invalid;
             }
             else
             {
-                return false;
+                return Result.Quit;
             }
         }
 

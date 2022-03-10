@@ -5,6 +5,7 @@ using ProfiConfig.Services;
 using ProfiConfig.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
+using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Presenter
 {
@@ -72,15 +73,19 @@ namespace ProfiConfig.Presenter
                 ProfiConfigSettings.CurrentSettings.Validate();
                 EvaluateSerialLeft(ProfiConfigSettings.CurrentSettings.SerialLeft);
 
-                if (_sessionService.GetSessionInformation())
+                switch (_sessionService.GetSessionInformation())
                 {
-                    _reportingService.SetOrderId(_sessionService.OrderId);
-                    ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
-                    EventAggregator.Instance.Publish(new ProfinetDeviceSelectedEvent());
-                }
-                else
-                {
-                    throw new Exception("Invalid session information!");
+                    case SessionService.Result.Valid:
+                        _reportingService.SetOrderId(_sessionService.OrderId);
+                        ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
+                        EventAggregator.Instance.Publish(new ProfinetDeviceSelectedEvent());
+                        break;
+                    case SessionService.Result.Invalid:
+                        throw new Exception("Invalid session information!");
+                    case SessionService.Result.Quit:
+                        throw new Exception("Quit!");
+                    default:
+                        throw new ReachedUnreachableCodeException();
                 }
 
                 _tps1BootLoaderService.ValidateFiles();
