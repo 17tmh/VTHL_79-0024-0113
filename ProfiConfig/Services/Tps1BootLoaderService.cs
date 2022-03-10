@@ -133,6 +133,7 @@ namespace ProfiConfig.Services
                     catch (ObjectDisposedException)
                     {
                         Debug.WriteLine("CancellationTokenSource is already disposed!");
+                        break;
                     }
                 }
                 else
