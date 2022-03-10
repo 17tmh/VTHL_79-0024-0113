@@ -31,22 +31,22 @@ namespace ProfiConfig.Commands
             try
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
-                await _serialProvider.OpenSerialPortAsync(port, baudrate, 000, 300, onProgress);
+                await _serialProvider.OpenSerialPortAsync(port, baudrate, 1000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
             }
             catch (Exception ex)
             {
                 IsEnabled = true;
-                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex)));
+                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex, port)));
             }
         }
 
-        private static string GetExceptionMessage(Exception ex)
+        private static string GetExceptionMessage(Exception ex, string port)
         {
             if (ex is UnauthorizedAccessException)
-                return "Serial port is already open.";
+                return $"The port {port} is already opened by another application.";
             else if (ex is IOException)
-                return "IOException. Something is wrong with the selected serial port.";
+                return $"IOException. Something is wrong with the selected serial port {port}.";
             else
                 return ex.Message;
         }
