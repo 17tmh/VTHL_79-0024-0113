@@ -131,33 +131,33 @@ namespace ProfiConfig.StateMachine
 
         private void SubscribeTps1ParserEvents()
         {
-            _tps1UartParser.EventFound += (_, _) =>
-            {
-                switch (_tps1UartParser.Result)
-                {
-                    case Tps1UartParser.ParsingResult.None:
-                        throw new ReachedUnreachableCodeException();
-                    case Tps1UartParser.ParsingResult.Tps1EnteredBootloader:
-                        _sm.Fire(ConfigStateMachineEvent.Tps1EnteredBootloader);
-                        break;
-                    case Tps1UartParser.ParsingResult.Tps1DownloadProgresses:
-                        throw new ReachedUnreachableCodeException();
-                    case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
-                        _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsConfiguration);
-                        break;
-                    case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
-                        _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsUpdaterImage);
-                        break;
-                    case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
-                        _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsTargetImage);
-                        break;
-                    case Tps1UartParser.ParsingResult.Tps1SuccessfulConfiguration:
-                        _sm.Fire(ConfigStateMachineEvent.Tps1SuccessfulConfiguration);
-                        break;
-                    default:
-                        throw new ReachedUnreachableCodeException();
-                }
-            };
+            //_tps1UartParser.EventFound += (_, _) =>
+            //{
+            //    switch (_tps1UartParser.Result)
+            //    {
+            //        case Tps1UartParser.ParsingResult.None:
+            //            throw new ReachedUnreachableCodeException();
+            //        case Tps1UartParser.ParsingResult.Tps1EnteredBootloader:
+            //            _sm.Fire(ConfigStateMachineEvent.Tps1EnteredBootloader);
+            //            break;
+            //        case Tps1UartParser.ParsingResult.Tps1DownloadProgresses:
+            //            throw new ReachedUnreachableCodeException();
+            //        case Tps1UartParser.ParsingResult.Tps1ExpectsConfiguration:
+            //            _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsConfiguration);
+            //            break;
+            //        case Tps1UartParser.ParsingResult.Tps1ExpectsUpdaterImage:
+            //            _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsUpdaterImage);
+            //            break;
+            //        case Tps1UartParser.ParsingResult.Tps1ExpectsTargetImage:
+            //            _sm.Fire(ConfigStateMachineEvent.Tps1ExpectsTargetImage);
+            //            break;
+            //        case Tps1UartParser.ParsingResult.Tps1SuccessfulConfiguration:
+            //            _sm.Fire(ConfigStateMachineEvent.Tps1SuccessfulConfiguration);
+            //            break;
+            //        default:
+            //            throw new ReachedUnreachableCodeException();
+            //    }
+            //};
         }
 
         private void BuildStateMachine()

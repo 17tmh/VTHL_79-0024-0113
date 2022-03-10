@@ -102,10 +102,12 @@ namespace ProfiConfig.Services
 
             try
             {
-                t1 = _tps1UartParser.WaitForProgress(2000, token);
-                t2 = _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
-                all = Task.WhenAll(t1, t2);
-                await all;
+                //t1 = _tps1UartParser.WaitForProgress(2000, token);
+                //t2 = _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
+                //all = Task.WhenAll(t1, t2);
+                //await all;
+
+
                 //_tps1UartParser.GetAndResetProgressFlag();
                 //_ = CancelIfNoProgressAsync(3, 2000, noProgressCts);
                 //await _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
@@ -127,30 +129,30 @@ namespace ProfiConfig.Services
             }
         }
 
-        private async Task CancelIfNoProgressAsync(int iterations, int waitTime, CancellationTokenSource cts)
-        {
-            for (int i = 0; i < iterations; i++)
-            {
-                await Task.Delay(waitTime);
-                if (_tps1UartParser.GetAndResetProgressFlag() == false)
-                {
-                    try
-                    {
-                        cts.Cancel();
-                    }
-                    catch (ObjectDisposedException)
-                    {
-                        Debug.WriteLine("CancellationTokenSource is already disposed!");
-                        break;
-                    }
-                }
-                else
-                {
-                    Debug.WriteLine("Progress detected!");
-                }
-            }
-            Debug.WriteLine("Progress detection finished!");
-        }
+        //private async Task CancelIfNoProgressAsync(int iterations, int waitTime, CancellationTokenSource cts)
+        //{
+        //    for (int i = 0; i < iterations; i++)
+        //    {
+        //        await Task.Delay(waitTime);
+        //        if (_tps1UartParser.GetAndResetProgressFlag() == false)
+        //        {
+        //            try
+        //            {
+        //                cts.Cancel();
+        //            }
+        //            catch (ObjectDisposedException)
+        //            {
+        //                Debug.WriteLine("CancellationTokenSource is already disposed!");
+        //                break;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Debug.WriteLine("Progress detected!");
+        //        }
+        //    }
+        //    Debug.WriteLine("Progress detection finished!");
+        //}
 
         private string GetPath(Tps1BootLoaderFile file)
         {
