@@ -30,8 +30,7 @@ namespace ProfiConfig.View
         private void InitializeComponent()
         {
             this._serialPortComboBox = new System.Windows.Forms.ComboBox();
-            this._eraseFlashButton = new System.Windows.Forms.Button();
-            this._fullInitButton = new System.Windows.Forms.Button();
+            this._newModuleButton = new System.Windows.Forms.Button();
             this._closeSerialButton = new System.Windows.Forms.Button();
             this._forceStartButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
@@ -49,25 +48,15 @@ namespace ProfiConfig.View
             this._serialPortComboBox.TabStop = false;
             this._serialPortComboBox.Text = "Select serial port";
             // 
-            // _eraseFlashButton
+            // _newModuleButton
             // 
-            this._eraseFlashButton.Location = new System.Drawing.Point(13, 42);
-            this._eraseFlashButton.Name = "_eraseFlashButton";
-            this._eraseFlashButton.Size = new System.Drawing.Size(120, 23);
-            this._eraseFlashButton.TabIndex = 1;
-            this._eraseFlashButton.TabStop = false;
-            this._eraseFlashButton.Text = "Erase Flash";
-            this._eraseFlashButton.UseVisualStyleBackColor = true;
-            // 
-            // _fullInitButton
-            // 
-            this._fullInitButton.Location = new System.Drawing.Point(139, 42);
-            this._fullInitButton.Name = "_fullInitButton";
-            this._fullInitButton.Size = new System.Drawing.Size(120, 23);
-            this._fullInitButton.TabIndex = 2;
-            this._fullInitButton.TabStop = false;
-            this._fullInitButton.Text = "Full Init";
-            this._fullInitButton.UseVisualStyleBackColor = true;
+            this._newModuleButton.Location = new System.Drawing.Point(13, 42);
+            this._newModuleButton.Name = "_newModuleButton";
+            this._newModuleButton.Size = new System.Drawing.Size(246, 23);
+            this._newModuleButton.TabIndex = 1;
+            this._newModuleButton.TabStop = false;
+            this._newModuleButton.Text = "New Module";
+            this._newModuleButton.UseVisualStyleBackColor = true;
             // 
             // _closeSerialButton
             // 
@@ -133,8 +122,7 @@ namespace ProfiConfig.View
             this.Controls.Add(this._infoButton);
             this.Controls.Add(this._forceStartButton);
             this.Controls.Add(this._closeSerialButton);
-            this.Controls.Add(this._fullInitButton);
-            this.Controls.Add(this._eraseFlashButton);
+            this.Controls.Add(this._newModuleButton);
             this.Controls.Add(this._serialPortComboBox);
             this.Name = "ToolsView";
             this.Padding = new System.Windows.Forms.Padding(10);
@@ -146,8 +134,7 @@ namespace ProfiConfig.View
         #endregion
 
         private System.Windows.Forms.ComboBox _serialPortComboBox;
-        private System.Windows.Forms.Button _eraseFlashButton;
-        private System.Windows.Forms.Button _fullInitButton;
+        private System.Windows.Forms.Button _newModuleButton;
         private System.Windows.Forms.Button _closeSerialButton;
         private System.Windows.Forms.Button _forceStartButton;
         private System.Windows.Forms.Button _infoButton;

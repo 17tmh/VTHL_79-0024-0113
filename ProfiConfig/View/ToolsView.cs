@@ -46,8 +46,7 @@ namespace ProfiConfig.View
             WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
             WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)], null);
             WireButtonToCommand(_forceStartButton, commands[typeof(ForceStartCommand)], null);
-            WireButtonToCommand(_eraseFlashButton, commands[typeof(SelectModeCommand)], ConfigStateMachineMode.EraseFlash);
-            WireButtonToCommand(_fullInitButton, commands[typeof(SelectModeCommand)], ConfigStateMachineMode.FullInit);
+            WireButtonToCommand(_newModuleButton, commands[typeof(NewModuleCommand)], null);
         }
 
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)

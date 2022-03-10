@@ -96,9 +96,11 @@ namespace ProfiConfig.Services
             var noProgressCts = new CancellationTokenSource();
             var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token, noProgressCts.Token);
 
-            Task t1;
-            Task t2;
-            Task all;
+            //Task t1;
+            //Task t2;
+            //Task all;
+
+            await Task.Delay(1000);
 
             try
             {

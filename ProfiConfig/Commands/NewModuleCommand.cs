@@ -5,11 +5,11 @@ using ProfiConfig.StateMachine;
 
 namespace ProfiConfig.Commands
 {
-    public class SelectModeCommand : CommandBase
+    public class NewModuleCommand : CommandBase
     {
         IConfigStateMachine _configStateMachine;
 
-        public SelectModeCommand(IConfigStateMachine configStateMachine)
+        public NewModuleCommand(IConfigStateMachine configStateMachine)
         {
             _configStateMachine = configStateMachine;
 
@@ -22,11 +22,12 @@ namespace ProfiConfig.Commands
 
         public override void Execute(object modeObject)
         {
-            Debug.Assert(IsEnabled);
-            IsEnabled = false;
+            throw new NotImplementedException();
+            //Debug.Assert(IsEnabled);
+            //IsEnabled = false;
 
-            Debug.Assert(modeObject is ConfigStateMachineMode);
-            _configStateMachine.ExternalModeSelected((ConfigStateMachineMode)modeObject);
+            //Debug.Assert(modeObject is ConfigStateMachineMode);
+            //_configStateMachine.ExternalModeSelected((ConfigStateMachineMode)modeObject);
         }
 
     }
