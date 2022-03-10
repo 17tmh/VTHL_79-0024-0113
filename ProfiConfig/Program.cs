@@ -29,17 +29,12 @@ namespace ProfiConfig
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            //Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
-            //Thread.CurrentThread.CurrentUICulture = CultureInfo.InvariantCulture;
-            //CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
-            //CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
-
             var _toolsView = new ToolsView();
             var _statusAndTps1View = new StatusAndTps1View();
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
             var _serialProvider = new SerialProvider();
-            var _tps1UartParser = new Tps1UartParser();
+            var _tps1UartParser = new Tps1SerialParser();
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
@@ -48,13 +43,6 @@ namespace ProfiConfig
             var _tps1ConfigService = new Tps1ConfigService();
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
-
-            //var _configStateMachine = new ConfigStateMachine(_tps1UartParser,
-            //                                                 _tps1BootLoaderService,
-            //                                                 _tps1ConfigService,
-            //                                                 _tps1UpdaterService,
-            //                                                 _reportingService);
-            
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);

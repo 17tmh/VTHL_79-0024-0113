@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
 {
-    public interface ITps1UartParser
+    public interface ITps1SerialParser
     {
         event EventHandler Tps1EnteredBootloader;
         event EventHandler Tps1DownloadProgresses;

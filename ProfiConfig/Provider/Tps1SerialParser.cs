@@ -5,7 +5,7 @@ using ProfiConfig.Events;
 
 namespace ProfiConfig.Provider
 {
-    public class Tps1UartParser : ITps1UartParser
+    public class Tps1SerialParser : ITps1SerialParser
     {
         private const int BufferSize = 20;
 
@@ -25,7 +25,7 @@ namespace ProfiConfig.Provider
         public event EventHandler Tps1ExpectsTargetImage;
         public event EventHandler Tps1SuccessfulConfiguration;
 
-        static Tps1UartParser()
+        static Tps1SerialParser()
         {
             Debug.Assert(BufferSize == _whenEnteredBootloader.Length);
             Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
@@ -35,7 +35,7 @@ namespace ProfiConfig.Provider
             Debug.Assert(BufferSize == _whenSuccessfulConfiguration.Length);
         }
 
-        public Tps1UartParser()
+        public Tps1SerialParser()
         {
             _buffer = new CircularByteBuffer(BufferSize, '-');
             EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(OnDataReceived);

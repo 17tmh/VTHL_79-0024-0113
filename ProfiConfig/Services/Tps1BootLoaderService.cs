@@ -18,12 +18,12 @@ namespace ProfiConfig.Services
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
         private ISerialProvider _serialProvider;
-        private ITps1UartParser _tps1UartParser;
+        private ITps1SerialParser _tps1UartParser;
 
         private string _tps1EraseFlashFilePath;
         private string _tps1StarterFilePath;
 
-        public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1UartParser tps1UartParser)
+        public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1SerialParser tps1UartParser)
         {
             _serialProvider = serialProvider;
             _tps1UartParser = tps1UartParser;
