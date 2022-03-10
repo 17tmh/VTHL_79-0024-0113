@@ -44,10 +44,12 @@ namespace ProfiConfig
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
 
+            var _newModuleService = new NewModuleService(_tps1BootLoaderService);
+
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
-            var _selectModeCommand = new NewModuleCommand();
+            var _selectModeCommand = new NewModuleCommand(_newModuleService);
             var _startCommand = new ForceStartCommand();
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();

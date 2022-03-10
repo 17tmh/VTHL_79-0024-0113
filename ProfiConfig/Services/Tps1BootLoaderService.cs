@@ -18,15 +18,15 @@ namespace ProfiConfig.Services
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
         private ISerialProvider _serialProvider;
-        private ITps1SerialParser _tps1UartParser;
+        private ITps1SerialParser _tps1SerialParser;
 
         private string _tps1EraseFlashFilePath;
         private string _tps1StarterFilePath;
 
-        public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1SerialParser tps1UartParser)
+        public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1SerialParser tps1SerialParser)
         {
             _serialProvider = serialProvider;
-            _tps1UartParser = tps1UartParser;
+            _tps1SerialParser = tps1SerialParser;
 
             _tps1EraseFlashFilePath = Resources.ConfigDataDirectoryPath + @"\" + Resources.Tps1EraseFlashFile;
             _tps1StarterFilePath = Resources.ConfigDataDirectoryPath + @"\" + Resources.Tps1StarterFile;
@@ -129,6 +129,19 @@ namespace ProfiConfig.Services
                 noProgressCts.Dispose();
                 linkedCts.Dispose();
             }
+        }
+
+        public async Task WaitTps1EnteredBootloader()
+        {
+            var tcs = new TaskCompletionSource();
+            EventHandler callback = null;
+            callback = (_, _) =>
+            {
+                _tps1SerialParser.Tps1EnteredBootloader -= callback;
+                tcs.SetResult();
+            };
+            _tps1SerialParser.Tps1EnteredBootloader += callback;
+            await tcs.Task;
         }
 
         //private async Task CancelIfNoProgressAsync(int iterations, int waitTime, CancellationTokenSource cts)
