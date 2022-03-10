@@ -2,6 +2,9 @@
 using System.Diagnostics;
 using ProfiConfig.Utils;
 using ProfiConfig.Events;
+using System.Threading.Tasks;
+using System.Threading;
+using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Provider
 {
@@ -32,6 +35,8 @@ namespace ProfiConfig.Provider
 
         private object progressLock = new object();
 
+        private TaskCompletionSource _tcsProgress;
+
         public ParsingResult Result { get; private set; }
         public event EventHandler EventFound;
         public bool progressDetected;
@@ -59,7 +64,10 @@ namespace ProfiConfig.Provider
             if (Result != ParsingResult.None)
             {
                 if (Result == ParsingResult.Tps1DownloadProgresses)
+                {
                     SetProgressFlag();
+                    _tcsProgress?.TrySetResult();
+                }
                 else
                     EventFound?.Invoke(this, EventArgs.Empty);
             }
@@ -83,6 +91,27 @@ namespace ProfiConfig.Provider
                 return ParsingResult.Tps1SuccessfulConfiguration;
 
             return ParsingResult.None;
+        }
+
+        public async Task WaitForProgress(int timeout, CancellationToken token)
+        {
+            try
+            {
+                _tcsProgress = new TaskCompletionSource();
+                using var ctsTimeout = new CancellationTokenSource(timeout);
+                using var registration1 = ctsTimeout.Token.Register(
+                    () => _tcsProgress.TrySetException(new NoProgressDetectedException("From WaitForProgress")));
+                using var registration2 = token.Register(() => _tcsProgress.TrySetCanceled(token));
+                await _tcsProgress.Task;
+                Debug.WriteLine("WaitForProgress End");
+            }
+            catch (Exception ex)
+            {
+
+                Debug.WriteLine($"WaitForProgress Exception: {ex.Message}");
+                throw;
+            }
+
         }
 
         public bool GetAndResetProgressFlag()

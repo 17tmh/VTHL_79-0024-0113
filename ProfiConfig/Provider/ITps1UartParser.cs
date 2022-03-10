@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
 {
@@ -7,5 +9,8 @@ namespace ProfiConfig.Provider
         public Tps1UartParser.ParsingResult Result { get; }
         public event EventHandler EventFound;
         bool GetAndResetProgressFlag();
+
+        Task WaitForProgress(int timeout, CancellationToken token);
+
     }
 }

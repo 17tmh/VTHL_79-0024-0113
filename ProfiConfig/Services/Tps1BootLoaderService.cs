@@ -96,11 +96,19 @@ namespace ProfiConfig.Services
             var noProgressCts = new CancellationTokenSource();
             var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token, noProgressCts.Token);
 
+            Task t1;
+            Task t2;
+            Task all;
+
             try
             {
-                _tps1UartParser.GetAndResetProgressFlag();
-                _ = CancelIfNoProgressAsync(3, 2000, noProgressCts);
-                await _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
+                t1 = _tps1UartParser.WaitForProgress(2000, token);
+                t2 = _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
+                all = Task.WhenAll(t1, t2);
+                await all;
+                //_tps1UartParser.GetAndResetProgressFlag();
+                //_ = CancelIfNoProgressAsync(3, 2000, noProgressCts);
+                //await _serialProvider.WriteFileAsync(GetPath(file), linkedCts.Token, progressInPercent);
             }
             catch (Exception ex)
             {
