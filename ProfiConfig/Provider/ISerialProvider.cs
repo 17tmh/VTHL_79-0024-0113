@@ -11,8 +11,8 @@ namespace ProfiConfig.Provider
 
         bool TryCloseSerialPort();
         Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
-        Task WriteFile(string filePath, CancellationToken cancellationToken, IProgress<int> progressInPercent);
-        Task WriteCharacter(char command, CancellationToken cancellationToken);
-        Task WriteLine(string line, CancellationToken cancellationToken);
+        Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);
+        Task WriteCharacter(char command, CancellationToken token);
+        Task WriteLine(string line, CancellationToken token);
     }
 }

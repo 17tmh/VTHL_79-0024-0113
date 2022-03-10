@@ -57,10 +57,6 @@ namespace ProfiConfig.Provider
                 else if (_ctsCancelOpen.IsCancellationRequested)
                     throw;
             }
-            catch (Exception)
-            {
-                throw;
-            }
             finally
             {
                 _ctsCancelOpen.Dispose();

@@ -8,13 +8,12 @@ namespace ProfiConfig.Provider
     public class Tps1SerialParser : ITps1SerialParser
     {
         private const int BufferSize = 20;
-
-        private static readonly string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
-        private static readonly string _whenDownloadProgresses = "....................";
-        private static readonly string _whenExpectsConfiguration = "factory settings...\n";
-        private static readonly string _whenExpectsUpdaterImage = " BOOTP request sent\n";
-        private static readonly string _whenExpectsTargetImage = "store updater image\n";
-        private static readonly string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
+        private const string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
+        private const string _whenDownloadProgresses = "....................";
+        private const string _whenExpectsConfiguration = "factory settings...\n";
+        private const string _whenExpectsUpdaterImage = " BOOTP request sent\n";
+        private const string _whenExpectsTargetImage = "store updater image\n";
+        private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
         private ICircularByteBuffer _buffer;
 

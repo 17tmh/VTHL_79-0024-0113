@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
 {
@@ -12,11 +10,5 @@ namespace ProfiConfig.Provider
         event EventHandler Tps1ExpectsUpdaterImage;
         event EventHandler Tps1ExpectsTargetImage;
         event EventHandler Tps1SuccessfulConfiguration;
-
-        //public Tps1UartParser.ParsingResult Result { get; }
-        //public event EventHandler EventFound;
-        //bool GetAndResetProgressFlag();
-
-        //Task WaitForProgress(int timeout, CancellationToken token);
     }
 }
