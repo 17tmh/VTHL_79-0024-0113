@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO.Ports;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ProfiConfig.StateMachine;
+//using ProfiConfig.StateMachine;
 
 #if DEBUG
 using ProfiConfig.Events;

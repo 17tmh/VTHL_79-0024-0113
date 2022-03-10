@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using ProfiConfig.Provider;
 using System.Collections.Generic;
 using System.Globalization;
-using ProfiConfig.StateMachine;
+//using ProfiConfig.StateMachine;
 using System.Threading.Tasks;
 
 namespace ProfiConfig
@@ -49,18 +49,18 @@ namespace ProfiConfig
             var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
 
-            var _configStateMachine = new ConfigStateMachine(_tps1UartParser,
-                                                             _tps1BootLoaderService,
-                                                             _tps1ConfigService,
-                                                             _tps1UpdaterService,
-                                                             _reportingService);
+            //var _configStateMachine = new ConfigStateMachine(_tps1UartParser,
+            //                                                 _tps1BootLoaderService,
+            //                                                 _tps1ConfigService,
+            //                                                 _tps1UpdaterService,
+            //                                                 _reportingService);
             
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
-            var _selectModeCommand = new NewModuleCommand(_configStateMachine);
-            var _startCommand = new ForceStartCommand(_configStateMachine);
+            var _selectModeCommand = new NewModuleCommand();
+            var _startCommand = new ForceStartCommand();
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();
             _toolsCommands.Add(_openSerialPortCommand.GetType(), _openSerialPortCommand);

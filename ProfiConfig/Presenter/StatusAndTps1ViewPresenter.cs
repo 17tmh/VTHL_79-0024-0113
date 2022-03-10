@@ -35,7 +35,7 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(
                 _ => _statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
 
-            EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(OnTransitionEvent);
+            //EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(OnTransitionEvent);
 
             //EventAggregator.Instance.Subscribe<LeaveStateEvent>(
             //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Left state: {ea.OldState}"));
@@ -44,11 +44,11 @@ namespace ProfiConfig.Presenter
             //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Reached state: {ea.NewState}"));
         }
 
-        private void OnTransitionEvent(StateMachineTransitionEvent ea)
-        {
-            string arg = (ea.Arg is Appccelerate.StateMachine.AsyncMachine.Missing) ? "null" : ea.Arg.ToString();
-            _statusAndTps1View.StatusTextBoxAppendLine($"StateMachineTransitionEvent: State {ea.State} / Event {ea.Event} / Arg {arg}");
-        }
+        //private void OnTransitionEvent(StateMachineTransitionEvent ea)
+        //{
+        //    string arg = (ea.Arg is Appccelerate.StateMachine.AsyncMachine.Missing) ? "null" : ea.Arg.ToString();
+        //    _statusAndTps1View.StatusTextBoxAppendLine($"StateMachineTransitionEvent: State {ea.State} / Event {ea.Event} / Arg {arg}");
+        //}
 
         private string GetWelcomeMessage()
         {

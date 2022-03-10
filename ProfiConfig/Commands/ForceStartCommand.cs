@@ -1,24 +1,26 @@
 ﻿using ProfiConfig.Events;
-using ProfiConfig.StateMachine;
+//using ProfiConfig.StateMachine;
+using System;
 using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
     public class ForceStartCommand : CommandBase
     {
-        IConfigStateMachine _configStateMachine;
+        //IConfigStateMachine _configStateMachine;
 
-        public ForceStartCommand(IConfigStateMachine configStateMachine)
+        public ForceStartCommand()
         {
-            _configStateMachine = configStateMachine;
-            _configStateMachine.EnterWaitForStart += (_, _) => IsEnabled = true;
-            _configStateMachine.LeaveWaitForStart += (_, _) => IsEnabled = false;
+            //_configStateMachine = configStateMachine;
+            //_configStateMachine.EnterWaitForStart += (_, _) => IsEnabled = true;
+            //_configStateMachine.LeaveWaitForStart += (_, _) => IsEnabled = false;
         }
 
         public override void Execute(object _)
         {
             Debug.Assert(IsEnabled);
-            _configStateMachine.ExternalForceStart();
+            throw new NotImplementedException();
+            //_configStateMachine.ExternalForceStart();
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using ProfiConfig.Events;
 using ProfiConfig.Utils;
-using ProfiConfig.StateMachine;
+//using ProfiConfig.StateMachine;
 
 namespace ProfiConfig.Provider
 {
@@ -19,11 +19,11 @@ namespace ProfiConfig.Provider
 
         public SerialProvider()
         {
-            EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(ea =>
-            {
-                if (ea.Event == ConfigStateMachineEvent.InternalError)
-                    CleanUp();
-            });
+            //EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(ea =>
+            //{
+            //    if (ea.Event == ConfigStateMachineEvent.InternalError)
+            //        CleanUp();
+            //});
             EventAggregator.Instance.Subscribe<ExitEvent>(_ => CleanUp());
         }
 
