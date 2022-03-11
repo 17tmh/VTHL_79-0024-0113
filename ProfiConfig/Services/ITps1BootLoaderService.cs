@@ -8,8 +8,8 @@ namespace ProfiConfig.Services
     {
         void ValidateFiles();
 
-        Task PerformMotorolaSrecFileDownloadAsync(int timeout, CancellationToken cancellationToken);
-        Task StartDownloadedProgramAsync(int timeout, CancellationToken cancellationToken);
-        Task DownloadFileAsync(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent);
+        Task DownloadFile(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent);
+        Task PerformMotorolaSrecFileDownload(int timeout, CancellationToken cancellationToken);
+        Task StartDownloadedProgram(int timeout, CancellationToken cancellationToken);
     }
 }

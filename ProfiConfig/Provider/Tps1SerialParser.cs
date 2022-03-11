@@ -78,6 +78,12 @@ namespace ProfiConfig.Provider
         }
 
         public void StopWaitTps1EnteredBootloader() => _tcsEnterBootloader.TrySetResult(false);
+        public void StopWaitTps1DownloadProgresses() => _tcsDownloadProgress.TrySetResult(false);
+        public void StopWaitTps1ExpectsConfiguration() => _tcsExpectConfiguration.TrySetResult(false);
+        public void StopWaitTps1ExpectsUpdaterImage() => _tcsExpectUpdaterImage.TrySetResult(false);
+        public void StopWaitTps1ExpectsTargetImage() => _tcsExpectTargetImage.TrySetResult(false);
+        public void StopWaitTps1SuccessfulConfiguration() => _tcsSuccessfulConfiguration.TrySetResult(false);
+
 
         public async Task<bool> WaitTps1EnteredBootloader(int timeout, CancellationToken token)
         {
@@ -120,7 +126,7 @@ namespace ProfiConfig.Provider
             using var regTimeout = ctsTimeout.Token.Register(onTimeout);
             using var regToken = token.Register(onToken);
 
-            if (timeout > 0)
+            if (timeout >= 0)
             {
                 ctsTimeout.CancelAfter(timeout);
             }

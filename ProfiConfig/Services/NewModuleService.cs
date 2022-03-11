@@ -32,8 +32,33 @@ namespace ProfiConfig.Services
             try
             {
                 Mode mode = new ModeView().GetMode();
-                await Launch();
-                Debug.WriteLine("Yeah");
+                await Launch(CancellationToken.None);
+
+                Debug.WriteLine("Erase Flash");
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, CancellationToken.None);
+                await Task.Delay(500);
+                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, CancellationToken.None, null);
+                await Task.Delay(500);
+                await _tps1BootLoaderService.StartDownloadedProgram(100, CancellationToken.None);
+
+                Debug.WriteLine("Waiting to renter bootloader.");
+                await _tps1SerialParser.WaitTps1EnteredBootloader(15000, CancellationToken.None);
+
+                if (mode == Mode.EraseFlash)
+                    return;
+
+                Debug.WriteLine("Starter");
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, CancellationToken.None);
+                await Task.Delay(500);
+                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, CancellationToken.None, null);
+                await Task.Delay(500);
+                await _tps1BootLoaderService.StartDownloadedProgram(100, CancellationToken.None);
+
+                Debug.WriteLine("Waiting for expecting config.");
+                await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, CancellationToken.None);
+
+                Debug.WriteLine("Send config now!");
+
             }
             catch (Exception)
             {
@@ -42,11 +67,11 @@ namespace ProfiConfig.Services
 
         }
 
-        private async Task Launch()
+        private async Task Launch(CancellationToken token)
         {
             var launcher = new LauncherView();
             var forceStart = launcher.StartByForce();
-            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(0, CancellationToken.None);
+            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(-1, token);
 
             var firstFinished = await Task.WhenAny(forceStart, automatic);
             if(firstFinished == automatic)
