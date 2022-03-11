@@ -17,8 +17,8 @@ namespace ProfiConfig.Services
 
     public class Tps1BootLoaderService : ITps1BootLoaderService
     {
-        private ISerialProvider _serialProvider;
-        private ITps1SerialParser _tps1SerialParser;
+        private readonly ISerialProvider _serialProvider;
+        private readonly ITps1SerialParser _tps1SerialParser;
 
         private string _tps1EraseFlashFilePath;
         private string _tps1StarterFilePath;
@@ -69,7 +69,7 @@ namespace ProfiConfig.Services
                         try
                         {
                             bool progressResult = await progress;
-                            Debug.Assert(progressResult == true); ;
+                            Debug.Assert(progressResult == true);
                             Debug.WriteLine($"Download progress detected! {i}");
                             progress = _tps1SerialParser.WaitTps1DownloadProgresses(2000, CancellationToken.None);
                         }

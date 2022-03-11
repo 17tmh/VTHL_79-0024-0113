@@ -1,10 +1,6 @@
-﻿using ProfiConfig.Properties;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ProfiConfig.Properties;
 
 namespace ProfiConfig.Services
 {
@@ -25,6 +21,6 @@ namespace ProfiConfig.Services
             CurrentOrderId = orderId;
         }
 
- 
+
     }
 }

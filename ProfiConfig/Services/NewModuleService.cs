@@ -18,7 +18,6 @@ namespace ProfiConfig.Services
         ITps1SerialParser _tps1SerialParser;
         Tps1BootLoaderService _tps1BootLoaderService;
 
-
         public NewModuleService(ITps1SerialParser tps1SerialParser, Tps1BootLoaderService tps1BootLoaderService)
         {
             _tps1SerialParser = tps1SerialParser;
