@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace ProfiConfig.Exceptions
+namespace ProfiConfig.Model
 {
     [Serializable]
     public class InvalidStateException : Exception

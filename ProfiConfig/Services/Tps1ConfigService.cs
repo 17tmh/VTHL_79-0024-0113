@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using ProfiConfig.Events;
 using ProfiConfig.Model;
 using ProfiConfig.Properties;
-using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Services
 {

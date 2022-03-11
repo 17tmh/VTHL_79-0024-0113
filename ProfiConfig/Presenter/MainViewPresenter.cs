@@ -5,7 +5,7 @@ using ProfiConfig.Services;
 using ProfiConfig.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
-using ProfiConfig.Exceptions;
+using ProfiConfig.Utils;
 
 namespace ProfiConfig.Presenter
 {

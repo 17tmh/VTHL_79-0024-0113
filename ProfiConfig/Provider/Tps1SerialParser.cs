@@ -4,7 +4,6 @@ using ProfiConfig.Utils;
 using ProfiConfig.Events;
 using System.Threading.Tasks;
 using System.Threading;
-using ProfiConfig.Exceptions;
 
 namespace ProfiConfig.Provider
 {
