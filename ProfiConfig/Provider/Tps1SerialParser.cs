@@ -30,12 +30,12 @@ namespace ProfiConfig.Provider
 
         private ICircularByteBuffer _buffer;
 
-        private TaskCompletionSource _tcsEnterBootloader = new TaskCompletionSource();
-        private TaskCompletionSource _tcsDownloadProgress = new TaskCompletionSource();
-        private TaskCompletionSource _tcsExpectConfiguration = new TaskCompletionSource();
-        private TaskCompletionSource _tcsExpectUpdaterImage = new TaskCompletionSource();
-        private TaskCompletionSource _tcsExpectTargetImage = new TaskCompletionSource();
-        private TaskCompletionSource _tcsSuccessfulConfiguration = new TaskCompletionSource();
+        private TaskCompletionSource<bool> _tcsEnterBootloader = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsDownloadProgress = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsExpectConfiguration = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsExpectUpdaterImage = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsExpectTargetImage = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsSuccessfulConfiguration = new TaskCompletionSource<bool>();
 
         static Tps1SerialParser()
         {
@@ -64,53 +64,54 @@ namespace ProfiConfig.Provider
             string buffer = _buffer.ContentAsString;
 
             if (ResetBufferIfTrue(buffer == _whenEnteredBootloader))
-                _tcsEnterBootloader.TrySetResult();
+                _tcsEnterBootloader.TrySetResult(true);
             else if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
-                _tcsDownloadProgress.TrySetResult();
+                _tcsDownloadProgress.TrySetResult(true);
             else if (ResetBufferIfTrue(buffer == _whenExpectsConfiguration))
-                _tcsExpectConfiguration.TrySetResult();
+                _tcsExpectConfiguration.TrySetResult(true);
             else if (ResetBufferIfTrue(buffer == _whenExpectsUpdaterImage))
-                _tcsExpectUpdaterImage.TrySetResult();
+                _tcsExpectUpdaterImage.TrySetResult(true);
             else if (ResetBufferIfTrue(buffer == _whenExpectsTargetImage))
-                _tcsExpectTargetImage.TrySetResult();
+                _tcsExpectTargetImage.TrySetResult(true);
             else if (ResetBufferIfTrue(buffer == _whenSuccessfulConfiguration))
-                _tcsSuccessfulConfiguration.TrySetResult();
+                _tcsSuccessfulConfiguration.TrySetResult(true);
         }
 
-        public async Task WaitTps1EnteredBootloader(int timeout, CancellationToken token)
+        public void StopWaitTps1EnteredBootloader() => _tcsEnterBootloader.TrySetResult(false);
+
+        public async Task<bool> WaitTps1EnteredBootloader(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.EnterBootloader, timeout, token);
+            return await Wait(Tps1WaitState.EnterBootloader, timeout, token);
         }
 
-        public async Task WaitTps1DownloadProgresses(int timeout, CancellationToken token)
+        public async Task<bool> WaitTps1DownloadProgresses(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.DownloadProgress, timeout, token);
+            return await Wait(Tps1WaitState.DownloadProgress, timeout, token);
         }
 
-        public async Task WaitTps1ExpectsConfiguration(int timeout, CancellationToken token)
+        public async Task<bool> WaitTps1ExpectsConfiguration(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.ExpectConfiguration, timeout, token);
+            return await Wait(Tps1WaitState.ExpectConfiguration, timeout, token);
         }
 
-        public async Task WaitTps1ExpectsUpdaterImage(int timeout, CancellationToken token)
+        public async Task<bool> WaitTps1ExpectsUpdaterImage(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.ExpectUpdaterImage, timeout, token);
+            return await Wait(Tps1WaitState.ExpectUpdaterImage, timeout, token);
         }
 
-        public async Task WaitTps1ExpectsTargetImage(int timeout, CancellationToken token)
+        public async Task<bool> WaitTps1ExpectsTargetImage(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.ExpectTargetImage, timeout, token);
+            return await Wait(Tps1WaitState.ExpectTargetImage, timeout, token);
         }
 
-        public async Task WaitTps1SuccessfulConfiguration(int timeout, CancellationToken token)
+        public async Task<bool> WaitTps1SuccessfulConfiguration(int timeout, CancellationToken token)
         {
-            await Wait(Tps1WaitState.SuccessfulConfiguration, timeout, token);
+            return await Wait(Tps1WaitState.SuccessfulConfiguration, timeout, token);
         }
 
-        private async Task Wait(Tps1WaitState state, int timeout, CancellationToken token)
+        private async Task<bool> Wait(Tps1WaitState state, int timeout, CancellationToken token)
         {
-            TaskCompletionSource tcs = NewTcs(state);
-            Debug.Assert(tcs == _tcsEnterBootloader);
+            TaskCompletionSource<bool> tcs = NewTcs(state);
 
             Action onTimeout = () => tcs.TrySetException(new Tps1TimeoutException(state));
             Action onToken = () => tcs.TrySetException(new Tps1WaitInterruptedException(state));
@@ -123,12 +124,13 @@ namespace ProfiConfig.Provider
             {
                 ctsTimeout.CancelAfter(timeout);
             }
-            await tcs.Task;
+
+            return await tcs.Task;
         }
 
-        private TaskCompletionSource NewTcs(Tps1WaitState state)
+        private TaskCompletionSource<bool> NewTcs(Tps1WaitState state)
         {
-            TaskCompletionSource tcs = new TaskCompletionSource();
+            TaskCompletionSource<bool> tcs = new TaskCompletionSource<bool>();
 
             switch (state)
             {

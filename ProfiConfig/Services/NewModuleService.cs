@@ -46,14 +46,26 @@ namespace ProfiConfig.Services
         {
             var dialog = new ForceStartView();
             var forceStart = dialog.MyShow();
-            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(1000, token);
+            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(0, token);
 
             var firstFinished = await Task.WhenAny(forceStart, automatic);
             if(firstFinished == automatic)
             {
                 dialog.MyClose();
+                bool forceStartResult = await forceStart;
+                bool automaticResult = await automatic;
+                Debug.Assert(forceStartResult == false);
+                Debug.Assert(automaticResult == true);
+                
+            }
+            else
+            {
+                _tps1SerialParser.StopWaitTps1EnteredBootloader();
+                bool forceStartResult = await forceStart;
+                bool automaticResult = await automatic;
+                Debug.Assert(forceStartResult == true);
+                Debug.Assert(automaticResult == false);
             }
         }
-
     }
 }
