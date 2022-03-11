@@ -47,7 +47,7 @@ namespace ProfiConfig
             var _newModuleService = new NewModuleService(_tps1SerialParser, _tps1BootLoaderService);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
-            var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider);
+            var _closeSerialPortCommand = new CloseSerialPortCommand(_serialProvider, _newModuleService);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
             var _selectModeCommand = new NewModuleCommand(_newModuleService);
             var _startCommand = new ForceStartCommand();

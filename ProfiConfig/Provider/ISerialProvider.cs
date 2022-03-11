@@ -9,8 +9,8 @@ namespace ProfiConfig.Provider
     {
         bool IsOpen { get; }
 
-        bool TryCloseSerialPort();
-        Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
+        bool TryClose();
+        Task Open(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
         Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);
         Task WriteCharacter(char command, CancellationToken token);
         Task WriteLine(string line, CancellationToken token);

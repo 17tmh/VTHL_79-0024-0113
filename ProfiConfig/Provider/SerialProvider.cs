@@ -22,7 +22,7 @@ namespace ProfiConfig.Provider
             _ctsCancelOpen.Dispose();
         }
 
-        public async Task OpenSerialPortAsync(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress)
+        public async Task Open(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress)
         {
             Debug.Assert(_serialPort.IsOpen == false);
 
@@ -63,9 +63,9 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public bool TryCloseSerialPort()
+        public bool TryClose()
         {
-            if (TryCancelOpenSerialPort() == false)
+            if (TryCancelOpen() == false)
             {
                 if (_serialPort.IsOpen)
                 {
@@ -76,7 +76,7 @@ namespace ProfiConfig.Provider
             return false;
         }
 
-        private bool TryCancelOpenSerialPort()
+        private bool TryCancelOpen()
         {
             try
             {
