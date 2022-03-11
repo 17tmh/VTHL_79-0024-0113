@@ -1,14 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using ProfiConfig.View;
 
 namespace ProfiConfig.Services
 {
     public class NewModuleService
     {
+        public enum Mode
+        {
+            EraseFlash,
+            FullInit,
+        }
+
         Tps1BootLoaderService _tps1BootLoaderService;
 
         public NewModuleService(Tps1BootLoaderService tps1BootLoaderService)
@@ -20,6 +24,7 @@ namespace ProfiConfig.Services
         {
             try
             {
+                Mode mode = new ModeView().GetMode();
                 await _tps1BootLoaderService.WaitTps1EnteredBootloader();
                 Debug.WriteLine("Yeah");
             }
