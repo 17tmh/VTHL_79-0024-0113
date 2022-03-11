@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
+using ProfiConfig.Provider;
 using ProfiConfig.View;
 
 namespace ProfiConfig.Services
@@ -13,19 +15,24 @@ namespace ProfiConfig.Services
             FullInit,
         }
 
+        ITps1SerialParser _tps1SerialParser;
         Tps1BootLoaderService _tps1BootLoaderService;
 
-        public NewModuleService(Tps1BootLoaderService tps1BootLoaderService)
+
+        public NewModuleService(ITps1SerialParser tps1SerialParser, Tps1BootLoaderService tps1BootLoaderService)
         {
+            _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
         }
 
         public async Task Start()
         {
+            var tcs = new CancellationTokenSource();
+
             try
             {
                 Mode mode = new ModeView().GetMode();
-                await Launch();
+                await Launch(tcs.Token);
                 Debug.WriteLine("Yeah");
             }
             catch (Exception)
@@ -35,11 +42,11 @@ namespace ProfiConfig.Services
 
         }
 
-        private async Task Launch()
+        private async Task Launch(CancellationToken token)
         {
             var dialog = new ForceStartView();
             var forceStart = dialog.MyShow();
-            var automatic = _tps1BootLoaderService.WaitTps1EnteredBootloader();
+            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(1000, token);
 
             var firstFinished = await Task.WhenAny(forceStart, automatic);
             if(firstFinished == automatic)

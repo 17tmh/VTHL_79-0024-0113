@@ -131,18 +131,18 @@ namespace ProfiConfig.Services
             }
         }
 
-        public async Task WaitTps1EnteredBootloader()
-        {
-            var tcs = new TaskCompletionSource();
-            EventHandler callback = null;
-            callback = (_, _) =>
-            {
-                _tps1SerialParser.Tps1EnteredBootloader -= callback;
-                tcs.SetResult();
-            };
-            _tps1SerialParser.Tps1EnteredBootloader += callback;
-            await tcs.Task;
-        }
+        //public async Task WaitTps1EnteredBootloader()
+        //{
+        //    var tcs = new TaskCompletionSource();
+        //    EventHandler callback = null;
+        //    callback = (_, _) =>
+        //    {
+        //        _tps1SerialParser.Tps1EnteredBootloader -= callback;
+        //        tcs.SetResult();
+        //    };
+        //    _tps1SerialParser.Tps1EnteredBootloader += callback;
+        //    await tcs.Task;
+        //}
 
         //private async Task CancelIfNoProgressAsync(int iterations, int waitTime, CancellationTokenSource cts)
         //{
