@@ -11,12 +11,9 @@ namespace ProfiConfig.Utils
         /// Source:
         /// https://devblogs.microsoft.com/pfxteam/how-do-i-cancel-non-cancelable-async-operations/
         /// 
-        /// task might be able to throw an OperationCanceledException as well!
-        /// Use OperationCanceledException.CancellationToken to check what happened here!
-        /// 
-        /// After
-        /// throw new OperationCanceledException
-        /// awaiting the task stops and no exception from there will be caught!
+        /// On "throw new OperationCanceledException" the function is left and the "task"
+        /// is never awaited, hence any exception that might happen there later on
+        /// won't be caught!
         /// </summary>
         public static async Task<T> WithCancellation<T>(this Task<T> task, CancellationToken token)
         {
