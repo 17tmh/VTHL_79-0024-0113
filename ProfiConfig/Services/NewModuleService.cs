@@ -16,7 +16,7 @@ namespace ProfiConfig.Services
             _tps1BootLoaderService = tps1BootLoaderService;
         }
 
-        public async void Start()
+        public async Task Start()
         {
             try
             {

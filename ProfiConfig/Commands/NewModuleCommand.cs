@@ -23,7 +23,7 @@ namespace ProfiConfig.Commands
             //_configStateMachine.FullInitSuccess += (_, _) => IsEnabled = true;
         }
 
-        public override void Execute(object modeObject)
+        public override async void Execute(object modeObject)
         {
             //throw new NotImplementedException();
             //Debug.Assert(IsEnabled);
@@ -32,7 +32,11 @@ namespace ProfiConfig.Commands
             //Debug.Assert(modeObject is ConfigStateMachineMode);
             //_configStateMachine.ExternalModeSelected((ConfigStateMachineMode)modeObject);
 
-            _newModuleService.Start();
+            Debug.Assert(IsEnabled);
+            IsEnabled = false;
+            EventAggregator.Instance.Publish(new LogInfoEvent("Start new module!"));
+            await _newModuleService.Start();
+            IsEnabled = true;
         }
 
     }
