@@ -7,8 +7,6 @@ namespace ProfiConfig.Provider
 {
     public interface ISerialProvider
     {
-        bool IsOpen { get; }
-
         bool TryClose();
         Task Open(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress);
         Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);

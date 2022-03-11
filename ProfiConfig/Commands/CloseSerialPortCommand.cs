@@ -3,6 +3,8 @@ using ProfiConfig.Provider;
 using System.Diagnostics;
 using ProfiConfig.Services;
 using ProfiConfig.Utils;
+using System.Threading.Tasks;
+using System;
 
 namespace ProfiConfig.Commands
 {
@@ -35,14 +37,19 @@ namespace ProfiConfig.Commands
                 {
                     EventAggregator.Instance.Publish(new LogInfoEvent($"NOT Canceled! {MiscUtils.GetThreadId()}"));
                 }
+
                 if (_serialProvider.TryClose())
                 {
                     EventAggregator.Instance.Publish(new SerialClosedEvent());
                 }
-            }
-            catch (System.Exception)
-            {
 
+                //if (await Task.Run(() => _serialProvider.TryClose()))
+                //{
+                //    EventAggregator.Instance.Publish(new SerialClosedEvent());
+                //}
+            }
+            catch (Exception)
+            {
                 throw;
             }
             

@@ -16,7 +16,7 @@ namespace ProfiConfig.View
         public string Tps1UartText { get { return _tps1UartTextBox.Text; } }
 
         private bool _statusRunAsync = false;
-        private bool _tps1RunAsync = false;
+        private bool _tps1RunAsync = true; // avoid thread interlock when closing the serial port!
 
         public StatusAndTps1View()
         {

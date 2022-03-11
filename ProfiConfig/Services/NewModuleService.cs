@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using ProfiConfig.Events;
 using ProfiConfig.Provider;
 using ProfiConfig.View;
+using ProfiConfig.Utils;
 
 namespace ProfiConfig.Services
 {
@@ -83,9 +84,9 @@ namespace ProfiConfig.Services
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.State}"));
             }
-            catch (Exception)
+            catch (WithCancellationException ex)
             {
-                throw;
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.GetType()}"));
             }
             finally
             {

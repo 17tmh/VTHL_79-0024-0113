@@ -14,7 +14,6 @@ namespace ProfiConfig.Provider
     {
         private SerialPort _serialPort = new SerialPort();
         private CancellationTokenSource _ctsCancelOpen = new CancellationTokenSource();
-        public bool IsOpen { get { return _serialPort.IsOpen; } }
 
         public SerialProvider()
         {
@@ -46,8 +45,8 @@ namespace ProfiConfig.Provider
 
                 await openTask;
 
-                _serialPort.DataReceived += (_, _) => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(_serialPort.ReadExisting()));
-                _serialPort.ErrorReceived += (_, ea) => EventAggregator.Instance.Publish(new SerialErrorReceivedEvent($"{ea.EventType}"));
+                _serialPort.DataReceived += OnDataReceived;
+                _serialPort.ErrorReceived += OnErrorReceived;
             }
             catch (WithCancellationException ex)
             {
@@ -63,12 +62,24 @@ namespace ProfiConfig.Provider
             }
         }
 
+        private void OnDataReceived(object sender, SerialDataReceivedEventArgs ea)
+        {
+            EventAggregator.Instance.Publish(new SerialDataReceivedEvent(_serialPort.ReadExisting()));
+        }
+
+        private void OnErrorReceived(object sender, SerialErrorReceivedEventArgs ea)
+        {
+            EventAggregator.Instance.Publish(new SerialErrorReceivedEvent($"{ea.EventType}"));
+        }
+
         public bool TryClose()
         {
             if (TryCancelOpen() == false)
             {
                 if (_serialPort.IsOpen)
                 {
+                    _serialPort.DataReceived -= OnDataReceived;
+                    _serialPort.ErrorReceived -= OnErrorReceived;
                     _serialPort.Close();
                     return true;
                 }
