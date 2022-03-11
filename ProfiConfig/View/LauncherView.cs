@@ -3,11 +3,11 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class ForceStartView : Form
+    public partial class LauncherView : Form
     {
         private TaskCompletionSource<bool> _tcs = new TaskCompletionSource<bool>();
 
-        public ForceStartView()
+        public LauncherView()
         {
             InitializeComponent();
             CenterToParent();
@@ -18,7 +18,7 @@ namespace ProfiConfig.View
             _forceStartButton.Click += (_, _) => _tcs.TrySetResult(true);
         }
 
-        public async Task<bool> MyShow()
+        public async Task<bool> StartByForce()
         {
             Show();
             bool result = await _tcs.Task;
@@ -26,6 +26,6 @@ namespace ProfiConfig.View
             return result;
         }
 
-        public void MyClose() => _tcs.TrySetResult(false);
+        public void Abort() => _tcs.TrySetResult(false);
     }
 }

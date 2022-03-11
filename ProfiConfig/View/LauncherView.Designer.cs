@@ -1,7 +1,7 @@
 ﻿
 namespace ProfiConfig.View
 {
-    partial class ForceStartView
+    partial class LauncherView
     {
         /// <summary>
         /// Required designer variable.
@@ -55,7 +55,7 @@ namespace ProfiConfig.View
             this.label1.Text = "{{Explanation in Code}}";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // ForceStartView
+            // LauncherView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -64,9 +64,9 @@ namespace ProfiConfig.View
             this.Controls.Add(this.label1);
             this.Controls.Add(this._forceStartButton);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Name = "ForceStartView";
+            this.Name = "LauncherView";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "ForceStartView";
+            this.Text = "VTHL ProfiConfig Launcher";
             this.ResumeLayout(false);
 
         }

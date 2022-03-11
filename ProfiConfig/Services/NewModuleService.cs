@@ -27,12 +27,12 @@ namespace ProfiConfig.Services
 
         public async Task Start()
         {
-            var tcs = new CancellationTokenSource();
+            //var tcs = new CancellationTokenSource();
 
             try
             {
                 Mode mode = new ModeView().GetMode();
-                await Launch(tcs.Token);
+                await Launch();
                 Debug.WriteLine("Yeah");
             }
             catch (Exception)
@@ -42,16 +42,16 @@ namespace ProfiConfig.Services
 
         }
 
-        private async Task Launch(CancellationToken token)
+        private async Task Launch()
         {
-            var dialog = new ForceStartView();
-            var forceStart = dialog.MyShow();
-            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(0, token);
+            var launcher = new LauncherView();
+            var forceStart = launcher.StartByForce();
+            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(0, CancellationToken.None);
 
             var firstFinished = await Task.WhenAny(forceStart, automatic);
             if(firstFinished == automatic)
             {
-                dialog.MyClose();
+                launcher.Abort();
                 bool forceStartResult = await forceStart;
                 bool automaticResult = await automatic;
                 Debug.Assert(forceStartResult == false);
