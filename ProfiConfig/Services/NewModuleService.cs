@@ -18,15 +18,25 @@ namespace ProfiConfig.Services
         }
 
         private readonly ITps1SerialParser _tps1SerialParser;
-        private readonly Tps1BootLoaderService _tps1BootLoaderService;
+        private readonly ITps1BootLoaderService _tps1BootLoaderService;
+        private readonly ITps1ConfigService _tps1ConfigService;
+        private readonly ITps1UpdaterService _tps1UpdaterService;
+        private readonly IReportingService _reportingService;
 
-        CancellationTokenSource _cts = new CancellationTokenSource();
-        TaskCompletionSource<bool> _tcs = new TaskCompletionSource<bool>();
+        private CancellationTokenSource _cts = new CancellationTokenSource();
+        private TaskCompletionSource<bool> _tcs = new TaskCompletionSource<bool>();
 
-        public NewModuleService(ITps1SerialParser tps1SerialParser, Tps1BootLoaderService tps1BootLoaderService)
+        public NewModuleService(ITps1SerialParser tps1SerialParser,
+                                ITps1BootLoaderService tps1BootLoaderService,
+                                ITps1ConfigService tps1ConfigService,
+                                ITps1UpdaterService tps1UpdaterService,
+                                IReportingService reportingService)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
+            _tps1ConfigService = tps1ConfigService;
+            _tps1UpdaterService = tps1UpdaterService;
+            _reportingService = reportingService;
 
             _cts.Dispose();
         }
@@ -78,6 +88,16 @@ namespace ProfiConfig.Services
                 await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, _cts.Token);
 
                 Debug.WriteLine("Send config now!");
+
+                if (await _tps1ConfigService.CanPingTps1Async(_cts.Token))
+                {
+                    Debug.WriteLine("Can ping Tps1!");
+                }
+                else
+                {
+                    throw new Tps1UnreachableException();
+                }
+                   
 
             }
             catch (Tps1WaitInterruptedException ex)
