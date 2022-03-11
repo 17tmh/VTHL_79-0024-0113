@@ -51,7 +51,7 @@ namespace ProfiConfig.Presenter
                                                       "Goodbye");
         }
 
-        private void MainViewOnHelpRequested(object sender, HelpEventArgs hlpevent)
+        private void MainViewOnHelpRequested(object sender, HelpEventArgs helpevent)
         {
             if (_isHelping == false)
             {
@@ -59,7 +59,7 @@ namespace ProfiConfig.Presenter
                 _messageBoxDisplayService.ShowInformation($"Click the info button to get help.");
                 _isHelping = false;
             }
-            hlpevent.Handled = true;
+            helpevent.Handled = true;
         }
 
 
@@ -75,25 +75,26 @@ namespace ProfiConfig.Presenter
 
                 switch (_sessionService.GetSessionInformation())
                 {
-                    case SessionService.Result.Valid:
+                    case SessionDialogResult.Valid:
                         _reportingService.SetOrderId(_sessionService.OrderId);
                         ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
-                        EventAggregator.Instance.Publish(new ProfinetDeviceSelectedEvent());
                         break;
-                    case SessionService.Result.Invalid:
+                    case SessionDialogResult.Invalid:
                         throw new Exception("Invalid session information!");
-                    case SessionService.Result.Quit:
+                    case SessionDialogResult.Quit:
                         throw new Exception("Quit!");
                     default:
                         throw new ReachedUnreachableCodeException();
                 }
 
                 _tps1BootLoaderService.ValidateFiles();
+                _tps1ConfigService.ConsumeSelectedDevice();
                 _tps1ConfigService.ValidateFiles();
+                _tps1UpdaterService.ConsumeSelectedDevice();
                 _tps1UpdaterService.ValidateFiles();
 
-                _mainView.Enabled = true;
                 EventAggregator.Instance.Publish(new InitializationCompletedEvent());
+                _mainView.Enabled = true;
             }
             catch (Exception ex)
             {

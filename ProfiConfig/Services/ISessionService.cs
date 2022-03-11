@@ -7,6 +7,6 @@ namespace ProfiConfig.Services
         ProfinetDeviceInfo Device { get; }
         int OrderId { get; }
 
-        SessionService.Result GetSessionInformation();
+        SessionDialogResult GetSessionInformation();
     }
 }

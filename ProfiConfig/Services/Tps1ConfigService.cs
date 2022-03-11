@@ -22,10 +22,9 @@ namespace ProfiConfig.Services
         {
             _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
             _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
-            EventAggregator.Instance.Subscribe<ProfinetDeviceSelectedEvent>(OnDeviceSelected);
         }
 
-        private void OnDeviceSelected(ProfinetDeviceSelectedEvent _)
+        public void ConsumeSelectedDevice()
         {
             _configXmlFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.ConfigXmlFile;
         }

@@ -27,12 +27,7 @@ namespace ProfiConfig.Services
         private string _controlFileContentUpdater;
         private string _controlFileContentTarget;
 
-        public Tps1UpdaterService()
-        {
-            EventAggregator.Instance.Subscribe<ProfinetDeviceSelectedEvent>(OnDeviceSelected);
-        }
-
-        private void OnDeviceSelected(ProfinetDeviceSelectedEvent obj)
+        public void ConsumeSelectedDevice()
         {
             _tps1UpdaterControlFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.Tps1UpdaterControlFile;
             _updaterImageFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.UpdaterImageFile;

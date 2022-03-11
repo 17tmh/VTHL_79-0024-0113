@@ -5,19 +5,19 @@ using ProfiConfig.View;
 
 namespace ProfiConfig.Services
 {
+    public enum SessionDialogResult
+    {
+        Valid,
+        Invalid,
+        Quit,
+    }
+
     public class SessionService : ISessionService
     {
-        public enum Result
-        {
-            Valid,
-            Invalid,
-            Quit,
-        }
-
         public int OrderId { get; private set; }
         public ProfinetDeviceInfo Device { get; private set; }
 
-        public Result GetSessionInformation()
+        public SessionDialogResult GetSessionInformation()
         {
             var sessionView = new SessionView();
             var result = sessionView.ShowDialog();
@@ -25,13 +25,13 @@ namespace ProfiConfig.Services
             if (result == DialogResult.OK)
             {
                 if (TryGetResults(sessionView))
-                    return Result.Valid;
+                    return SessionDialogResult.Valid;
                 else
-                    return Result.Invalid;
+                    return SessionDialogResult.Invalid;
             }
             else
             {
-                return Result.Quit;
+                return SessionDialogResult.Quit;
             }
         }
 
