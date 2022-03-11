@@ -25,7 +25,7 @@ namespace ProfiConfig.Services
             try
             {
                 Mode mode = new ModeView().GetMode();
-                await _tps1BootLoaderService.WaitTps1EnteredBootloader();
+                await Launch();
                 Debug.WriteLine("Yeah");
             }
             catch (Exception)
@@ -33,6 +33,19 @@ namespace ProfiConfig.Services
                 throw;
             }
 
+        }
+
+        private async Task Launch()
+        {
+            var dialog = new ForceStartView();
+            var forceStart = dialog.MyShow();
+            var automatic = _tps1BootLoaderService.WaitTps1EnteredBootloader();
+
+            var firstFinished = await Task.WhenAny(forceStart, automatic);
+            if(firstFinished == automatic)
+            {
+                dialog.MyClose();
+            }
         }
 
     }
