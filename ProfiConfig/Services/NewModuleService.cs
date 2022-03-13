@@ -104,7 +104,7 @@ namespace ProfiConfig.Services
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.State}"));
             }
-            catch (WithCancellationException ex)
+            catch (CanceledAwaitException ex)
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.GetType()}"));
             }

@@ -34,7 +34,7 @@ namespace ProfiConfig.Provider
             try
             {
                 linkedCts.Token.ThrowIfCancellationRequested();
-                var openTask = Task.Run(() => _serialPort.Open()).WithCancellation(linkedCts.Token);
+                var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(linkedCts.Token);
                 var progressTask = Task.Delay(progressTimeout, linkedCts.Token);
 
                 while (progressTask == await Task.WhenAny(openTask, progressTask))
@@ -48,9 +48,9 @@ namespace ProfiConfig.Provider
                 _serialPort.DataReceived += OnDataReceived;
                 _serialPort.ErrorReceived += OnErrorReceived;
             }
-            catch (WithCancellationException ex)
+            catch (CanceledAwaitException ex)
             {
-                Debug.Assert(ex.CancellationToken == linkedCts.Token);
+                Debug.Assert(ex.Token == linkedCts.Token);
                 if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
                 else if (_ctsCancelOpen.IsCancellationRequested)
@@ -120,13 +120,13 @@ namespace ProfiConfig.Provider
         public async Task WriteCharacter(char command, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(command + "\r\n"), 0, 3)).WithCancellation(token);
+                Encoding.UTF8.GetBytes(command + "\r\n"), 0, 3)).CancelAwait(token);
         }
 
         public async Task WriteLine(string line, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).WithCancellation(token);
+                Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).CancelAwait(token);
         }
     }
 }
