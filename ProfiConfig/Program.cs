@@ -1,15 +1,14 @@
+using System;
+using System.Threading;
+using System.Windows.Forms;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Threading.Tasks;
+using ProfiConfig.Provider;
 using ProfiConfig.Services;
 using ProfiConfig.Commands;
 using ProfiConfig.Presenter;
 using ProfiConfig.View;
-using System;
-using System.Threading;
-using System.Windows.Forms;
-using ProfiConfig.Provider;
-using System.Collections.Generic;
-using System.Globalization;
-//using ProfiConfig.StateMachine;
-using System.Threading.Tasks;
 
 namespace ProfiConfig
 {
