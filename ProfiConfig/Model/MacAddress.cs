@@ -141,12 +141,12 @@ namespace ProfiConfig.Model
             return AsInt.CompareTo(other.AsInt);
         }
 
-        public static bool operator ==(MacAddress mac1, MacAddress mac2) => mac1.Equals(mac2);
-        public static bool operator !=(MacAddress mac1, MacAddress mac2) => !mac1.Equals(mac2);
-        public static bool operator <(MacAddress mac1, MacAddress mac2) => mac1.CompareTo(mac2) < 0;
-        public static bool operator >(MacAddress mac1, MacAddress mac2) => mac1.CompareTo(mac2) > 0;
-        public static bool operator <=(MacAddress mac1, MacAddress mac2) => mac1.CompareTo(mac2) <= 0;
-        public static bool operator >=(MacAddress mac1, MacAddress mac2) => mac1.CompareTo(mac2) >= 0;
+        public static bool operator ==(MacAddress left, MacAddress right) => left.Equals(right);
+        public static bool operator !=(MacAddress left, MacAddress right) => !left.Equals(right);
+        public static bool operator <(MacAddress left, MacAddress right) => left.CompareTo(right) < 0;
+        public static bool operator >(MacAddress left, MacAddress right) => left.CompareTo(right) > 0;
+        public static bool operator <=(MacAddress left, MacAddress right) => left.CompareTo(right) <= 0;
+        public static bool operator >=(MacAddress left, MacAddress right) => left.CompareTo(right) >= 0;
 
         public class MacAddressJsonConverter : JsonConverter<MacAddress>
         {

@@ -17,8 +17,8 @@ namespace ProfiConfig.Model
         public static readonly ManufacturerInfo Manufacturer_Innotech;
         private static readonly List<ManufacturerInfo> _manufacturers;
 
-        public string FullName { get; private set; }
-        public string VthlShortName { get; private set; }
+        public string FullName { get; }
+        public string VthlShortName { get; }
 
         static ManufacturerInfo()
         {

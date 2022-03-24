@@ -7,10 +7,11 @@ using ProfiConfig.Utils;
 
 namespace ProfiConfig.Model
 {
-    public class ProfinetId
+    public class ProfinetId: IEquatable<ProfinetId>, IComparable<ProfinetId>
     {
         private static readonly Regex _regexPattern;
-        private UInt16 _id;
+
+        private UInt16 Id { get; }
 
         static ProfinetId()
         {
@@ -19,7 +20,7 @@ namespace ProfiConfig.Model
 
         public ProfinetId(UInt16 id)
         {
-            _id = id;
+            Id = id;
         }
 
         public static bool TryParse(string input, out ProfinetId result)
@@ -36,15 +37,34 @@ namespace ProfiConfig.Model
             return false;
         }
 
-        public override string ToString()
+        public UInt16 ToNumber() => Id;
+
+        public override string ToString() => $"0x{Id.ToFourDigitHex()}";
+        public override bool Equals(object obj) => Equals(obj as ProfinetId);
+        public override int GetHashCode() => this.ToString().GetHashCode();
+
+        public bool Equals(ProfinetId other)
         {
-            return $"0x{_id.ToFourDigitHex()}";
+            if (other is null)
+                return false;
+
+            return this.Id == other.Id;
         }
 
-        public UInt16 ToNumber()
+        public int CompareTo(ProfinetId other)
         {
-            return _id;
+            if (other is null)
+                return 1;
+
+            return this.Id.CompareTo(other.Id);
         }
+
+        public static bool operator ==(ProfinetId left, ProfinetId right) => left.Equals(right);
+        public static bool operator !=(ProfinetId left, ProfinetId right) => !left.Equals(right);
+        public static bool operator <(ProfinetId left, ProfinetId right) => left.CompareTo(right) < 0;
+        public static bool operator >(ProfinetId left, ProfinetId right) => left.CompareTo(right) > 0;
+        public static bool operator <=(ProfinetId left, ProfinetId right) => left.CompareTo(right) <= 0;
+        public static bool operator >=(ProfinetId left, ProfinetId right) => left.CompareTo(right) >= 0;
 
         public class ProfinetVendorIdDeviceIdJsonConverter : JsonConverter<ProfinetId>
         {

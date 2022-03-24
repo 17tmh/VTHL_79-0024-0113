@@ -7,19 +7,19 @@ namespace ProfiConfig.Model
     {
         private static readonly JsonSerializerOptions _jsonOptions;
 
-        public string HardwareName { get; private set; }
-        public string HardwareSapNumber { get; private set; }
-        public ManufacturerInfo Manufacturer { get; private set; }
-        public int OrderId { get; private set; }
-        public string Tps1ToolkitVersion { get; private set; }
-        public ProfinetId ProfinetVendorId { get; private set; }
-        public ProfinetId ProfinetDeviceId { get; private set; }
-        public string ProfinetGsdmlFile { get; private set; }
-        public DateTimeOffset TimestampInit { get; private set; }
-        public SerialNumber SerialNumber { get; private set; }
-        public MacAddress MacAddressEthernet { get; private set; }
-        public MacAddress MacAddressPort1 { get; private set; }
-        public MacAddress MacAddressPort2 { get; private set; }
+        public string HardwareName { get; }
+        public string HardwareSapNumber { get; }
+        public ManufacturerInfo Manufacturer { get; }
+        public int OrderId { get; }
+        public string Tps1ToolkitVersion { get; }
+        public ProfinetId ProfinetVendorId { get; }
+        public ProfinetId ProfinetDeviceId { get; }
+        public string ProfinetGsdmlFile { get; }
+        public DateTimeOffset TimestampInit { get; }
+        public SerialNumber SerialNumber { get; }
+        public MacAddress MacAddressEthernet { get; }
+        public MacAddress MacAddressPort1 { get; }
+        public MacAddress MacAddressPort2 { get; }
 
         static ModuleReport()
         {

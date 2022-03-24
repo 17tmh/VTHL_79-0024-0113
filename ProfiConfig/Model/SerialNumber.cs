@@ -9,13 +9,13 @@ using System.Text.RegularExpressions;
 
 namespace ProfiConfig.Model
 {
-    public class SerialNumber
+    public class SerialNumber: IEquatable<SerialNumber>, IComparable<SerialNumber>
     {
-        Int64 _serial;
+        private Int64 Serial { get; }
 
         public SerialNumber(Int64 serial)
         {
-            _serial = serial;
+            Serial = serial;
         }
 
         public static bool TryParse(string s, out SerialNumber result)
@@ -34,17 +34,17 @@ namespace ProfiConfig.Model
 
         public SerialNumber GetIncremented(int increment)
         {
-            return new SerialNumber(_serial + increment);
+            return new SerialNumber(Serial + increment);
         }
 
         public Int64 ToInt()
         {
-            return _serial;
+            return Serial;
         }
 
         public override string ToString()
         {
-            return _serial.ToString("D16");
+            return Serial.ToString("D16");
         }
 
         public static Int64 NumberOfFreeSerialNumbers(SerialNumber min, SerialNumber max)
@@ -55,6 +55,39 @@ namespace ProfiConfig.Model
             }
             return max.ToInt() - min.ToInt() + 1;
         }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as SerialNumber);
+        }
+
+        public bool Equals(SerialNumber other)
+        {
+            if (other is null)
+                return false;
+
+            return this.Serial == other.Serial;
+        }
+
+        public override int GetHashCode()
+        {
+            return this.ToString().GetHashCode();
+        }
+
+        public int CompareTo(SerialNumber other)
+        {
+            if (other is null)
+                return 1;
+
+            return Serial.CompareTo(other.Serial);
+        }
+
+        public static bool operator ==(SerialNumber left, SerialNumber right) => left.Equals(right);
+        public static bool operator !=(SerialNumber left, SerialNumber right) => !left.Equals(right);
+        public static bool operator <(SerialNumber left, SerialNumber right) => left.CompareTo(right) < 0;
+        public static bool operator >(SerialNumber left, SerialNumber right) => left.CompareTo(right) > 0;
+        public static bool operator <=(SerialNumber left, SerialNumber right) => left.CompareTo(right) <= 0;
+        public static bool operator >=(SerialNumber left, SerialNumber right) => left.CompareTo(right) >= 0;
 
         public class SerialNumberJsonConverter : JsonConverter<SerialNumber>
         {
