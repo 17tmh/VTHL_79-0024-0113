@@ -56,27 +56,27 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_not_be_equal()
         {
-            Assert.IsFalse(_instance1Max.Equals(_instance2Min));
-            // Should be the same:
+            Assert.IsTrue(_instance1Max != _instance2Min);
+            Assert.IsFalse(_instance1Max == _instance2Min);
             Assert.AreNotEqual(_instance1Max, _instance2Min);
         }
 
         [Test]
         public void Should_be_comparable01()
         {
-            Assert.IsTrue(_instance1Max.CompareTo(_instance2Min) > 0);
+            Assert.IsTrue(_instance1Max > _instance2Min);
         }
 
         [Test]
         public void Should_be_comparable02()
         {
-            Assert.IsTrue(_instance2Min.CompareTo(_instance1Max) < 0);
+            Assert.IsTrue(_instance2Min < _instance1Max);
         }
 
         [Test]
         public void Should_get_greater()
         {
-            Assert.IsTrue(_instance1Max.IsGreaterThan(MacAddress.Min));
+            Assert.IsTrue(_instance1Max > MacAddress.Min);
         }
 
         [Test]
