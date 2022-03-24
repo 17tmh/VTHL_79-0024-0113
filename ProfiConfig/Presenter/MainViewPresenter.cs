@@ -70,7 +70,12 @@ namespace ProfiConfig.Presenter
                 _mainView.Enabled = false;
 
                 ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFilePath);
-                ProfiConfigSettings.CurrentSettings.Validate();
+#if RELEASE
+                ProfiConfigSettings.CurrentSettings.ValidateFsprogExePath();
+#endif
+                ProfiConfigSettings.CurrentSettings.ValidateManufacturer();
+                ProfiConfigSettings.CurrentSettings.ValidateMacSerialRatio();
+
                 EvaluateSerialLeft(ProfiConfigSettings.CurrentSettings.SerialLeft);
 
                 switch (_sessionService.GetSessionInformation())

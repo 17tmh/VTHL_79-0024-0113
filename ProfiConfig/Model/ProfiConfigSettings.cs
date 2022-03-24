@@ -69,12 +69,12 @@ namespace ProfiConfig.Model
             TimestampLastModified = now;
         }
 
-        private string ToJson()
+        public string ToJson()
         {
             return JsonSerializer.Serialize(this, typeof(ProfiConfigSettings), _jsonOptions);
         }
 
-        private static ProfiConfigSettings FromJson(string json)
+        public static ProfiConfigSettings FromJson(string json)
         {
             return JsonSerializer.Deserialize<ProfiConfigSettings>(json, _jsonOptions);
         }
@@ -99,16 +99,7 @@ namespace ProfiConfig.Model
             }
         }
 
-        public void Validate()
-        {
-#if RELEASE
-            ValidateFsprogExePath();
-#endif
-            ValidateManufacturer();
-            ValidateMacSerialRatio();
-        }
-
-        private void ValidateFsprogExePath()
+        public void ValidateFsprogExePath()
         {
             if (!File.Exists(FsprogExePath))
                 throw new FileNotFoundException($"File not found:\r\n" +
@@ -116,7 +107,7 @@ namespace ProfiConfig.Model
                                                 $"Please check your setup!");
         }
 
-        private void ValidateManufacturer()
+        public void ValidateManufacturer()
         {
             if (ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
             {
@@ -125,7 +116,7 @@ namespace ProfiConfig.Model
             }
         }
 
-        private void ValidateMacSerialRatio()
+        public void ValidateMacSerialRatio()
         {
             if (!HasCorrectMacLeftSerialLeftRatio)
             {

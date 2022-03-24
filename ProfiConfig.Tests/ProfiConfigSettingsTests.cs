@@ -1,5 +1,4 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Exceptions;
 using ProfiConfig.Model;
 using ProfiConfig.Services;
 using System;
