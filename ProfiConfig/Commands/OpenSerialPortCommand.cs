@@ -4,6 +4,9 @@ using System.IO;
 using ProfiConfig.Events;
 using ProfiConfig.Provider;
 using ProfiConfig.Properties;
+using System.Text;
+using System.Threading.Tasks;
+using ProfiConfig.Utils;
 
 namespace ProfiConfig.Commands
 {
@@ -22,33 +25,46 @@ namespace ProfiConfig.Commands
         public override async void Execute(object argument)
         {
             Debug.Assert(IsEnabled);
-            IsEnabled = false;
-
             string port = (string)argument;
-            int baudrate = int.Parse(Resources.Tps1UartBaudrate);
-            var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
 
             try
             {
+                IsEnabled = false;
+                var baudrate = int.Parse(Resources.Tps1UartBaudrate);
+                var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
+                var onDataReceived = new Action<byte[]>(
+                array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));
+
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.Open(port, baudrate, 1000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
+                await _serialProvider.Read(onDataReceived);
             }
             catch (Exception ex)
             {
-                IsEnabled = true;
                 EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex, port)));
+            }
+            finally
+            {
+                IsEnabled = true;
             }
         }
 
         private static string GetExceptionMessage(Exception ex, string port)
         {
-            if (ex is UnauthorizedAccessException)
-                return $"The port {port} is already opened by another application.";
-            else if (ex is IOException)
-                return $"IOException. Something is wrong with the selected serial port {port}.";
-            else
-                return ex.Message;
+            switch (ex)
+            {
+                case UnauthorizedAccessException:
+                    return $"The port {port} is already opened by another application.";
+                case IOException:
+                    return $"IOException. Something is wrong with the selected serial port {port}.";
+                case TaskCanceledException:
+                    return "Serial operation was canceled. (TaskCanceledException)";
+                case CanceledAwaitException:
+                    return "Serial operation was canceled. (CanceledAwaitException)";
+                default:
+                    return ex.Message; ;
+            }   
         }
     }
 }

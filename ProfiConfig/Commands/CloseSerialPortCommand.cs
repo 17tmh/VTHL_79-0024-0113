@@ -18,42 +18,24 @@ namespace ProfiConfig.Commands
             _serialProvider = serialProvider;
             _newModuleService = newModuleService;
 
-            //EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
-            //EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
         }
 
         public override async void Execute(object _)
         {
             Debug.Assert(IsEnabled);
-            try
+
+            if (await _newModuleService.TryCancel())
             {
-                bool result = await _newModuleService.TryCancel();
-                if (result)
-                {
-                    EventAggregator.Instance.Publish(new LogInfoEvent($"Canceled! {MiscUtils.GetThreadId()}"));
-                }
-                else
-                {
-                    EventAggregator.Instance.Publish(new LogInfoEvent($"NOT Canceled! {MiscUtils.GetThreadId()}"));
-                }
-
-                if (_serialProvider.TryClose())
-                {
-                    EventAggregator.Instance.Publish(new SerialClosedEvent());
-                }
-
-                //if (await Task.Run(() => _serialProvider.TryClose()))
-                //{
-                //    EventAggregator.Instance.Publish(new SerialClosedEvent());
-                //}
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Canceled _newModuleService! {MiscUtils.GetThreadId()}"));
             }
-            catch (Exception)
+
+            if (await _serialProvider.TryClose())
             {
-                throw;
+                IsEnabled = false;
+                EventAggregator.Instance.Publish(new SerialClosedEvent());
             }
-            
-
         }
     }
 }

@@ -5,102 +5,165 @@ using System.IO.Ports;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using ProfiConfig.Events;
 using ProfiConfig.Utils;
 
 namespace ProfiConfig.Provider
 {
     public class SerialProvider : ISerialProvider
     {
+        /// <summary>
+        /// Important background:
+        /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
+        /// </summary>
         private SerialPort _serialPort = new SerialPort();
-        private CancellationTokenSource _ctsCancelOpen = new CancellationTokenSource();
+
+        private object _openLock = new object();
+        private CancellationTokenSource _ctsOpen = new CancellationTokenSource();
+        private TaskCompletionSource _tcsOpen = new TaskCompletionSource();
+
+        private object _readingLock = new object();
+        private CancellationTokenSource _ctsReading = new CancellationTokenSource();
+        private TaskCompletionSource _tcsReading = new TaskCompletionSource();
 
         public SerialProvider()
         {
-            _serialPort.Close();
-            _ctsCancelOpen.Dispose();
+            Debug.Assert(_serialPort.IsOpen == false);
+
+            _ctsOpen.Dispose();
+            _tcsOpen.TrySetResult();
+            _ctsReading.Dispose();
+            _tcsReading.TrySetResult();
         }
 
-        public async Task Open(string port, int baudrate, int timeout, int progressTimeout, IProgress<object> progress)
+        public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
         {
             Debug.Assert(_serialPort.IsOpen == false);
 
+            lock (_openLock)
+            {
+                _ctsOpen = new CancellationTokenSource();
+                _tcsOpen = new TaskCompletionSource();
+            }
+
             _serialPort = new SerialPort(port, baudrate);
-            _ctsCancelOpen = new CancellationTokenSource();
 
             using var timeoutCts = new CancellationTokenSource(timeout);
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsCancelOpen.Token, timeoutCts.Token);
+            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsOpen.Token, timeoutCts.Token);
 
             try
             {
                 linkedCts.Token.ThrowIfCancellationRequested();
                 var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(linkedCts.Token);
-                var progressTask = Task.Delay(progressTimeout, linkedCts.Token);
+                var progressTask = Task.Delay(progressInterval, linkedCts.Token);
 
                 while (progressTask == await Task.WhenAny(openTask, progressTask))
                 {
-                    progress?.Report(null);
-                    progressTask = Task.Delay(progressTimeout);
+                    onProgress?.Report(null);
+                    progressTask = Task.Delay(progressInterval);
                 }
 
                 await openTask;
-
-                _serialPort.DataReceived += OnDataReceived;
-                _serialPort.ErrorReceived += OnErrorReceived;
             }
             catch (CanceledAwaitException ex)
             {
                 Debug.Assert(ex.Token == linkedCts.Token);
                 if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
-                else if (_ctsCancelOpen.IsCancellationRequested)
+                else if (_ctsOpen.IsCancellationRequested)
                     throw;
             }
             finally
             {
-                _ctsCancelOpen.Dispose();
-            }
-        }
-
-        private void OnDataReceived(object sender, SerialDataReceivedEventArgs ea)
-        {
-            EventAggregator.Instance.Publish(new SerialDataReceivedEvent(_serialPort.ReadExisting()));
-        }
-
-        private void OnErrorReceived(object sender, SerialErrorReceivedEventArgs ea)
-        {
-            EventAggregator.Instance.Publish(new SerialErrorReceivedEvent($"{ea.EventType}"));
-        }
-
-        public bool TryClose()
-        {
-            if (TryCancelOpen() == false)
-            {
-                if (_serialPort.IsOpen)
+                lock (_openLock)
                 {
-                    _serialPort.DataReceived -= OnDataReceived;
-                    _serialPort.ErrorReceived -= OnErrorReceived;
-                    _serialPort.Close();
-                    return true;
+                    _ctsOpen.Dispose();
+                    _tcsOpen.TrySetResult();
                 }
             }
-            return false;
         }
 
-        private bool TryCancelOpen()
+        public async Task Read(Action<byte[]> onDataReceived)
         {
+            lock (_readingLock)
+            {
+                _ctsReading = new CancellationTokenSource();
+                _tcsReading = new TaskCompletionSource();
+            }
+
+            int maxSize = 32;
+            var buffer = new byte[maxSize];
+
             try
             {
-                _ctsCancelOpen.Cancel();
-                return true;
+                while (true)
+                {
+                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, maxSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
+                    onDataReceived?.Invoke(buffer.SubArray(0, size));
+                }
             }
-            catch (ObjectDisposedException)
+            finally
+            {
+                lock (_readingLock)
+                {
+                    _ctsReading.Dispose();
+                    _tcsReading.TrySetResult();
+                }
+            }
+
+        }
+
+        public async Task<bool> TryClose()
+        {
+            if (await TryCancelOpen())
             {
                 return false;
             }
+
+            if(_serialPort.IsOpen)
+            {
+                await TryCancelReading();
+                _serialPort.Close();
+                return true;
+            }
+
+            return false;
         }
 
-        public async Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent)
+        private async Task<bool> TryCancelOpen()
+        {
+            lock (_openLock)
+            {
+                if (_tcsOpen.Task.IsCompleted)
+                {
+                    return false;
+                }
+                else
+                {
+                    _ctsOpen.Cancel();
+                }
+            }
+            await _tcsOpen.Task;
+            return true;
+        }
+
+        private async Task<bool> TryCancelReading()
+        {
+            lock (_readingLock)
+            {
+                if (_tcsReading.Task.IsCompleted)
+                {
+                    return false;
+                }
+                else
+                {
+                    _ctsReading.Cancel();
+                }
+            }
+            await _tcsReading.Task;
+            return true;
+        }
+
+        public async Task WriteFile(string filePath, CancellationToken token, IProgress<int> onProgressInPercent)
         {
             var lines = await File.ReadAllLinesAsync(filePath, token);
             int counter = 0;
@@ -111,22 +174,20 @@ namespace ProfiConfig.Provider
                 counter++;
                 if (100 * counter / lines.Length >= nextProgessReportThreshold)
                 {
-                    progressInPercent?.Report(nextProgessReportThreshold);
+                    onProgressInPercent?.Report(nextProgessReportThreshold);
                     nextProgessReportThreshold += 10;
                 }
             }
         }
 
-        public async Task WriteCharacter(char command, CancellationToken token)
+        public async Task WriteCharacter(char character, CancellationToken token)
         {
-            await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(command + "\r\n"), 0, 3)).CancelAwait(token);
+            await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(character + "\r\n"), 0, 3)).CancelAwait(token);
         }
 
         public async Task WriteLine(string line, CancellationToken token)
         {
-            await Task.Run(() => _serialPort.Write(
-                Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).CancelAwait(token);
+            await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).CancelAwait(token);
         }
     }
 }
