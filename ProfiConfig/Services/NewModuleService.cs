@@ -71,7 +71,7 @@ namespace ProfiConfig.Services
                 await Task.Delay(500);
                 await _tps1BootLoaderService.StartDownloadedProgram(100, _cts.Token);
 
-                Debug.WriteLine("Waiting to renter bootloader.");
+                Debug.WriteLine("Waiting to reenter bootloader.");
                 await _tps1SerialParser.WaitTps1EnteredBootloader(15000, _cts.Token);
 
                 if (mode == Mode.EraseFlash)
