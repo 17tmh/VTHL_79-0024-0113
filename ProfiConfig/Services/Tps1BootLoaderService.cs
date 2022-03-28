@@ -139,7 +139,7 @@ namespace ProfiConfig.Services
 
             try
             {
-                await _serialProvider.WriteCharacter(command, linkedCts.Token);
+                await _serialProvider.WriteLine(command.ToString(), linkedCts.Token);
             }
             catch (Exception)
             {

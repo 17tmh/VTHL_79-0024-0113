@@ -11,7 +11,6 @@ namespace ProfiConfig.Provider
         Task<bool> TryClose();
         Task Read(Action<byte[]> onDataReceived);
         Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);
-        Task WriteCharacter(char command, CancellationToken token);
         Task WriteLine(string line, CancellationToken token);
     }
 }

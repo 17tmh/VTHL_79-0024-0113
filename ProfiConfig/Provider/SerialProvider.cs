@@ -180,11 +180,6 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task WriteCharacter(char character, CancellationToken token)
-        {
-            await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(character + "\r\n"), 0, 3)).CancelAwait(token);
-        }
-
         public async Task WriteLine(string line, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).CancelAwait(token);
