@@ -19,7 +19,7 @@ namespace ProfiConfig.Services
 
         public Tps1ConfigService()
         {
-            _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
+            _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorDestinationIp);
             _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
         }
 
@@ -41,6 +41,31 @@ namespace ProfiConfig.Services
 
         public async Task SendConfigAsync(int timeout, CancellationToken token)
         {
+            ProcessStartInfo info = SetUpProcess();
+
+            using var timeoutCts = new CancellationTokenSource(timeout);
+            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token);
+
+            try
+            {
+                using Process process = Process.Start(info);
+                await process.WaitForExitAsync(linkedCts.Token);
+                if (process.ExitCode != 0)
+                    throw new FsProgExeException(process.ExitCode, $"FsProg ended with error: {process.ExitCode}");
+            }
+            catch (Exception)
+            {
+                if (token.IsCancellationRequested)
+                    throw new OperationCanceledException("Send configuration cancelled!");
+                else if (timeoutCts.IsCancellationRequested)
+                    throw new TimeoutException("Send configuration timeout!");
+                else
+                    throw;
+            }
+        }
+
+        private ProcessStartInfo SetUpProcess()
+        {
             MacAddress macEthernet = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress;
             MacAddress macPort1 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(1);
             MacAddress macPort2 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(2);
@@ -54,24 +79,7 @@ namespace ProfiConfig.Services
             info.ArgumentList.Add(macPort2.ToStringNoSeperator());
             info.ArgumentList.Add(macEthernet.ToStringNoSeperator());
             info.ArgumentList.Add(ProfiConfigSettings.CurrentSettings.NextFreeSerialNumber.ToString());
-
-            using var timeoutCts = new CancellationTokenSource(timeout);
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token);
-
-            try
-            {
-                using Process process = Process.Start(info);
-                await process.WaitForExitAsync(linkedCts.Token);
-                if (process.ExitCode != 0)
-                    throw new FsProgExeException(process.ExitCode);
-            }
-            catch (Exception ex)
-            {
-                if (ex is OperationCanceledException && timeoutCts.IsCancellationRequested)
-                    throw new TimeoutException();
-                else
-                    throw;
-            }
+            return info;
         }
 
         public async Task<bool> CanPingTps1Async(CancellationToken token)

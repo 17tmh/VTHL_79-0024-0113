@@ -18,7 +18,6 @@ namespace ProfiConfig.Commands
             _serialProvider = serialProvider;
             _newModuleService = newModuleService;
 
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = false);
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
         }
 
@@ -26,11 +25,7 @@ namespace ProfiConfig.Commands
         {
             Debug.Assert(IsEnabled);
 
-            if (await _newModuleService.TryCancelRun())
-            {
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Canceled New Module Run! {MiscUtils.GetThreadId()}"));
-            }
-
+            _ = await _newModuleService.TryCancelRun();
             if (await _serialProvider.TryClose())
             {
                 IsEnabled = false;

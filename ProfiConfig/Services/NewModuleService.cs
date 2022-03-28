@@ -60,8 +60,6 @@ namespace ProfiConfig.Services
             return true;
         }
 
-
-
         public async Task Run()
         {
             lock(_runLock)
@@ -73,51 +71,23 @@ namespace ProfiConfig.Services
             try
             {
                 Mode mode = new ModeView().GetMode();
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
+
                 await Launch(_ctsRun.Token);
-
-                Debug.WriteLine("Erase Flash");
-                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _ctsRun.Token);
-                await Task.Delay(500);
-                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, _ctsRun.Token, null);
-                await Task.Delay(500);
-                await _tps1BootLoaderService.StartDownloadedProgram(100, _ctsRun.Token);
-
-                Debug.WriteLine("Waiting to reenter bootloader.");
-                await _tps1SerialParser.WaitTps1EnteredBootloader(15000, _ctsRun.Token);
-
+                await EraseFlash(_ctsRun.Token);
+                
                 if (mode == Mode.EraseFlash)
                     return;
 
-                Debug.WriteLine("Starter");
-                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _ctsRun.Token);
-                await Task.Delay(500);
-                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, _ctsRun.Token, null);
-                await Task.Delay(500);
-                await _tps1BootLoaderService.StartDownloadedProgram(100, _ctsRun.Token);
-
-                Debug.WriteLine("Waiting for expecting config.");
-                await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, _ctsRun.Token);
-
-                Debug.WriteLine("Send config now!");
+                await Starter(_ctsRun.Token);
 
                 if (await _tps1ConfigService.CanPingTps1Async(_ctsRun.Token))
-                {
-                    Debug.WriteLine("Can ping Tps1!");
-                }
+                    EventAggregator.Instance.Publish(new LogInfoEvent("Can ping Tps1! Sending configuration now."));
                 else
-                {
-                    throw new Tps1UnreachableException();
-                }
-                   
+                    throw new Tps1UnreachableException("Cannot ping Tps1!");
 
-            }
-            catch (Tps1WaitInterruptedException ex)
-            {
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.State}"));
-            }
-            catch (CanceledAwaitException ex)
-            {
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Exception in state {ex.GetType()}"));
+                //_tps1ConfigService
+                //_tps1UpdaterService
             }
             finally
             {
@@ -130,27 +100,51 @@ namespace ProfiConfig.Services
 
         }
 
+        private async Task Starter(CancellationToken token)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"Starter\"."));
+            await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
+            await Task.Delay(500);
+            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, token, null);
+            await Task.Delay(500);
+            await _tps1BootLoaderService.StartDownloadedProgram(100, token);
+            EventAggregator.Instance.Publish(new LogInfoEvent("Waiting until Tps1 is ready for configuration."));
+            await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, token);
+        }
+
+        private async Task EraseFlash(CancellationToken token)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"EraseFlash\"."));
+            await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
+            await Task.Delay(500);
+            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, token, null);
+            await Task.Delay(500);
+            await _tps1BootLoaderService.StartDownloadedProgram(100, token);
+            EventAggregator.Instance.Publish(new LogInfoEvent("Waiting to reenter bootloader."));
+            await _tps1SerialParser.WaitTps1EnteredBootloader(15000, token);
+        }
+
         private async Task Launch(CancellationToken token)
         {
             var launcher = new LauncherView();
             var forceStart = launcher.StartByForce();
             var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(-1, token);
 
-            var firstFinished = await Task.WhenAny(forceStart, automatic);
-            if(firstFinished == automatic)
+            if(automatic == await Task.WhenAny(forceStart, automatic))
             {
                 launcher.Abort();
                 bool forceStartResult = await forceStart;
                 bool automaticResult = await automatic;
+
                 Debug.Assert(forceStartResult == false);
                 Debug.Assert(automaticResult == true);
-                
             }
             else
             {
                 _tps1SerialParser.StopWaitTps1EnteredBootloader();
                 bool forceStartResult = await forceStart;
                 bool automaticResult = await automatic;
+
                 Debug.Assert(forceStartResult == true);
                 Debug.Assert(automaticResult == false);
             }

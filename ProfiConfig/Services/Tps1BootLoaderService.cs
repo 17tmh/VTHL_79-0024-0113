@@ -51,6 +51,8 @@ namespace ProfiConfig.Services
 
         public async Task DownloadFile(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
         {
+            int progressTimeout = 2000;
+
             using var timeoutCts = new CancellationTokenSource(timeout);
             using var noProgressCts = new CancellationTokenSource();
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, timeoutCts.Token, noProgressCts.Token);
@@ -58,25 +60,24 @@ namespace ProfiConfig.Services
             try
             {
                 var download = _serialProvider.WriteFile(GetPath(file), linkedCts.Token, progressInPercent);
-                var progress = _tps1SerialParser.WaitTps1DownloadProgresses(2000, CancellationToken.None);
+                var progress = _tps1SerialParser.WaitTps1DownloadProgresses(progressTimeout, CancellationToken.None);
 
                 for (int i = 1; i <= 5; i++)
                 {
-                    var firstFinished = await Task.WhenAny(download, progress);
-                    if (firstFinished is Task<bool> task)
+                    Task firstFinished = await Task.WhenAny(download, progress);
+                    if(firstFinished == progress)
                     {
-                        Debug.Assert(task == progress);
                         try
                         {
                             bool progressResult = await progress;
                             Debug.Assert(progressResult == true);
                             Debug.WriteLine($"Download progress detected! {i}");
-                            progress = _tps1SerialParser.WaitTps1DownloadProgresses(2000, CancellationToken.None);
+                            progress = _tps1SerialParser.WaitTps1DownloadProgresses(progressTimeout, CancellationToken.None);
                         }
-                        catch (Tps1TimeoutException ex)
+                        catch (TimeoutException)
                         {
-                            Debug.Assert(ex is Tps1TimeoutException);
                             noProgressCts.Cancel();
+                            progress = _tps1SerialParser.WaitTps1DownloadProgresses(progressTimeout, CancellationToken.None);
                         }
                     }
                     else
@@ -90,12 +91,14 @@ namespace ProfiConfig.Services
                 }
                 await download;
             }
-            catch (Exception)
+            catch (CanceledAwaitException)
             {
-                if (noProgressCts.IsCancellationRequested)
-                    throw new NoProgressDetectedException();
+                if(token.IsCancellationRequested)
+                    throw new OperationCanceledException("Download file cancelled!");
                 else if (timeoutCts.IsCancellationRequested)
-                    throw new TimeoutException();
+                    throw new TimeoutException("Download file timeout!");
+                else if (noProgressCts.IsCancellationRequested)
+                    throw new NoProgressDetectedException("No download progress detected!");
                 else
                     throw;
             }
@@ -143,8 +146,10 @@ namespace ProfiConfig.Services
             }
             catch (Exception)
             {
-                if (timeoutCts.IsCancellationRequested)
-                    throw new TimeoutException();
+                if (token.IsCancellationRequested)
+                    throw new OperationCanceledException("Write command cancelled!");
+                else if (timeoutCts.IsCancellationRequested)
+                    throw new TimeoutException("Write command timeout!");
                 else
                     throw;
             }

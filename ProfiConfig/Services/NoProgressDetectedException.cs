@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 namespace ProfiConfig.Services
 {
     [Serializable]
-    internal class NoProgressDetectedException : Exception
+    internal class NoProgressDetectedException : ApplicationException
     {
         public NoProgressDetectedException()
         {

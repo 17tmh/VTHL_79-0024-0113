@@ -2,6 +2,8 @@
 using System.Diagnostics;
 using ProfiConfig.Events;
 using ProfiConfig.Services;
+using System.Linq;
+using ProfiConfig.Utils;
 
 namespace ProfiConfig.Commands
 {
@@ -24,19 +26,47 @@ namespace ProfiConfig.Commands
             try
             {
                 IsEnabled = false;
-                EventAggregator.Instance.Publish(new LogInfoEvent("New module: Start."));
+                EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
-                EventAggregator.Instance.Publish(new LogInfoEvent("New module: Finished."));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw;
+                if (!IsExpectedException(ex))
+                    throw;
+
+                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex)));
             }
             finally
             {
                 IsEnabled = true;
+                EventAggregator.Instance.Publish(new LogInfoEvent("### New module: Finished. ###"));
             }
             
+        }
+
+        private string GetExceptionMessage(Exception ex)
+        {
+            switch (ex)
+            {
+                case OperationCanceledException:
+                    return ex.Message;
+                case TimeoutException:
+                    return ex.Message;
+                case NoProgressDetectedException:
+                    return ex.Message;
+                case Tps1UnreachableException:
+                    return ex.Message;
+                default:
+                    throw new UnreachableCodeException();
+            }
+        }
+
+        private bool IsExpectedException(Exception ex)
+        {
+            return ex is OperationCanceledException ||
+                   ex is TimeoutException ||
+                   ex is NoProgressDetectedException ||
+                   ex is Tps1UnreachableException;
         }
 
     }

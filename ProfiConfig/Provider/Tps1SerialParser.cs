@@ -6,19 +6,19 @@ using System.Threading.Tasks;
 using System.Threading;
 
 namespace ProfiConfig.Provider
-{
-    public enum Tps1WaitState
-    {
-        EnterBootloader,
-        DownloadProgress,
-        ExpectConfiguration,
-        ExpectUpdaterImage,
-        ExpectTargetImage,
-        SuccessfulConfiguration,
-    }
-
+{ 
     public class Tps1SerialParser : ITps1SerialParser
     {
+        private enum Tps1WaitState
+        {
+            EnterBootloader,
+            DownloadProgress,
+            ExpectConfiguration,
+            ExpectUpdaterImage,
+            ExpectTargetImage,
+            SuccessfulConfiguration,
+        }
+
         private const int BufferSize = 20;
         private const string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private const string _whenDownloadProgresses = "....................";
@@ -118,8 +118,8 @@ namespace ProfiConfig.Provider
         {
             TaskCompletionSource<bool> tcs = NewTcs(state);
 
-            Action onTimeout = () => tcs.TrySetException(new Tps1TimeoutException(state));
-            Action onToken = () => tcs.TrySetException(new Tps1WaitInterruptedException(state));
+            Action onTimeout = () => tcs.TrySetException(new TimeoutException());
+            Action onToken = () => tcs.TrySetException(new OperationCanceledException());
 
             var ctsTimeout = new CancellationTokenSource();
             using var regTimeout = ctsTimeout.Token.Register(onTimeout);
