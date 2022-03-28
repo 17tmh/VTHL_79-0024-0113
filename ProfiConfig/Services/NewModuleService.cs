@@ -86,8 +86,15 @@ namespace ProfiConfig.Services
                 else
                     throw new Tps1UnreachableException("Cannot ping Tps1!");
 
-                //_tps1ConfigService
-                //_tps1UpdaterService
+                await _tps1ConfigService.SendConfigAsync(10000, _ctsRun.Token);
+
+                await _tps1SerialParser.WaitTps1ExpectsUpdaterImage(20000, _ctsRun.Token);
+                await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Updater, _ctsRun.Token);
+
+                await _tps1SerialParser.WaitTps1ExpectsTargetImage(20000, _ctsRun.Token);
+                await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Target, _ctsRun.Token);
+
+                await _tps1SerialParser.WaitTps1SuccessfulConfiguration(20000, _ctsRun.Token);
             }
             finally
             {
