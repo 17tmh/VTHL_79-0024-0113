@@ -158,7 +158,7 @@ namespace ProfiConfig.Provider
                     _tcsSuccessfulConfiguration = tcs;
                     break;
                 default:
-                    throw new ReachedUnreachableCodeException();
+                    throw new UnreachableCodeException();
             }
 
             return tcs;

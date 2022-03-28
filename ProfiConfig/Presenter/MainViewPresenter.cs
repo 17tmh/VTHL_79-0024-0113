@@ -89,7 +89,7 @@ namespace ProfiConfig.Presenter
                     case SessionDialogResult.Quit:
                         throw new Exception("Quit!");
                     default:
-                        throw new ReachedUnreachableCodeException();
+                        throw new UnreachableCodeException();
                 }
 
                 _tps1BootLoaderService.ValidateFiles();

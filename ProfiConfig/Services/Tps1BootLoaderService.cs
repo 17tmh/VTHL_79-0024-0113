@@ -110,7 +110,7 @@ namespace ProfiConfig.Services
                 case Tps1BootLoaderFile.Starter:
                     return _tps1StarterFilePath;
                 default:
-                    throw new ReachedUnreachableCodeException();
+                    throw new UnreachableCodeException();
             }
         }
 

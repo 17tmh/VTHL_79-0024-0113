@@ -86,7 +86,7 @@ namespace ProfiConfig.Services
                 case Tps1UpdaterSelector.Target:
                     return _controlFileContentTarget;
                 default:
-                    throw new ReachedUnreachableCodeException();
+                    throw new UnreachableCodeException();
             }
         }
     }

@@ -27,8 +27,7 @@ namespace ProfiConfig.Provider
 
         public SerialProvider()
         {
-            Debug.Assert(_serialPort.IsOpen == false);
-
+            Debug.Assert(!_serialPort.IsOpen);
             _ctsOpen.Dispose();
             _tcsOpen.TrySetResult();
             _ctsReading.Dispose();
@@ -37,7 +36,8 @@ namespace ProfiConfig.Provider
 
         public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
         {
-            Debug.Assert(_serialPort.IsOpen == false);
+            if (_serialPort.IsOpen)
+                throw new InvalidOperationException("Calling open() is not possible if the SerialProvider object already has an open port.");
 
             lock (_openLock)
             {
@@ -121,7 +121,7 @@ namespace ProfiConfig.Provider
 
             if(_serialPort.IsOpen)
             {
-                await TryCancelReading();
+                _ = await TryCancelReading();
                 _serialPort.Close();
                 return true;
             }
