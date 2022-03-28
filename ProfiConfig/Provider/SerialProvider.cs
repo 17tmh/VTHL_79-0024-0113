@@ -82,7 +82,7 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task Read(Action<byte[]> onDataReceived)
+        public async Task Read(Action<byte[]> onDataReceived, Action onReadCancellation)
         {
             lock (_readingLock)
             {
@@ -101,6 +101,14 @@ namespace ProfiConfig.Provider
                     onDataReceived?.Invoke(buffer.SubArray(0, size));
                 }
             }
+            catch(Exception ex)
+            {
+                if (!IsExpectedReadException(ex))
+                    throw;
+
+                onReadCancellation?.Invoke();
+                PrintDebugInfo(ex);
+            }
             finally
             {
                 lock (_readingLock)
@@ -109,7 +117,26 @@ namespace ProfiConfig.Provider
                     _tcsReading.TrySetResult();
                 }
             }
+        }
 
+        private void PrintDebugInfo(Exception ex)
+        {
+            switch (ex)
+            {
+                case TaskCanceledException:
+                    Debug.WriteLine("TaskCanceledException from ReadAsync().");
+                    break;
+                case CanceledAwaitException:
+                    Debug.WriteLine("CanceledAwaitException from CancelAwait().");
+                    break;
+                default:
+                    throw new UnreachableCodeException();
+            }
+        }
+
+        private bool IsExpectedReadException(Exception ex)
+        {
+            return ex is TaskCanceledException || ex is CanceledAwaitException;
         }
 
         public async Task<bool> TryClose()

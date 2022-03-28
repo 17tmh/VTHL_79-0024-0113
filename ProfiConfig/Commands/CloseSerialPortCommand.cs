@@ -26,9 +26,9 @@ namespace ProfiConfig.Commands
         {
             Debug.Assert(IsEnabled);
 
-            if (await _newModuleService.TryCancel())
+            if (await _newModuleService.TryCancelRun())
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Canceled _newModuleService! {MiscUtils.GetThreadId()}"));
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Canceled New Module Run! {MiscUtils.GetThreadId()}"));
             }
 
             if (await _serialProvider.TryClose())

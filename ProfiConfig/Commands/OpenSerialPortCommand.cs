@@ -17,9 +17,7 @@ namespace ProfiConfig.Commands
         public OpenSerialPortCommand(ISerialProvider serialProvider)
         {
             _serialProvider = serialProvider;
-
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = true);
         }
 
         public override async void Execute(object argument)
@@ -37,12 +35,16 @@ namespace ProfiConfig.Commands
 
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
                 await _serialProvider.Open(port, baudrate, 1000, 300, onProgress);
-                await _serialProvider.Open(port, baudrate, 1000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
-                await _serialProvider.Read(onDataReceived);
+
+                var onReadCancellation = new Action(() => EventAggregator.Instance.Publish(new LogInfoEvent("Reading stopped...")));
+                await _serialProvider.Read(onDataReceived, onReadCancellation);
             }
             catch (Exception ex)
             {
+                if (!IsExpectedException(ex))
+                    throw;
+
                 EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex, port)));
             }
             finally
@@ -51,20 +53,28 @@ namespace ProfiConfig.Commands
             }
         }
 
+        private bool IsExpectedException(Exception ex)
+        {
+            return ex is TimeoutException ||
+                   ex is CanceledAwaitException ||
+                   ex is UnauthorizedAccessException ||
+                   ex is IOException;
+        }
+
         private static string GetExceptionMessage(Exception ex, string port)
         {
             switch (ex)
             {
+                case TimeoutException:
+                    return ex.Message;
+                case CanceledAwaitException:
+                    return $"The attempt to open the port {port} was cancelled.";
                 case UnauthorizedAccessException:
-                    return $"The port {port} is already opened by another application.";
+                    return $"Could not open port {port}. It is is opened by another application.";
                 case IOException:
                     return $"IOException. Something is wrong with the selected serial port {port}.";
-                case TaskCanceledException:
-                    return "Serial operation was canceled. (TaskCanceledException)";
-                case CanceledAwaitException:
-                    return "Serial operation was canceled. (CanceledAwaitException)";
                 default:
-                    return ex.Message; ;
+                    throw new UnreachableCodeException();
             }   
         }
     }

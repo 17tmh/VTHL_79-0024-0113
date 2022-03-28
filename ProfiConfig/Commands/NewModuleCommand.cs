@@ -25,7 +25,7 @@ namespace ProfiConfig.Commands
             {
                 IsEnabled = false;
                 EventAggregator.Instance.Publish(new LogInfoEvent("New module: Start."));
-                await _newModuleService.Start();
+                await _newModuleService.Run();
                 EventAggregator.Instance.Publish(new LogInfoEvent("New module: Finished."));
             }
             catch (Exception)

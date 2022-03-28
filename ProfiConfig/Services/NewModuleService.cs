@@ -23,8 +23,9 @@ namespace ProfiConfig.Services
         private readonly ITps1UpdaterService _tps1UpdaterService;
         private readonly IReportingService _reportingService;
 
-        private CancellationTokenSource _cts = new CancellationTokenSource();
-        private TaskCompletionSource<bool> _tcs = new TaskCompletionSource<bool>();
+        private object _runLock = new object();
+        private CancellationTokenSource _ctsRun = new CancellationTokenSource();
+        private TaskCompletionSource _tcsRun = new TaskCompletionSource();
 
         public NewModuleService(ITps1SerialParser tps1SerialParser,
                                 ITps1BootLoaderService tps1BootLoaderService,
@@ -38,58 +39,68 @@ namespace ProfiConfig.Services
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
 
-            _cts.Dispose();
+            _ctsRun.Dispose();
+            _tcsRun.TrySetResult();
         }
 
-        public async Task<bool> TryCancel()
+        public async Task<bool> TryCancelRun()
         {
-            try
+            lock(_runLock)
             {
-                _tcs = new TaskCompletionSource<bool>();
-                _cts.Cancel();
-                return await _tcs.Task;
+                if(_tcsRun.Task.IsCompleted)
+                {
+                    return false;
+                }
+                else
+                {
+                    _ctsRun.Cancel();
+                }
             }
-            catch (ObjectDisposedException)
-            {
-                return false;
-            }
+            await _tcsRun.Task;
+            return true;
         }
 
-        public async Task Start()
+
+
+        public async Task Run()
         {
+            lock(_runLock)
+            {
+                _ctsRun = new CancellationTokenSource();
+                _tcsRun = new TaskCompletionSource();
+            }
+
             try
             {
-                _cts = new CancellationTokenSource();
-
                 Mode mode = new ModeView().GetMode();
-                await Launch(_cts.Token);
+                await Launch(_ctsRun.Token);
 
                 Debug.WriteLine("Erase Flash");
-                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _cts.Token);
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _ctsRun.Token);
                 await Task.Delay(500);
-                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, _cts.Token, null);
+                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, _ctsRun.Token, null);
                 await Task.Delay(500);
-                await _tps1BootLoaderService.StartDownloadedProgram(100, _cts.Token);
+                await _tps1BootLoaderService.StartDownloadedProgram(100, _ctsRun.Token);
 
                 Debug.WriteLine("Waiting to reenter bootloader.");
-                await _tps1SerialParser.WaitTps1EnteredBootloader(15000, _cts.Token);
+                await _tps1SerialParser.WaitTps1EnteredBootloader(15000, _ctsRun.Token);
 
                 if (mode == Mode.EraseFlash)
                     return;
 
                 Debug.WriteLine("Starter");
-                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _cts.Token);
+                await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, _ctsRun.Token);
                 await Task.Delay(500);
-                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, _cts.Token, null);
+                await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, _ctsRun.Token, null);
                 await Task.Delay(500);
-                await _tps1BootLoaderService.StartDownloadedProgram(100, _cts.Token);
+                await _tps1BootLoaderService.StartDownloadedProgram(100, _ctsRun.Token);
 
                 Debug.WriteLine("Waiting for expecting config.");
-                await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, _cts.Token);
+                await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, _ctsRun.Token);
 
                 Debug.WriteLine("Send config now!");
 
-                if (await _tps1ConfigService.CanPingTps1Async(_cts.Token))
+                if (await _tps1ConfigService.CanPingTps1Async(_ctsRun.Token))
                 {
                     Debug.WriteLine("Can ping Tps1!");
                 }
@@ -110,8 +121,11 @@ namespace ProfiConfig.Services
             }
             finally
             {
-                _cts.Dispose();
-                _tcs.TrySetResult(true);
+                lock(_runLock)
+                {
+                    _ctsRun.Dispose();
+                    _tcsRun.TrySetResult();
+                }
             }
 
         }

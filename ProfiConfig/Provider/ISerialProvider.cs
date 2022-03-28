@@ -9,7 +9,7 @@ namespace ProfiConfig.Provider
     {
         Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress);
         Task<bool> TryClose();
-        Task Read(Action<byte[]> onDataReceived);
+        Task Read(Action<byte[]> onDataReceived, Action onReadCancellation);
         Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);
         Task WriteLine(string line, CancellationToken token);
     }
