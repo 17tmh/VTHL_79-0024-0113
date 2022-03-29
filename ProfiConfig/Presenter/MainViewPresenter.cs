@@ -81,7 +81,7 @@ namespace ProfiConfig.Presenter
                 switch (_sessionService.GetSessionInformation())
                 {
                     case SessionDialogResult.Valid:
-                        _reportingService.SetOrderId(_sessionService.OrderId);
+                        _reportingService.SetCurrentOrderId(_sessionService.OrderId);
                         ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
                         break;
                     case SessionDialogResult.Invalid:
@@ -91,6 +91,9 @@ namespace ProfiConfig.Presenter
                     default:
                         throw new UnreachableCodeException();
                 }
+                
+                _messageBoxDisplayService.ShowInformation($"Exists = {_reportingService.MustCreateNewOrderReport()}");
+
 
                 _tps1BootLoaderService.ValidateFiles();
                 _tps1ConfigService.ConsumeSelectedDevice();

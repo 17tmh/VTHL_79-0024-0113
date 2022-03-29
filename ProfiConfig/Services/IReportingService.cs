@@ -2,6 +2,7 @@
 {
     public interface IReportingService
     {
-        public void SetOrderId(int orderId);
+        public void SetCurrentOrderId(int orderId);
+        public bool MustCreateNewOrderReport();
     }
 }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
-    public class OrderReport
+    public class OrderReport : IEquatable<OrderReport>
     {
         private static readonly JsonSerializerOptions _jsonOptions;
 
@@ -40,6 +40,16 @@ namespace ProfiConfig.Model
             Modules = modules;
         }
 
+        public OrderReport(DateTimeOffset timestampCreated,
+                   DateTimeOffset timestampLastModified,
+                   ManufacturerInfo manufacturer,
+                   int orderId)
+            : this(timestampCreated,
+                   timestampLastModified,
+                   manufacturer,
+                   orderId,
+                   new List<ModuleReport>()) { }
+
         public void AddReport(ModuleReport newReport)
         {
             TimestampLastModified = newReport.TimestampInit;
@@ -56,5 +66,19 @@ namespace ProfiConfig.Model
         {
             return JsonSerializer.Deserialize<OrderReport>(json, _jsonOptions);
         }
+
+        public override bool Equals(object obj) => Equals(obj as OrderReport);
+
+        public bool Equals(OrderReport other)
+        {
+            if (other is null)
+                return false;
+
+            return this.ToString() == other.ToString();
+        }
+
+        public override string ToString() => ToJson();
+        public override int GetHashCode() => ToString().GetHashCode();
+
     }
 }
