@@ -17,31 +17,12 @@ namespace ProfiConfig.Tests
         }
 
         [Test]
-        public void Should_not_be_parsable_1()
+        [TestCase("Manufacturer0001(m1)")]
+        [TestCase(" Manufacturer0001 (m1)")]
+        [TestCase("Manufacturer0001 (m1) ")]
+        public void asdf(string input)
         {
-            string input = "Manufacturer0001(m1)";
-            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
-        }
-
-        [Test]
-        public void Should_not_be_parsable_2()
-        {
-            string input = "Manufacturer0001(m1)";
-            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
-        }
-
-        [Test]
-        public void Should_not_be_parsable_3()
-        {
-            string input = " Manufacturer0001 (m1)";
-            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
-        }
-
-        [Test]
-        public void Should_not_be_parsable_4()
-        {
-            string input = "Manufacturer0001 (m1) ";
-            Assert.IsFalse(ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
+            Assert.That(!ManufacturerInfo.TryParse(input, out ManufacturerInfo result));
         }
     }
 }

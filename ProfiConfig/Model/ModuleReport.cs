@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace ProfiConfig.Model
 {
-    public class ModuleReport
+    public class ModuleReport : IEquatable<ModuleReport>
     {
         private static readonly JsonSerializerOptions _jsonOptions;
 
@@ -69,6 +69,22 @@ namespace ProfiConfig.Model
         {
             return JsonSerializer.Deserialize<ModuleReport>(json, _jsonOptions);
         }
+
+        public override string ToString() => ToJson();
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as ModuleReport);
+        }
+
+        public bool Equals(ModuleReport other)
+        {
+            if (other is null)
+                return false;
+
+            return this.ToString() == other.ToString();
+        }
+
+        public override int GetHashCode() => ToString().GetHashCode();
     }
 }
 

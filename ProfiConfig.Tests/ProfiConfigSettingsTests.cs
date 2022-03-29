@@ -40,31 +40,28 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_be_Json_serializable()
         {
-            Assert.DoesNotThrow(() => {
-                string json = _instance.ToJson();
-                Console.WriteLine(json);
-            });
+            string json = "";
+            Assert.That(() => json = _instance.ToJson(), Throws.Nothing);
+            Console.WriteLine(json);
         }
 
         [Test]
         public void Should_be_Json_deserializable_after_serialization()
         {
-            string json = _instance.ToJson();
-            ProfiConfigSettings another = ProfiConfigSettings.FromJson(json);
-            Assert.AreEqual(another.ToJson(), json);
+            Assert.That(ProfiConfigSettings.FromJson(_instance.ToJson()), Is.EqualTo(_instance));
         }
 
         [Test]
         public void Should_be_valid()
         {
-            Assert.DoesNotThrow(() => _instance.ValidateMacSerialRatio());
+            Assert.That(() => _instance.ValidateMacSerialRatio(), Throws.Nothing);
         }
 
         [Test]
         public void Should_be_valid_after_one_update()
         {
             _instance.Update(DateTimeOffset.Now);
-            Assert.DoesNotThrow(() => _instance.ValidateMacSerialRatio());
+            Assert.That(() => _instance.ValidateMacSerialRatio(), Throws.Nothing);
         }
 
         [Test]
@@ -74,7 +71,7 @@ namespace ProfiConfig.Tests
             {
                 _instance.Update(DateTimeOffset.Now);
             }
-            Assert.AreEqual(1, _instance.SerialLeft);
+            Assert.That(_instance.SerialLeft, Is.EqualTo(1));
         }
 
         [Test]
@@ -84,13 +81,13 @@ namespace ProfiConfig.Tests
             {
                 _instance.Update(DateTimeOffset.Now);
             }
-            Assert.AreEqual(0, _instance.SerialLeft);
+            Assert.That(_instance.SerialLeft, Is.EqualTo(0));
         }
 
         [Test]
         public void Should_contain_valid_manufacturer()
         {
-            Assert.IsTrue(ManufacturerInfo.IsValidManufacturer(_instance.Manufacturer));
+            Assert.That(ManufacturerInfo.IsValidManufacturer(_instance.Manufacturer));
         }
 
     }

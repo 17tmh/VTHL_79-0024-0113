@@ -5,7 +5,7 @@ using System.IO;
 
 namespace ProfiConfig.Model
 {
-    public class ProfiConfigSettings
+    public class ProfiConfigSettings : IEquatable<ProfiConfigSettings>
     {
         public static ProfiConfigSettings CurrentSettings { get; private set; }
 
@@ -124,5 +124,18 @@ namespace ProfiConfig.Model
                                                 $"Please contact VTHL.");
             }
         }
+
+        public override string ToString() => ToJson();
+        public override bool Equals(object obj) => Equals(obj as ProfiConfigSettings);
+
+        public bool Equals(ProfiConfigSettings other)
+        {
+            if (other is null)
+                return false;
+
+            return this.ToString() == other.ToString();
+        }
+
+        public override int GetHashCode() => ToString().GetHashCode();
     }
 }

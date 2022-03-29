@@ -37,18 +37,15 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_be_Json_serializable()
         {
-            Assert.DoesNotThrow(() => {
-                string json = _instance.ToJson();
-                Console.WriteLine(json);
-            });
+            string json = "";
+            Assert.That(() => json = _instance.ToJson(), Throws.Nothing);
+            Console.WriteLine(json);
         }
 
         [Test]
         public void Should_be_Json_deserializable_after_serialization()
         {
-            string json = _instance.ToJson();
-            ModuleReport another = ModuleReport.FromJson(json);
-            Assert.AreEqual(another.ToJson(), json);
+            Assert.That(ModuleReport.FromJson(_instance.ToJson()), Is.EqualTo(_instance));
         }
     }
 }

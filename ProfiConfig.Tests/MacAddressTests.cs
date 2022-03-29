@@ -23,19 +23,19 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_get_proper_ToString()
         {
-            Assert.AreEqual("12:34:56:78:9A:BC", _instance.ToString());
+            Assert.That(_instance.ToString, Is.EqualTo("12:34:56:78:9A:BC"));
         }
 
         [Test]
         public void Should_get_proper_ToStringNoSeperator()
         {
-            Assert.AreEqual("123456789ABC", _instance.ToStringNoSeperator());
+            Assert.That(_instance.ToStringNoSeperator, Is.EqualTo("123456789ABC"));
         }
 
         [Test]
         public void Should_get_proper_incremented()
         {
-            Assert.AreEqual(new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xBD), _instance.GetIncremented(1));
+            Assert.That(_instance.GetIncremented(1), Is.EqualTo(new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xBD)));
         }
 
     }
@@ -56,45 +56,44 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_not_be_equal()
         {
-            Assert.IsTrue(_instance1Max != _instance2Min);
-            Assert.IsFalse(_instance1Max == _instance2Min);
-            Assert.AreNotEqual(_instance1Max, _instance2Min);
+            Assert.That(_instance1Max != _instance2Min);
+            Assert.That(_instance1Max, Is.Not.EqualTo(_instance2Min));
         }
 
         [Test]
         public void Should_be_comparable01()
         {
-            Assert.IsTrue(_instance1Max > _instance2Min);
+            Assert.That(_instance1Max > _instance2Min);
         }
 
         [Test]
         public void Should_be_comparable02()
         {
-            Assert.IsTrue(_instance2Min < _instance1Max);
+            Assert.That(_instance2Min < _instance1Max);
         }
 
         [Test]
         public void Should_get_greater()
         {
-            Assert.IsTrue(_instance1Max > MacAddress.Min);
+            Assert.That(_instance1Max > MacAddress.Min);
         }
 
         [Test]
         public void Should_compute_NumberOfFreeMacAddresses()
         {
-            Assert.AreEqual(67 + 1, MacAddress.NumberOfFreeMacAddresses(_instance2Min, _instance1Max));
+            Assert.That(MacAddress.NumberOfFreeMacAddresses(_instance2Min, _instance1Max), Is.EqualTo(67 + 1));
         }
 
         [Test]
         public void Should_be_equal_after_increment()
         {
-            Assert.AreEqual(_instance1Max, _instance2Min.GetIncremented(67));
+            Assert.That(_instance2Min.GetIncremented(67), Is.EqualTo(_instance1Max));
         }
 
         [Test]
         public void Should_return_no_FreeMacAddress()
         {
-            Assert.AreEqual(0, MacAddress.NumberOfFreeMacAddresses(_instance1Max, _instance2Min));
+            Assert.That(MacAddress.NumberOfFreeMacAddresses(_instance1Max, _instance2Min), Is.EqualTo(0));
         }
     }
 
@@ -114,13 +113,13 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_be_equal()
         {
-            Assert.AreEqual(_instance1, _instance2);
+            Assert.That(_instance1, Is.EqualTo(_instance2));
         }
 
         [Test]
         public void Should_give_one_free_MacAddress()
         {
-            Assert.AreEqual(1, MacAddress.NumberOfFreeMacAddresses(_instance1, _instance2));
+            Assert.That(MacAddress.NumberOfFreeMacAddresses(_instance1, _instance2), Is.EqualTo(1));
         }
     }
 
@@ -131,90 +130,41 @@ namespace ProfiConfig.Tests
         public void Should_be_parsable01()
         {
             MacAddress.TryParse("FF:02:03:04:05:06", out MacAddress result);
-            Assert.AreEqual("FF:02:03:04:05:06", result.ToString());
+            Assert.That(result.ToString(), Is.EqualTo("FF:02:03:04:05:06"));
         }
 
         [Test]
         public void Should_be_parsable02()
         {
             MacAddress.TryParse("FF:02:03:FF:FF:FF", out MacAddress result);
-            Assert.AreEqual("FF:02:03:FF:FF:FF", result.ToString());
+            Assert.That(result.ToString(), Is.EqualTo("FF:02:03:FF:FF:FF"));
+
         }
 
         [Test]
         public void Should_not_accept_whitespace_when_parsing01()
         {
-            Assert.IsFalse(MacAddress.TryParse("FF:02:03:04:05:06 ", out MacAddress result));
+            Assert.That(MacAddress.TryParse("FF:02:03:04:05:06 ", out MacAddress result), Is.False);
         }
 
         [Test]
         public void Should_not_accept_whitespace_when_parsing02()
         {
-            Assert.IsFalse(MacAddress.TryParse(" FF:02:03:04:05:06", out MacAddress result));
+            Assert.That(MacAddress.TryParse(" FF:02:03:04:05:06", out MacAddress result), Is.False);
         }
 
         [Test]
         public void Should_not_accept_whitespace_when_parsing03()
         {
-            Assert.IsFalse(MacAddress.TryParse("FF:02:03 :04:05:06", out MacAddress result));
+            Assert.That(MacAddress.TryParse("FF:02:03 :04:05:06", out MacAddress result), Is.False);
         }
 
         [Test]
         public void Should_not_accept_different_seperator_when_parsing()
         {
-            Assert.IsFalse(MacAddress.TryParse("FF-02-03-04-05-06", out MacAddress result));
+            Assert.That(MacAddress.TryParse("FF-02-03-04-05-06", out MacAddress result), Is.False);
         }
 
     }
 
-
-
-    //[Test]
-    //public void MacIsGreaterThan01()
-    //{
-    //    MacAddress max = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x01, 0x00);
-    //    MacAddress min = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xFF);
-    //    Assert.IsTrue(max.IsGreaterThan(min));
-    //}
-
-    //[Test]
-    //public void MacIsGreaterThan02()
-    //{
-    //    MacAddress max = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x01, 0x00);
-    //    MacAddress min = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xFF);
-    //    Assert.IsFalse(min.IsGreaterThan(max));
-    //}
-
-    //[Test]
-    //public void NumberOfFreeMacAddresses01()
-    //{
-    //    MacAddress max = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x01, 0x00);
-    //    MacAddress min = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xFF);
-    //    Assert.AreEqual(2, MacAddress.NumberOfFreeMacAddresses(min, max));
-    //}
-
-    //[Test]
-    //public void NumberOfFreeMacAddresses02()
-    //{
-    //    MacAddress max = new MacAddress(0, 0, 0, 0, 0, 0xFF);
-    //    MacAddress min = new MacAddress(0, 0, 0, 0, 0, 0);
-    //    Assert.AreEqual(0x100, MacAddress.NumberOfFreeMacAddresses(min, max));
-    //}
-
-    //[Test]
-    //public void NumberOfFreeMacAddresses03()
-    //{
-    //    MacAddress max = new MacAddress(0, 0, 0, 0, 0, 0);
-    //    MacAddress min = new MacAddress(0, 0, 0, 0, 0, 0);
-    //    Assert.AreEqual(1, MacAddress.NumberOfFreeMacAddresses(min, max));
-    //}
-
-    //[Test]
-    //public void NumberOfFreeMacAddresses04()
-    //{
-    //    MacAddress max = new MacAddress(0, 0, 0, 0, 0, 0);
-    //    MacAddress min = new MacAddress(0, 0, 0, 0, 0, 1);
-    //    Assert.Throws<ArgumentException>(() => MacAddress.NumberOfFreeMacAddresses(min, max));
-    //}
-    //}
 }

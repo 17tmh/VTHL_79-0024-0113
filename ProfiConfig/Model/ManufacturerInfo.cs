@@ -20,6 +20,8 @@ namespace ProfiConfig.Model
         public string FullName { get; }
         public string VthlShortName { get; }
 
+        //public bool IsValidManufacturer => IsValidManufacturer(this);
+
         static ManufacturerInfo()
         {
             _regexPattern = new Regex(@"^(\w+) \((\w+)\)$");

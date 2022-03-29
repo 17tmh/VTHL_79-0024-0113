@@ -12,29 +12,19 @@ namespace ProfiConfig.Tests
     public class When_have_a_ProfinetVendorIdDeviceId_string
     {
         [Test]
-        public void Should_be_parsable01()
+        [TestCase("0x1234")]
+        [TestCase("0x0004")]
+        public void Should_be_parsable(string input)
         {
-            ProfinetId.TryParse("0x1234", out ProfinetId result);
-            Assert.AreEqual(0x1234, result.ToNumber());
+            Assert.That(ProfinetId.TryParse(input, out ProfinetId result), Is.True);
         }
 
         [Test]
-        public void Should_be_parsable02()
+        [TestCase("0x004")]
+        [TestCase("0004")]
+        public void Should_not_be_parsable(string input)
         {
-            ProfinetId.TryParse("0x0004", out ProfinetId result);
-            Assert.AreEqual(4, result.ToNumber());
-        }
-
-        [Test]
-        public void Should_not_be_parsable_if_less_than_four_digits()
-        {
-            Assert.IsFalse(ProfinetId.TryParse("0x004", out ProfinetId result));
-        }
-
-        [Test]
-        public void Should_not_be_parsable_if_hex_prefix_missing()
-        {
-            Assert.IsFalse(ProfinetId.TryParse("0004", out ProfinetId result));
+            Assert.That(ProfinetId.TryParse(input, out ProfinetId result), Is.False);
         }
     }
 }

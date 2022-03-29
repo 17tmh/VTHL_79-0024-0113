@@ -22,19 +22,19 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_have_proper_AsString()
         {
-            Assert.AreEqual("..........", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo(".........."));
         }
 
         [Test]
         public void Should_have_proper_InitByte()
         {
-            Assert.AreEqual('.', _instance.InitValue);
+            Assert.That(_instance.InitValue, Is.EqualTo('.'));
         }
 
         [Test]
         public void Should_have_proper_Size()
         {
-            Assert.AreEqual(10, _instance.Size);
+            Assert.That(_instance.Size, Is.EqualTo(10));
         }
     }
 
@@ -44,10 +44,7 @@ namespace ProfiConfig.Tests
         [Test]
         public void Should_throw_exception_in_ctor()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() =>
-            {
-                ICircularByteBuffer instance = new CircularByteBuffer(0, '.');
-            });
+            Assert.That(() => new CircularByteBuffer(0, '.'), Throws.TypeOf<ArgumentOutOfRangeException>());
         }
     }
 
@@ -66,7 +63,7 @@ namespace ProfiConfig.Tests
         public void Should_fill_the_buffer_01()
         {
             _instance.WriteString("123");
-            Assert.AreEqual(".......123", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo(".......123"));
         }
 
         [Test]
@@ -74,7 +71,7 @@ namespace ProfiConfig.Tests
         {
             _instance.WriteString("123");
             _instance.WriteString("456");
-            Assert.AreEqual("....123456", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo("....123456"));
         }
 
         [Test]
@@ -83,7 +80,7 @@ namespace ProfiConfig.Tests
             _instance.WriteString("123");
             _instance.WriteString("456");
             _instance.WriteString("abcd");
-            Assert.AreEqual("123456abcd", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo("123456abcd"));
         }
 
         [Test]
@@ -93,7 +90,7 @@ namespace ProfiConfig.Tests
             _instance.WriteString("456");
             _instance.WriteString("abcd");
             _instance.WriteString("abcdefghijklmnopqrstuvw");
-            Assert.AreEqual("nopqrstuvw", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo("nopqrstuvw"));
         }
 
         [Test]
@@ -104,7 +101,7 @@ namespace ProfiConfig.Tests
             _instance.WriteString("abcd");
             _instance.WriteString("abcdefghijklmnopqrstuvw");
             _instance.WriteString(string.Empty);
-            Assert.AreEqual("nopqrstuvw", _instance.ContentAsString);
+            Assert.That(_instance.ContentAsString, Is.EqualTo("nopqrstuvw"));
         }
     }
 
