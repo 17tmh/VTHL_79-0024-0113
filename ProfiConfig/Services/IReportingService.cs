@@ -12,5 +12,7 @@ namespace ProfiConfig.Services
         public void SetCurrentOrderId(int orderId);
         public void LoadCurrentOrderReport();
         public void GenerateCurrentModuleReport();
+        public void UpdateOrderReport();
+        public void WriteModuleReport();
     }
 }

@@ -18,20 +18,7 @@ namespace ProfiConfig.View
         public ToolsView()
         {
             InitializeComponent();
-            InitTestButtons();
             _serialPortComboBox.DropDown += (_, _) => FillWithAvailableSerialPorts();
-        }
-
-        private void InitTestButtons()
-        {
-#if RELEASE
-            _test01Button.Visible = false;
-            _test02Button.Visible = false;
-#endif
-#if DEBUG
-            _test01Button.Click += (_, _) => EventAggregator.Instance.Publish(new LogInfoEvent("Test01 publish sync"));
-            _test02Button.Click += async (_, _) => await Task.Run(() => EventAggregator.Instance.Publish(new LogInfoEvent("Test02 publish async")));
-#endif
         }
 
         private void FillWithAvailableSerialPorts()
@@ -46,6 +33,7 @@ namespace ProfiConfig.View
             WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
             WireButtonToCommand(_closeSerialButton, commands[typeof(CloseSerialPortCommand)], null);
             WireButtonToCommand(_newModuleButton, commands[typeof(NewModuleCommand)], null);
+            WireButtonToCommand(_saveLogsButton, commands[typeof(SaveLogsCommand)], null);
         }
 
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)

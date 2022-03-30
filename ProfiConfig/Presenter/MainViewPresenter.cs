@@ -47,7 +47,7 @@ namespace ProfiConfig.Presenter
         private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
         {
             EventAggregator.Instance.Publish(new ExitEvent());
-            _messageBoxDisplayService.ShowInformation("ProfiConfig shutting down.\r\n" +
+            _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
                                                       "Goodbye");
         }
 
@@ -70,11 +70,11 @@ namespace ProfiConfig.Presenter
                 _mainView.Enabled = false;
 
                 ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFilePath);
+                ProfiConfigSettings.CurrentSettings.ValidateManufacturer();
+                ProfiConfigSettings.CurrentSettings.ValidateMacSerialRatio();
 #if RELEASE
                 ProfiConfigSettings.CurrentSettings.ValidateFsprogExePath();
 #endif
-                ProfiConfigSettings.CurrentSettings.ValidateManufacturer();
-                ProfiConfigSettings.CurrentSettings.ValidateMacSerialRatio();
 
                 EvaluateSerialLeft(ProfiConfigSettings.CurrentSettings.SerialLeft);
 
@@ -120,7 +120,7 @@ namespace ProfiConfig.Presenter
             }
             else
             {
-                _messageBoxDisplayService.ShowInformation($"Found existing order report to continue with:\r\n\r\n" +
+                _messageBoxDisplayService.ShowInformation($"Found an existing order report to continue with:\r\n\r\n" +
                                                           $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
                                                           $"Created:\r\n{_reportingService.CurrentOrderReport.TimestampCreated.UtcDateTime} (UTC)\r\n" +
                                                           $"Last modified:\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.UtcDateTime} (UTC)");

@@ -33,8 +33,7 @@ namespace ProfiConfig.View
             this._newModuleButton = new System.Windows.Forms.Button();
             this._closeSerialButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
-            this._test01Button = new System.Windows.Forms.Button();
-            this._test02Button = new System.Windows.Forms.Button();
+            this._saveLogsButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // _serialPortComboBox
@@ -78,36 +77,21 @@ namespace ProfiConfig.View
             this._infoButton.Text = "Info";
             this._infoButton.UseVisualStyleBackColor = true;
             // 
-            // _test01Button
+            // _saveLogsButton
             // 
-            this._test01Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this._test01Button.BackColor = System.Drawing.SystemColors.ControlDark;
-            this._test01Button.Location = new System.Drawing.Point(554, 13);
-            this._test01Button.Name = "_test01Button";
-            this._test01Button.Size = new System.Drawing.Size(50, 23);
-            this._test01Button.TabIndex = 6;
-            this._test01Button.TabStop = false;
-            this._test01Button.Text = "Test01";
-            this._test01Button.UseVisualStyleBackColor = false;
-            // 
-            // _test02Button
-            // 
-            this._test02Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this._test02Button.BackColor = System.Drawing.SystemColors.ControlDark;
-            this._test02Button.Location = new System.Drawing.Point(498, 13);
-            this._test02Button.Name = "_test02Button";
-            this._test02Button.Size = new System.Drawing.Size(50, 23);
-            this._test02Button.TabIndex = 7;
-            this._test02Button.TabStop = false;
-            this._test02Button.Text = "Test02";
-            this._test02Button.UseVisualStyleBackColor = false;
+            this._saveLogsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this._saveLogsButton.Location = new System.Drawing.Point(610, 42);
+            this._saveLogsButton.Name = "_saveLogsButton";
+            this._saveLogsButton.Size = new System.Drawing.Size(120, 23);
+            this._saveLogsButton.TabIndex = 6;
+            this._saveLogsButton.Text = "Save Logs";
+            this._saveLogsButton.UseVisualStyleBackColor = true;
             // 
             // ToolsView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this._test02Button);
-            this.Controls.Add(this._test01Button);
+            this.Controls.Add(this._saveLogsButton);
             this.Controls.Add(this._infoButton);
             this.Controls.Add(this._closeSerialButton);
             this.Controls.Add(this._newModuleButton);
@@ -125,7 +109,6 @@ namespace ProfiConfig.View
         private System.Windows.Forms.Button _newModuleButton;
         private System.Windows.Forms.Button _closeSerialButton;
         private System.Windows.Forms.Button _infoButton;
-        private System.Windows.Forms.Button _test01Button;
-        private System.Windows.Forms.Button _test02Button;
+        private System.Windows.Forms.Button _saveLogsButton;
     }
 }

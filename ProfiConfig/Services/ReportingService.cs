@@ -108,5 +108,19 @@ namespace ProfiConfig.Services
             var allFiles = Directory.GetFiles(Resources.ReportsDirectoryPath);
             return allFiles.Where(filepath => Regex.IsMatch(Path.GetFileName(filepath), orderRegex)).ToArray();
         }
+
+        public void UpdateOrderReport()
+        {
+            CurrentOrderReport.AddModuleReport(CurrentModuleReport);
+            File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
+        }
+
+        public void WriteModuleReport()
+        {
+            var filePath = Resources.ReportsDirectoryPath + @"\" +
+                           $"{CurrentModuleReport.TimestampInit.ToString("yyyy-MM-dd")}" +
+                           $"_ModuleReport_{CurrentModuleReport.SerialNumber}.json";
+            File.WriteAllText(filePath, CurrentModuleReport.ToJson());
+        }
     }
 }

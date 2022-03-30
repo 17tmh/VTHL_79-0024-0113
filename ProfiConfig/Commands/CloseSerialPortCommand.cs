@@ -19,12 +19,11 @@ namespace ProfiConfig.Commands
             _newModuleService = newModuleService;
 
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
+            EventAggregator.Instance.Subscribe<ExitEvent>(_ => Execute(null));
         }
 
         public override async void Execute(object _)
         {
-            Debug.Assert(IsEnabled);
-
             _ = await _newModuleService.TryCancelRun();
             if (await _serialProvider.TryClose())
             {

@@ -132,6 +132,9 @@
   <data name="ReportsDirectoryPath" xml:space="preserve">
     <value>.\reports</value>
   </data>
+  <data name="SavedLogsDirectoryPath" xml:space="preserve">
+    <value>.\savedlogs</value>
+  </data>
   <data name="SupportEmail" xml:space="preserve">
     <value>Tobias.Haschke@Voith.com</value>
   </data>

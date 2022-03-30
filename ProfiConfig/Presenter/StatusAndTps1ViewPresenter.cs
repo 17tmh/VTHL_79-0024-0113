@@ -26,29 +26,12 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
                 ea => _statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
 
-            EventAggregator.Instance.Subscribe<SerialErrorReceivedEvent>(
-                ea => _statusAndTps1View.StatusTextBoxAppendLine($"Serial error: {ea.ErrorName}"));
-
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
             
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(
                 _ => _statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
-
-            //EventAggregator.Instance.Subscribe<StateMachineTransitionEvent>(OnTransitionEvent);
-
-            //EventAggregator.Instance.Subscribe<LeaveStateEvent>(
-            //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Left state: {ea.OldState}"));
-
-            //EventAggregator.Instance.Subscribe<EnterStateEvent>(
-            //    ea => statusAndTps1View.StatusTextBoxAppendLine($"Reached state: {ea.NewState}"));
         }
-
-        //private void OnTransitionEvent(StateMachineTransitionEvent ea)
-        //{
-        //    string arg = (ea.Arg is Appccelerate.StateMachine.AsyncMachine.Missing) ? "null" : ea.Arg.ToString();
-        //    _statusAndTps1View.StatusTextBoxAppendLine($"StateMachineTransitionEvent: State {ea.State} / Event {ea.Event} / Arg {arg}");
-        //}
 
         private string GetWelcomeMessage()
         {

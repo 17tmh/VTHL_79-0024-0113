@@ -50,11 +50,11 @@ namespace ProfiConfig.Model
                    orderId,
                    new List<ModuleReport>()) { }
 
-        public void AddReport(ModuleReport newReport)
+        public void AddModuleReport(ModuleReport newModuleReport)
         {
-            TimestampLastModified = newReport.TimestampInit;
-            Modules.Add(newReport);
-            Debug.Assert(Manufacturer == newReport.Manufacturer);
+            TimestampLastModified = newModuleReport.TimestampInit;
+            Modules.Add(newModuleReport);
+            Debug.Assert(Manufacturer == newModuleReport.Manufacturer);
         }
 
         public string ToJson() => JsonSerializer.Serialize(this, typeof(OrderReport), _jsonOptions);

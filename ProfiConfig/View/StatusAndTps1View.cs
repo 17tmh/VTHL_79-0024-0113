@@ -24,5 +24,10 @@ namespace ProfiConfig.View
         public void Tps1UartTextBoxAppendLine(string s) => _tps1UartTextBox.AppendLineThreadSafe(s, _tps1RunAsync);
         public void Tps1UartTextBoxAppend(string s) => _tps1UartTextBox.AppendThreadSafe(s, _tps1RunAsync);
         public void Tps1UartTextBoxClear() => _tps1UartTextBox.ClearThreadSafe(_tps1RunAsync);
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -69,9 +69,9 @@ namespace ProfiConfig.View
             this.label1.Dock = System.Windows.Forms.DockStyle.Left;
             this.label1.Location = new System.Drawing.Point(3, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(144, 23);
+            this.label1.Size = new System.Drawing.Size(126, 23);
             this.label1.TabIndex = 2;
-            this.label1.Text = "ProfiConfig Status Output";
+            this.label1.Text = "ProfiConfig Status Log";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label2
@@ -82,8 +82,9 @@ namespace ProfiConfig.View
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(339, 23);
             this.label2.TabIndex = 3;
-            this.label2.Text = "TPS1 UART Output";
+            this.label2.Text = "TPS1 UART Log";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // tableLayoutPanel1
             // 

@@ -6,6 +6,7 @@ using ProfiConfig.Events;
 using ProfiConfig.Provider;
 using ProfiConfig.View;
 using ProfiConfig.Utils;
+using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {
@@ -71,16 +72,15 @@ namespace ProfiConfig.Services
             try
             {
                 Mode mode = new ModeView().GetMode();
-                if(mode == Mode.FullInit)
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
+                if (mode == Mode.FullInit)
                 {
                     _reportingService.GenerateCurrentModuleReport();
                     var moduleReportDialog = new ModuleReportView();
                     moduleReportDialog.WriteModuleReport(_reportingService.CurrentModuleReport.ToJson());
-                    if (moduleReportDialog.ShowDialog() == System.Windows.Forms.DialogResult.Abort)
+                    if (moduleReportDialog.ShowDialog() == DialogResult.Abort)
                         return; 
                 }
-
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
 
                 await Launch(_ctsRun.Token);
                 await EraseFlash(_ctsRun.Token);
@@ -104,6 +104,9 @@ namespace ProfiConfig.Services
                 await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Target, _ctsRun.Token);
 
                 await _tps1SerialParser.WaitTps1SuccessfulConfiguration(20000, _ctsRun.Token);
+
+                _reportingService.UpdateOrderReport();
+                _reportingService.WriteModuleReport();
             }
             finally
             {

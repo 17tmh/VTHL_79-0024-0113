@@ -106,6 +106,15 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .\savedlogs.
+        /// </summary>
+        internal static string SavedLogsDirectoryPath {
+            get {
+                return ResourceManager.GetString("SavedLogsDirectoryPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tobias.Haschke@Voith.com.
         /// </summary>
         internal static string SupportEmail {
