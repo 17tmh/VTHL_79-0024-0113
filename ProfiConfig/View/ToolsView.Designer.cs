@@ -34,6 +34,7 @@ namespace ProfiConfig.View
             this._closeSerialButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
             this._saveLogsButton = new System.Windows.Forms.Button();
+            this.lights1 = new ProfiConfig.View.Lights();
             this.SuspendLayout();
             // 
             // _serialPortComboBox
@@ -87,10 +88,19 @@ namespace ProfiConfig.View
             this._saveLogsButton.Text = "Save Logs";
             this._saveLogsButton.UseVisualStyleBackColor = true;
             // 
+            // lights1
+            // 
+            this.lights1.BackColor = System.Drawing.SystemColors.WindowText;
+            this.lights1.Location = new System.Drawing.Point(265, 13);
+            this.lights1.Name = "lights1";
+            this.lights1.Size = new System.Drawing.Size(100, 52);
+            this.lights1.TabIndex = 7;
+            // 
             // ToolsView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.lights1);
             this.Controls.Add(this._saveLogsButton);
             this.Controls.Add(this._infoButton);
             this.Controls.Add(this._closeSerialButton);
@@ -110,5 +120,6 @@ namespace ProfiConfig.View
         private System.Windows.Forms.Button _closeSerialButton;
         private System.Windows.Forms.Button _infoButton;
         private System.Windows.Forms.Button _saveLogsButton;
+        private Lights lights1;
     }
 }
