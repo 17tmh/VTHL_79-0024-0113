@@ -91,9 +91,8 @@ namespace ProfiConfig.Presenter
                     default:
                         throw new UnreachableCodeException();
                 }
-                
-                _messageBoxDisplayService.ShowInformation($"Exists = {_reportingService.MustCreateNewOrderReport()}");
 
+                SetUpOrderReport();
 
                 _tps1BootLoaderService.ValidateFiles();
                 _tps1ConfigService.ConsumeSelectedDevice();
@@ -108,6 +107,23 @@ namespace ProfiConfig.Presenter
             {
                 _messageBoxDisplayService.ShowError(ex.Message);
                 Application.Exit();
+            }
+        }
+
+        private void SetUpOrderReport()
+        {
+            _reportingService.LoadCurrentOrderReport();
+            if (_reportingService.IsNewReport)
+            {
+                _messageBoxDisplayService.ShowInformation($"Created new order report:\r\n\r\n" +
+                                                          $"{_reportingService.CurrentOrderReportFilePath}");
+            }
+            else
+            {
+                _messageBoxDisplayService.ShowInformation($"Found existing order report to continue with:\r\n\r\n" +
+                                                          $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
+                                                          $"Created:\r\n{_reportingService.CurrentOrderReport.TimestampCreated.UtcDateTime} (UTC)\r\n" +
+                                                          $"Last modified:\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.UtcDateTime} (UTC)");
             }
         }
 

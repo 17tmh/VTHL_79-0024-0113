@@ -57,15 +57,8 @@ namespace ProfiConfig.Model
             Debug.Assert(Manufacturer == newReport.Manufacturer);
         }
 
-        public string ToJson()
-        {
-            return JsonSerializer.Serialize(this, typeof(OrderReport), _jsonOptions);
-        }
-
-        public static OrderReport FromJson(string json)
-        {
-            return JsonSerializer.Deserialize<OrderReport>(json, _jsonOptions);
-        }
+        public string ToJson() => JsonSerializer.Serialize(this, typeof(OrderReport), _jsonOptions);
+        public static OrderReport FromJson(string json) => JsonSerializer.Deserialize<OrderReport>(json, _jsonOptions);
 
         public override bool Equals(object obj) => Equals(obj as OrderReport);
 

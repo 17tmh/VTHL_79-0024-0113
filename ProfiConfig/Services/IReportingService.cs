@@ -1,8 +1,16 @@
-﻿namespace ProfiConfig.Services
+﻿using ProfiConfig.Model;
+
+namespace ProfiConfig.Services
 {
     public interface IReportingService
     {
+        string CurrentOrderReportFilePath { get; }
+        OrderReport CurrentOrderReport { get; }
+        bool IsNewReport { get; }
+        ModuleReport CurrentModuleReport { get; }
+
         public void SetCurrentOrderId(int orderId);
-        public bool MustCreateNewOrderReport();
+        public void LoadCurrentOrderReport();
+        public void GenerateCurrentModuleReport();
     }
 }

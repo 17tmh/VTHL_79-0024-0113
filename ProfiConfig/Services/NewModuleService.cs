@@ -71,6 +71,11 @@ namespace ProfiConfig.Services
             try
             {
                 Mode mode = new ModeView().GetMode();
+                if(mode == Mode.FullInit)
+                {
+                    _reportingService.GenerateCurrentModuleReport();
+                }
+
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
 
                 await Launch(_ctsRun.Token);

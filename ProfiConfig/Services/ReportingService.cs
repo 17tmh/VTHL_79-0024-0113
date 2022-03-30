@@ -14,62 +14,84 @@ namespace ProfiConfig.Services
         public int CurrentOrderId { get; private set; }
         public string CurrentOrderReportFilePath { get; private set; }
         public OrderReport CurrentOrderReport { get; private set; }
+        public bool IsNewReport { get; private set; }
+        public ModuleReport CurrentModuleReport { get; private set; }
 
         public ReportingService()
         {
             if (!Directory.Exists(Resources.ReportsDirectoryPath))
-            {
                 Directory.CreateDirectory(Resources.ReportsDirectoryPath);
-            }
         }
 
-        public void SetCurrentOrderId(int orderId)
-        {
-            CurrentOrderId = orderId;
-        }
+        public void SetCurrentOrderId(int orderId) => CurrentOrderId = orderId;
 
-        public bool MustCreateNewOrderReport()
+        public void LoadCurrentOrderReport()
         {
             var matchingOrderReports = GetMatchingOrderReports();
             switch (matchingOrderReports.Count())
             {
                 case 0:
                     CreateNewOrderReport();
-                    return true;
+                    IsNewReport =  true;
+                    break;
                 case 1:
-                    LoadExistingOrderReport(matchingOrderReports);
-                    return false;
+                    LoadExistingOrderReport(matchingOrderReports[0]);
+                    IsNewReport = false;
+                    break;
                 default:
                     throw new Exception("Found more than one matching order report.");
             }
         }
 
-        private void LoadExistingOrderReport(string[] matchingOrderReports)
+        public void GenerateCurrentModuleReport()
+        {
+            var device = ProfinetDeviceInfo.CurrentDevice;
+            var settings = ProfiConfigSettings.CurrentSettings;
+            var now = DateTimeOffset.Now;
+
+            CurrentModuleReport = new ModuleReport(device.HardwareName,
+                                                   device.HardwareSapNumber,
+                                                   settings.Manufacturer,
+                                                   CurrentOrderReport.OrderId,
+                                                   device.Tps1ToolkitVersion,
+                                                   device.ProfinetVendorId,
+                                                   device.ProfinetDeviceId,
+                                                   device.ProfinetGsdmlFile,
+                                                   now,
+                                                   settings.NextFreeSerialNumber,
+                                                   settings.NextFreeMacAddress,
+                                                   settings.NextFreeMacAddress.GetIncremented(1),
+                                                   settings.NextFreeMacAddress.GetIncremented(2)
+                                                   );
+        }
+
+        private void LoadExistingOrderReport(string orderReportFilePath)
         {
             try
             {
-                CurrentOrderReportFilePath = matchingOrderReports[0];
+                CurrentOrderReportFilePath = orderReportFilePath;
                 CurrentOrderReport = OrderReport.FromJson(File.ReadAllText(CurrentOrderReportFilePath));
             }
             catch (FileNotFoundException)
             {
                 throw new FileNotFoundException($"File not found:\r\n" +
                                                 $"{CurrentOrderReportFilePath}\r\n" +
-                                                $"Please check your setup!");
+                                                $"Please contact VTHL!");
             }
             catch (JsonException)
             {
                 throw new JsonException($"Invalid JSON in file:\r\n" +
                                         $"{CurrentOrderReportFilePath}\r\n" +
-                                        $"Please check your setup!");
+                                        $"Please contact VTHL!");
             }
         }
 
         private void CreateNewOrderReport()
         {
             var now = DateTimeOffset.Now;
+            var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
             CurrentOrderReportFilePath = Resources.ReportsDirectoryPath + @"\" + $"{now.ToString("yyyy-MM-dd")}" +
-                                         $"_OrderReport_{ProfiConfigSettings.CurrentSettings.Manufacturer.ToString().Replace(" ", "")}" +
+                                         $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(now, now, ProfiConfigSettings.CurrentSettings.Manufacturer, CurrentOrderId);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
@@ -77,15 +99,14 @@ namespace ProfiConfig.Services
 
         private string[] GetMatchingOrderReports()
         {
-            string orderRegex = @"20\d\d-[01]\d-[0123]\d_OrderReport_" +
-               ProfiConfigSettings.CurrentSettings.Manufacturer.ToString().Replace(" ", "").Replace("(", @"\(").Replace(")", @"\)") +
-               $"_{CurrentOrderId}.json";
+            // TODO: Check if timestamp in the filename (just the date) is plausible.
+            var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
+            string orderRegex = $@"20\d\d-[01]\d-[0123]\d_OrderReport_" +
+                                $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
+                                $@"_{CurrentOrderId}.json";
 
             var allFiles = Directory.GetFiles(Resources.ReportsDirectoryPath);
             return allFiles.Where(filepath => Regex.IsMatch(Path.GetFileName(filepath), orderRegex)).ToArray();
         }
-
-
-
     }
 }

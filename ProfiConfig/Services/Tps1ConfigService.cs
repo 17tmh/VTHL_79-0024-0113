@@ -17,8 +17,12 @@ namespace ProfiConfig.Services
         private IPAddress _sourceIp;
         private string _configXmlFilePath;
 
-        public Tps1ConfigService()
+        private readonly IReportingService _reportingService;
+
+        public Tps1ConfigService(IReportingService reportingService)
         {
+            _reportingService = reportingService;
+
             _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorDestinationIp);
             _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
         }
@@ -66,19 +70,15 @@ namespace ProfiConfig.Services
 
         private ProcessStartInfo SetUpProcess()
         {
-            MacAddress macEthernet = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress;
-            MacAddress macPort1 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(1);
-            MacAddress macPort2 = ProfiConfigSettings.CurrentSettings.NextFreeMacAddress.GetIncremented(2);
-
             ProcessStartInfo info = new ProcessStartInfo();
             info.FileName = ProfiConfigSettings.CurrentSettings.FsprogExePath;
             info.ArgumentList.Add(_configXmlFilePath);
             info.ArgumentList.Add(_destinationIp.ToString());
             info.ArgumentList.Add(_sourceIp.ToString());
-            info.ArgumentList.Add(macPort1.ToStringNoSeperator());
-            info.ArgumentList.Add(macPort2.ToStringNoSeperator());
-            info.ArgumentList.Add(macEthernet.ToStringNoSeperator());
-            info.ArgumentList.Add(ProfiConfigSettings.CurrentSettings.NextFreeSerialNumber.ToString());
+            info.ArgumentList.Add(_reportingService.CurrentModuleReport.MacAddressPort1.ToStringNoSeperator());
+            info.ArgumentList.Add(_reportingService.CurrentModuleReport.MacAddressPort2.ToStringNoSeperator());
+            info.ArgumentList.Add(_reportingService.CurrentModuleReport.MacAddressEthernet.ToStringNoSeperator());
+            info.ArgumentList.Add(_reportingService.CurrentModuleReport.SerialNumber.ToString());
             return info;
         }
 

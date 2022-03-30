@@ -39,10 +39,12 @@ namespace ProfiConfig
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
 
-            var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);
-            var _tps1ConfigService = new Tps1ConfigService();
-            var _tps1UpdaterService = new Tps1UpdaterService();
             var _reportingService = new ReportingService();
+
+            var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);
+            var _tps1ConfigService = new Tps1ConfigService(_reportingService);
+            var _tps1UpdaterService = new Tps1UpdaterService();
+            
 
             var _newModuleService = new NewModuleService(_tps1SerialParser,
                                                          _tps1BootLoaderService,

@@ -12,7 +12,7 @@ namespace ProfiConfig.Model
 {
     public class ManufacturerInfo
     {
-        private static readonly Regex _regexPattern;
+        private static readonly Regex _toStringRegex;
         public static readonly ManufacturerInfo Manufacturer_Rossmanith;
         public static readonly ManufacturerInfo Manufacturer_Innotech;
         private static readonly List<ManufacturerInfo> _manufacturers;
@@ -24,7 +24,7 @@ namespace ProfiConfig.Model
 
         static ManufacturerInfo()
         {
-            _regexPattern = new Regex(@"^(\w+) \((\w+)\)$");
+            _toStringRegex = new Regex(@"^(\w+) \((\w+)\)$");
 
             Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
             Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
@@ -55,7 +55,7 @@ namespace ProfiConfig.Model
 
         public static bool TryParse(string input, out ManufacturerInfo result)
         {
-            Match match = _regexPattern.Match(input);
+            Match match = _toStringRegex.Match(input);
             if (match.Success && match.Value == input && match.Groups.Count == 3)
             {
                 result = new ManufacturerInfo(match.Groups[1].ToString(), match.Groups[2].ToString());
