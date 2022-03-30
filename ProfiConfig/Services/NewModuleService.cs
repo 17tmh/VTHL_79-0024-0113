@@ -74,6 +74,10 @@ namespace ProfiConfig.Services
                 if(mode == Mode.FullInit)
                 {
                     _reportingService.GenerateCurrentModuleReport();
+                    var moduleReportDialog = new ModuleReportView();
+                    moduleReportDialog.WriteModuleReport(_reportingService.CurrentModuleReport.ToJson());
+                    if (moduleReportDialog.ShowDialog() == System.Windows.Forms.DialogResult.Abort)
+                        return; 
                 }
 
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
