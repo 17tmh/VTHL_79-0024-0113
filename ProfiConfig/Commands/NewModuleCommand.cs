@@ -9,9 +9,9 @@ namespace ProfiConfig.Commands
 {
     public class NewModuleCommand : CommandBase
     {
-        NewModuleService _newModuleService;
+        INewModuleService _newModuleService;
 
-        public NewModuleCommand(NewModuleService newModuleService)
+        public NewModuleCommand(INewModuleService newModuleService)
         {
             _newModuleService = newModuleService;
 
@@ -29,12 +29,12 @@ namespace ProfiConfig.Commands
                 EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is OperationCanceledException ||
+                                       ex is TimeoutException ||
+                                       ex is NoProgressDetectedException ||
+                                       ex is UnreachableCodeException)
             {
-                if (!IsExpectedException(ex))
-                    throw;
-
-                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex)));
+                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
             }
             finally
             {
@@ -43,31 +43,5 @@ namespace ProfiConfig.Commands
             }
             
         }
-
-        private string GetExceptionMessage(Exception ex)
-        {
-            switch (ex)
-            {
-                case OperationCanceledException:
-                    return ex.Message;
-                case TimeoutException:
-                    return ex.Message;
-                case NoProgressDetectedException:
-                    return ex.Message;
-                case Tps1UnreachableException:
-                    return ex.Message;
-                default:
-                    throw new UnreachableCodeException();
-            }
-        }
-
-        private bool IsExpectedException(Exception ex)
-        {
-            return ex is OperationCanceledException ||
-                   ex is TimeoutException ||
-                   ex is NoProgressDetectedException ||
-                   ex is Tps1UnreachableException;
-        }
-
     }
 }

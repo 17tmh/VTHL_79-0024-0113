@@ -19,10 +19,10 @@ namespace ProfiConfig.View
             _continueButton.Click += (_, _) => DialogResult = DialogResult.OK;
             _quitButton.Click += (_, _) => DialogResult = DialogResult.Abort;
 
-#if DEBUG
-            _orderIdTextBox.Text = "123";
             FillWithAvailableDevices();
             _profinetDeviceComboBox.SelectedIndex = 0;
+#if DEBUG
+            _orderIdTextBox.Text = "123";
 #endif
         }
 

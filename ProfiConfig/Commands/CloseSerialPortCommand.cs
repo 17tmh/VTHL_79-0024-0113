@@ -11,9 +11,9 @@ namespace ProfiConfig.Commands
     public class CloseSerialPortCommand : CommandBase
     {
         private readonly ISerialProvider _serialProvider;
-        private readonly NewModuleService _newModuleService;
+        private readonly INewModuleService _newModuleService;
 
-        public CloseSerialPortCommand(ISerialProvider serialProvider, NewModuleService newModuleService)
+        public CloseSerialPortCommand(ISerialProvider serialProvider, INewModuleService newModuleService)
         {
             _serialProvider = serialProvider;
             _newModuleService = newModuleService;

@@ -27,7 +27,7 @@ namespace ProfiConfig.Provider
         private const string _whenExpectsTargetImage = "store updater image\n";
         private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
-        private ICircularByteBuffer _buffer;
+        private ICircularByteBuffer _circularBuffer;
 
         private TaskCompletionSource<bool> _tcsEnterBootloader = new TaskCompletionSource<bool>();
         private TaskCompletionSource<bool> _tcsDownloadProgress = new TaskCompletionSource<bool>();
@@ -48,19 +48,19 @@ namespace ProfiConfig.Provider
 
         public Tps1SerialParser()
         {
-            _buffer = new CircularByteBuffer(BufferSize, '-');
+            _circularBuffer = new CircularByteBuffer(BufferSize, '-');
             EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(OnDataReceived);
         }
 
         private void OnDataReceived(SerialDataReceivedEvent message)
         {
-            _buffer.WriteString(message.Data);
+            _circularBuffer.WriteString(message.Data);
             Parse();
         }
 
         private void Parse()
         {
-            string buffer = _buffer.ContentAsString;
+            string buffer = _circularBuffer.ContentAsString;
 
             if (ResetBufferIfTrue(buffer == _whenEnteredBootloader))
                 _tcsEnterBootloader.TrySetResult(true);
@@ -169,7 +169,7 @@ namespace ProfiConfig.Provider
         {
             if(value)
             {
-                _buffer.Reset();
+                _circularBuffer.Reset();
             }
             return value;
         }

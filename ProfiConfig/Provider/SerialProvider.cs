@@ -11,6 +11,8 @@ namespace ProfiConfig.Provider
 {
     public class SerialProvider : ISerialProvider
     {
+        private const int ReadBufferSize = 2048;
+        
         /// <summary>
         /// Important background:
         /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
@@ -90,14 +92,13 @@ namespace ProfiConfig.Provider
                 _tcsReading = new TaskCompletionSource();
             }
 
-            int maxSize = 32;
-            var buffer = new byte[maxSize];
+            var buffer = new byte[ReadBufferSize];
 
             try
             {
                 while (true)
                 {
-                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, maxSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
+                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
                     onDataReceived?.Invoke(buffer.SubArray(0, size));
                 }
             }

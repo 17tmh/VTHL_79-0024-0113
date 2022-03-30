@@ -5,12 +5,14 @@ using System.Threading.Tasks;
 using ProfiConfig.Events;
 using ProfiConfig.Provider;
 using ProfiConfig.View;
-using ProfiConfig.Utils;
+using ProfiConfig.Model;
 using System.Windows.Forms;
+using System.IO;
+using ProfiConfig.Properties;
 
 namespace ProfiConfig.Services
 {
-    public class NewModuleService
+    public class NewModuleService : INewModuleService
     {
         public enum Mode
         {
@@ -44,26 +46,9 @@ namespace ProfiConfig.Services
             _tcsRun.TrySetResult();
         }
 
-        public async Task<bool> TryCancelRun()
-        {
-            lock(_runLock)
-            {
-                if(_tcsRun.Task.IsCompleted)
-                {
-                    return false;
-                }
-                else
-                {
-                    _ctsRun.Cancel();
-                }
-            }
-            await _tcsRun.Task;
-            return true;
-        }
-
         public async Task Run()
         {
-            lock(_runLock)
+            lock (_runLock)
             {
                 _ctsRun = new CancellationTokenSource();
                 _tcsRun = new TaskCompletionSource();
@@ -79,44 +64,89 @@ namespace ProfiConfig.Services
                     var moduleReportDialog = new ModuleReportView();
                     moduleReportDialog.WriteModuleReport(_reportingService.CurrentModuleReport.ToJson());
                     if (moduleReportDialog.ShowDialog() == DialogResult.Abort)
-                        return; 
+                        return;
                 }
 
                 await Launch(_ctsRun.Token);
                 await EraseFlash(_ctsRun.Token);
-                
+
                 if (mode == Mode.EraseFlash)
                     return;
 
                 await Starter(_ctsRun.Token);
-
-                if (await _tps1ConfigService.CanPingTps1Async(_ctsRun.Token))
-                    EventAggregator.Instance.Publish(new LogInfoEvent("Can ping Tps1! Sending configuration now."));
-                else
-                    throw new Tps1UnreachableException("Cannot ping Tps1!");
-
-                await _tps1ConfigService.SendConfigAsync(10000, _ctsRun.Token);
-
-                await _tps1SerialParser.WaitTps1ExpectsUpdaterImage(20000, _ctsRun.Token);
-                await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Updater, _ctsRun.Token);
-
-                await _tps1SerialParser.WaitTps1ExpectsTargetImage(20000, _ctsRun.Token);
-                await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Target, _ctsRun.Token);
-
-                await _tps1SerialParser.WaitTps1SuccessfulConfiguration(20000, _ctsRun.Token);
-
-                _reportingService.UpdateOrderReport();
-                _reportingService.WriteModuleReport();
+                await Config(_ctsRun.Token);
+                await SendUpdater(_ctsRun.Token);
+                await SendTarget(_ctsRun.Token);
+                WriteReports();
+                UpdateSetting();
             }
             finally
             {
-                lock(_runLock)
+                _tps1UpdaterService.DeleteControlFile();
+
+                lock (_runLock)
                 {
                     _ctsRun.Dispose();
                     _tcsRun.TrySetResult();
                 }
             }
 
+        }
+
+        public async Task<bool> TryCancelRun()
+        {
+            lock (_runLock)
+            {
+                if (_tcsRun.Task.IsCompleted)
+                {
+                    return false;
+                }
+                else
+                {
+                    _ctsRun.Cancel();
+                }
+            }
+            await _tcsRun.Task;
+            return true;
+        }
+
+        private void UpdateSetting()
+        {
+            ProfiConfigSettings.CurrentSettings.Update(_reportingService.CurrentModuleReport.TimestampInit);
+            ProfiConfigSettings.WriteCurrentSettings(Resources.ProfiConfigSettingsFilePath);
+        }
+
+        private void WriteReports()
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent("Success! Writing reports and updating settings."));
+            _reportingService.UpdateOrderReport();
+            _reportingService.WriteModuleReport();
+        }
+
+        private async Task SendTarget(CancellationToken token)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent("Create file for target."));
+            await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Target, token);
+            await _tps1SerialParser.WaitTps1SuccessfulConfiguration(20000, token);
+        }
+
+        private async Task SendUpdater(CancellationToken token)
+        {
+            EventAggregator.Instance.Publish(new LogInfoEvent("Create file for updater."));
+            await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Updater, token);
+            await _tps1SerialParser.WaitTps1ExpectsTargetImage(20000, token);
+        }
+
+        private async Task Config(CancellationToken token)
+        {
+            if (await _tps1ConfigService.CanPingTps1Async(token))
+                EventAggregator.Instance.Publish(new LogInfoEvent("Can ping Tps1! Sending configuration now."));
+            else
+                throw new Tps1UnreachableException("Cannot ping Tps1!");
+
+            await _tps1ConfigService.SendConfigAsync(20000, token);
+            await _tps1SerialParser.WaitTps1ExpectsUpdaterImage(20000, token);
+            EventAggregator.Instance.Publish(new LogInfoEvent("Configuration success!"));
         }
 
         private async Task Starter(CancellationToken token)
@@ -149,7 +179,7 @@ namespace ProfiConfig.Services
             var forceStart = launcher.StartByForce();
             var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(-1, token);
 
-            if(automatic == await Task.WhenAny(forceStart, automatic))
+            if (automatic == await Task.WhenAny(forceStart, automatic))
             {
                 launcher.Abort();
                 bool forceStartResult = await forceStart;
