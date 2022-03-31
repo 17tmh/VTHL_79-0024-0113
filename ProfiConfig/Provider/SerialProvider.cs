@@ -56,10 +56,13 @@ namespace ProfiConfig.Provider
             {
                 linkedCts.Token.ThrowIfCancellationRequested();
                 var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(linkedCts.Token);
-                var progressTask = Task.Delay(progressInterval, linkedCts.Token);
+                var progressTask = Task.Delay(progressInterval);
 
                 while (progressTask == await Task.WhenAny(openTask, progressTask))
                 {
+                    if (openTask.IsCompleted)
+                        break;
+
                     onProgress?.Report(null);
                     progressTask = Task.Delay(progressInterval);
                 }

@@ -6,6 +6,7 @@ using ProfiConfig.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Utils;
+using System.Threading.Tasks;
 
 namespace ProfiConfig.Presenter
 {
@@ -58,6 +59,7 @@ namespace ProfiConfig.Presenter
             {
                 e.Cancel = true;
                 await _cleanupService.Exit();
+                await Task.Delay(100); // Short break to make logging possible.
                 Application.Exit();
             }
         }
