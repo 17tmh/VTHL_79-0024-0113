@@ -31,7 +31,7 @@ namespace ProfiConfig.Commands
             if (!Directory.Exists(Resources.SavedLogsDirectoryPath))
                 Directory.CreateDirectory(Resources.SavedLogsDirectoryPath);
 
-            var timestamp = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd_HHmmss.ff");
+            var timestamp = DateTimeOffset.UtcNow.ToLocalTime().ToString("yyyy-MM-dd_HHmmss");
 
             var statusLogFilePath = Resources.SavedLogsDirectoryPath + @$"\{timestamp}_ProfiConfigStatusLog.txt";
             File.WriteAllText(statusLogFilePath, _statusAndTps1View.StatusText);
