@@ -17,20 +17,29 @@ namespace ProfiConfig.Presenter
         {
             _statusAndTps1View = statusAndTps1View;
 
+            SetUpStatusLog();
+            SetUpTps1UartLog();
+        }
+
+        private void SetUpStatusLog()
+        {
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(
                 _ => _statusAndTps1View.StatusTextBoxAppendLine(GetWelcomeMessage()));
 
             EventAggregator.Instance.Subscribe<LogInfoEvent>(
-                ea => _statusAndTps1View.StatusTextBoxAppendLine(ea.InfoText));
-
-            EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
-                ea => _statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
+                ea => _statusAndTps1View.StatusTextBoxAppendLine(ea.Message));
 
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
-            
+
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(
                 _ => _statusAndTps1View.StatusTextBoxAppendLine($"Closed serial port."));
+        }
+
+        private void SetUpTps1UartLog()
+        {
+            EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
+                ea => _statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
         }
 
         private string GetWelcomeMessage()

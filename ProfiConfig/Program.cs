@@ -32,28 +32,28 @@ namespace ProfiConfig
             var _statusAndTps1View = new StatusAndTps1View();
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
-            var _serialProvider = new SerialProvider();
-            var _tps1SerialParser = new Tps1SerialParser();
-
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
 
-            var _reportingService = new ReportingService();
+            var _serialProvider = new SerialProvider();
+            var _tps1SerialParser = new Tps1SerialParser();
 
+            var _reportingService = new ReportingService();
             var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);
             var _tps1ConfigService = new Tps1ConfigService(_reportingService);
             var _tps1UpdaterService = new Tps1UpdaterService();
-            
 
             var _newModuleService = new NewModuleService(_tps1SerialParser,
-                                                         _tps1BootLoaderService,
-                                                         _tps1ConfigService,
-                                                         _tps1UpdaterService,
-                                                         _reportingService);
+                                             _tps1BootLoaderService,
+                                             _tps1ConfigService,
+                                             _tps1UpdaterService,
+                                             _reportingService);
+
+            var _cleanupService = new CleanupService(_serialProvider, _newModuleService);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
-            var _cancelCommand = new CancelCommand(_serialProvider, _newModuleService);
+            var _cancelCommand = new CancelCommand(_cleanupService);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
             var _selectModeCommand = new NewModuleCommand(_newModuleService);
             var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1View, _messageBoxDisplayService, _openSerialPortCommand);
@@ -73,7 +73,8 @@ namespace ProfiConfig
                                                            _tps1BootLoaderService,
                                                            _tps1ConfigService,
                                                            _tps1UpdaterService,
-                                                           _reportingService);
+                                                           _reportingService,
+                                                           _cleanupService);
 
             Application.Run(_mainView);
         }

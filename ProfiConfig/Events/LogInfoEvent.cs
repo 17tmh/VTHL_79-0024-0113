@@ -2,11 +2,11 @@
 {
     public class LogInfoEvent : IApplicationEvent
     {
-        public string InfoText { get; private set; }
+        public string Message { get; private set; }
 
-        public LogInfoEvent(string infoText)
+        public LogInfoEvent(string message)
         {
-            InfoText = infoText;
+            Message = message;
         }
     }
 }

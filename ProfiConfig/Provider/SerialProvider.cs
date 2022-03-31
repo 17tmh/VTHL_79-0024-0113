@@ -140,24 +140,28 @@ namespace ProfiConfig.Provider
             return ex is TaskCanceledException || ex is CanceledAwaitException;
         }
 
-        public async Task<bool> TryClose()
+        public async Task<bool> TryClose(int timeout)
         {
-            if (await TryCancelOpen())
+            try
             {
-                return false;
+                if (_serialPort.IsOpen)
+                {
+                    await Task.Run(() => _serialPort.Close()).CancelAwait(new CancellationTokenSource(timeout).Token);
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
-
-            if(_serialPort.IsOpen)
+            catch (CanceledAwaitException)
             {
-                _ = await TryCancelReading();
-                _serialPort.Close();
-                return true;
+                throw new TimeoutException("Timeout when closing serial port.\n\r" +
+                                           "Application must be closed!");
             }
-
-            return false;
         }
 
-        private async Task<bool> TryCancelOpen()
+        public async Task<bool> TryCancelOpen()
         {
             lock (_openLock)
             {
@@ -174,7 +178,7 @@ namespace ProfiConfig.Provider
             return true;
         }
 
-        private async Task<bool> TryCancelReading()
+        public async Task<bool> TryCancelReading()
         {
             lock (_readingLock)
             {

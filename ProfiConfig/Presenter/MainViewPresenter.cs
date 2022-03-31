@@ -18,6 +18,7 @@ namespace ProfiConfig.Presenter
         private readonly ITps1ConfigService _tps1ConfigService;
         private readonly ITps1UpdaterService _tps1UpdaterService;
         private readonly IReportingService _reportingService;
+        private readonly ICleanupService _cleanupService;
 
         private bool _isHelping;
 
@@ -27,7 +28,8 @@ namespace ProfiConfig.Presenter
                                  ITps1BootLoaderService tps1BootLoaderService,
                                  ITps1ConfigService tps1ConfigService,
                                  ITps1UpdaterService tps1UpdaterService,
-                                 IReportingService reportingService)
+                                 IReportingService reportingService,
+                                 ICleanupService cleanupService)
         {
             _mainView = mainView;
             _messageBoxDisplayService = messageBoxDisplayService;
@@ -36,6 +38,7 @@ namespace ProfiConfig.Presenter
             _tps1ConfigService = tps1ConfigService;
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
+            _cleanupService = cleanupService;
 
             _isHelping = false;
 
@@ -46,7 +49,7 @@ namespace ProfiConfig.Presenter
 
         private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
         {
-            EventAggregator.Instance.Publish(new ExitEvent());
+            //EventAggregator.Instance.Publish(new ExitEvent());
             _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
                                                       "Goodbye");
         }

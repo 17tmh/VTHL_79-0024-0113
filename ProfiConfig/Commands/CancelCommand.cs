@@ -10,27 +10,26 @@ namespace ProfiConfig.Commands
 {
     public class CancelCommand : CommandBase
     {
-        private readonly ISerialProvider _serialProvider;
-        private readonly INewModuleService _newModuleService;
+        private readonly ICleanupService _cleanupService;
 
-        public CancelCommand(ISerialProvider serialProvider, INewModuleService newModuleService)
+        public CancelCommand(ICleanupService cleanupService)
         {
-            _serialProvider = serialProvider;
-            _newModuleService = newModuleService;
+            _cleanupService = cleanupService;
 
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
-            EventAggregator.Instance.Subscribe<ExitEvent>(_ => Execute(null));
         }
 
-        public override async void Execute(object _)
+        public override void Execute(object _)
         {
+            Debug.Assert(IsEnabled);
+
             IsEnabled = false;
 
-            _ = await _newModuleService.TryCancelRun();
-            if (await _serialProvider.TryClose())
-            {
-                EventAggregator.Instance.Publish(new SerialClosedEvent());
-            }
+            //_ = await _newModuleService.TryCancelRun();
+            //if (await _serialProvider.TryClose())
+            //{
+            //    EventAggregator.Instance.Publish(new SerialClosedEvent());
+            //}
         }
     }
 }
