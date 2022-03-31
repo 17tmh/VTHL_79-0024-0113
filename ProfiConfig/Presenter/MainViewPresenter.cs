@@ -87,7 +87,8 @@ namespace ProfiConfig.Presenter
                     case SessionDialogResult.Invalid:
                         throw new Exception("Invalid session information!");
                     case SessionDialogResult.Quit:
-                        throw new Exception("Quit!");
+                        Application.Exit();
+                        throw new UnreachableCodeException();
                     default:
                         throw new UnreachableCodeException();
                 }
