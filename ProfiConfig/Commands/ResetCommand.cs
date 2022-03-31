@@ -24,7 +24,7 @@ namespace ProfiConfig.Commands
             Debug.Assert(IsEnabled);
 
             IsEnabled = false;
-            await _cleanupService.CloseCancelClear();
+            await _cleanupService.Reset();
         }
     }
 }

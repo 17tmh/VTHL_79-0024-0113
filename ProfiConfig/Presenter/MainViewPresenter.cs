@@ -6,6 +6,8 @@ using ProfiConfig.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Utils;
+using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace ProfiConfig.Presenter
 {
@@ -43,14 +45,23 @@ namespace ProfiConfig.Presenter
             _isHelping = false;
 
             _mainView.Shown += MainViewOnShown;
-            _mainView.FormClosing += MainViewOnFormClosing;
+            _mainView.FormClosing += MainViewOnFormClosingAsync;
             _mainView.HelpRequested += MainViewOnHelpRequested;
         }
 
-        private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
+        private async void MainViewOnFormClosingAsync(object sender, FormClosingEventArgs e)
         {
-            _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
-                                                      "Goodbye!");
+            if (e.CloseReason == CloseReason.ApplicationExitCall)
+            {
+                _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
+                                          "Goodbye!");
+            }
+            else
+            {
+                e.Cancel = true;
+                await _cleanupService.Exit();
+                Application.Exit();
+            }
         }
 
         private void MainViewOnHelpRequested(object sender, HelpEventArgs helpevent)

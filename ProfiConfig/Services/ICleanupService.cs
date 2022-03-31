@@ -11,6 +11,7 @@ namespace ProfiConfig.Services
         event EventHandler ErrorStateChanged;
         bool ErrorDetected { get; }
 
-        Task CloseCancelClear();
+        Task Reset();
+        Task Exit();
     }
 }
