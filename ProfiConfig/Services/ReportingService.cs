@@ -47,7 +47,7 @@ namespace ProfiConfig.Services
         {
             var device = ProfinetDeviceInfo.CurrentDevice;
             var settings = ProfiConfigSettings.CurrentSettings;
-            var now = DateTimeOffset.Now;
+            var nowLocal = DateTimeOffset.Now;
 
             CurrentModuleReport = new ModuleReport(device.HardwareName,
                                                    device.HardwareSapNumber,
@@ -57,7 +57,7 @@ namespace ProfiConfig.Services
                                                    device.ProfinetVendorId,
                                                    device.ProfinetDeviceId,
                                                    device.ProfinetGsdmlFile,
-                                                   now,
+                                                   nowLocal,
                                                    settings.NextFreeSerialNumber,
                                                    settings.NextFreeMacAddress,
                                                    settings.NextFreeMacAddress.GetIncremented(1),
@@ -88,12 +88,12 @@ namespace ProfiConfig.Services
 
         private void CreateNewOrderReport()
         {
-            var now = DateTimeOffset.Now;
+            var nowLocal = DateTimeOffset.Now;
             var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
-            CurrentOrderReportFilePath = Resources.ReportsDirectoryPath + @"\" + $"{now.ToString("yyyy-MM-dd")}" +
+            CurrentOrderReportFilePath = Resources.ReportsDirectoryPath + @"\" + $"{nowLocal.ToString("yyyy-MM-dd")}" +
                                          $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
                                          $"_{CurrentOrderId}.json";
-            CurrentOrderReport = new OrderReport(now, now, ProfiConfigSettings.CurrentSettings.Manufacturer, CurrentOrderId);
+            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, ProfiConfigSettings.CurrentSettings.Manufacturer, CurrentOrderId);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 
@@ -111,7 +111,9 @@ namespace ProfiConfig.Services
 
         public void UpdateOrderReport()
         {
+            CurrentOrderReport.UpdateTimestampLastModified(CurrentModuleReport);
             CurrentOrderReport.AddModuleReport(CurrentModuleReport);
+
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 

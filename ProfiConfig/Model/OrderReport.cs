@@ -41,18 +41,21 @@ namespace ProfiConfig.Model
         }
 
         public OrderReport(DateTimeOffset timestampCreated,
-                   DateTimeOffset timestampLastModified,
-                   ManufacturerInfo manufacturer,
-                   int orderId)
-            : this(timestampCreated,
-                   timestampLastModified,
-                   manufacturer,
-                   orderId,
-                   new List<ModuleReport>()) { }
+                           DateTimeOffset timestampLastModified,
+                           ManufacturerInfo manufacturer,
+                           int orderId) : this(timestampCreated,
+                                               timestampLastModified,
+                                               manufacturer,
+                                               orderId,
+                                               new List<ModuleReport>()) { }
+
+        public void UpdateTimestampLastModified(ModuleReport newModuleReport)
+        {
+            TimestampLastModified = newModuleReport.TimestampInit;
+        }
 
         public void AddModuleReport(ModuleReport newModuleReport)
         {
-            TimestampLastModified = newModuleReport.TimestampInit;
             Modules.Add(newModuleReport);
             Debug.Assert(Manufacturer == newModuleReport.Manufacturer);
         }

@@ -62,11 +62,11 @@ namespace ProfiConfig.Model
             FsprogExePath = fsprogExePath;
         }
 
-        public void Update(DateTimeOffset now)
+        public void Update(DateTimeOffset timestamp)
         {
             NextFreeMacAddress = NextFreeMacAddress.GetIncremented(3);
             NextFreeSerialNumber = NextFreeSerialNumber.GetIncremented(1);
-            TimestampLastModified = now;
+            TimestampLastModified = timestamp;
         }
 
         public string ToJson() => JsonSerializer.Serialize(this, typeof(ProfiConfigSettings), _jsonOptions);

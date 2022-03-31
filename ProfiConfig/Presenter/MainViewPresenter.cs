@@ -122,8 +122,8 @@ namespace ProfiConfig.Presenter
             {
                 _messageBoxDisplayService.ShowInformation($"Found an existing order report to continue with:\r\n\r\n" +
                                                           $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
-                                                          $"Created:\r\n{_reportingService.CurrentOrderReport.TimestampCreated.UtcDateTime} (UTC)\r\n" +
-                                                          $"Last modified:\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.UtcDateTime} (UTC)");
+                                                          $"Created (local time):\r\n{_reportingService.CurrentOrderReport.TimestampCreated.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}\r\n" +
+                                                          $"Last modified (local time):\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}");
             }
         }
 

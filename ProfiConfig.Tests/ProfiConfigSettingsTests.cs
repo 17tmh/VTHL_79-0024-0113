@@ -21,11 +21,11 @@ namespace ProfiConfig.Tests
             SerialNumber serialMin = new SerialNumber(105);
             SerialNumber serialMax = serialMin.GetIncremented(numOfModules - 1);
 
-            var now = DateTimeOffset.Now;
+            var nowLocal = DateTimeOffset.UtcNow.ToLocalTime();
 
             _instance = new ProfiConfigSettings(
-                now,
-                now,
+                nowLocal,
+                nowLocal,
                 ManufacturerInfo.Manufacturer_Innotech,
                 macMin,
                 macMax,
