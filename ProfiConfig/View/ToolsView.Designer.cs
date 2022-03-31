@@ -42,7 +42,7 @@ namespace ProfiConfig.View
             this._serialPortComboBox.FormattingEnabled = true;
             this._serialPortComboBox.Location = new System.Drawing.Point(13, 13);
             this._serialPortComboBox.Name = "_serialPortComboBox";
-            this._serialPortComboBox.Size = new System.Drawing.Size(140, 23);
+            this._serialPortComboBox.Size = new System.Drawing.Size(120, 23);
             this._serialPortComboBox.TabIndex = 0;
             this._serialPortComboBox.TabStop = false;
             this._serialPortComboBox.Text = "Select serial port";
@@ -51,7 +51,7 @@ namespace ProfiConfig.View
             // 
             this._newModuleButton.Location = new System.Drawing.Point(13, 42);
             this._newModuleButton.Name = "_newModuleButton";
-            this._newModuleButton.Size = new System.Drawing.Size(286, 23);
+            this._newModuleButton.Size = new System.Drawing.Size(246, 23);
             this._newModuleButton.TabIndex = 1;
             this._newModuleButton.TabStop = false;
             this._newModuleButton.Text = "New Module";
@@ -59,20 +59,20 @@ namespace ProfiConfig.View
             // 
             // _closeClearButton
             // 
-            this._closeClearButton.Location = new System.Drawing.Point(159, 13);
+            this._closeClearButton.Location = new System.Drawing.Point(139, 13);
             this._closeClearButton.Name = "_closeClearButton";
-            this._closeClearButton.Size = new System.Drawing.Size(140, 23);
+            this._closeClearButton.Size = new System.Drawing.Size(120, 23);
             this._closeClearButton.TabIndex = 3;
             this._closeClearButton.TabStop = false;
-            this._closeClearButton.Text = "Close / Cancel / Clear";
+            this._closeClearButton.Text = "Reset";
             this._closeClearButton.UseVisualStyleBackColor = true;
             // 
             // _infoButton
             // 
             this._infoButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this._infoButton.Location = new System.Drawing.Point(590, 13);
+            this._infoButton.Location = new System.Drawing.Point(610, 12);
             this._infoButton.Name = "_infoButton";
-            this._infoButton.Size = new System.Drawing.Size(140, 23);
+            this._infoButton.Size = new System.Drawing.Size(120, 23);
             this._infoButton.TabIndex = 5;
             this._infoButton.TabStop = false;
             this._infoButton.Text = "Info";
@@ -81,9 +81,9 @@ namespace ProfiConfig.View
             // _saveLogsButton
             // 
             this._saveLogsButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this._saveLogsButton.Location = new System.Drawing.Point(590, 42);
+            this._saveLogsButton.Location = new System.Drawing.Point(610, 42);
             this._saveLogsButton.Name = "_saveLogsButton";
-            this._saveLogsButton.Size = new System.Drawing.Size(140, 23);
+            this._saveLogsButton.Size = new System.Drawing.Size(120, 23);
             this._saveLogsButton.TabIndex = 6;
             this._saveLogsButton.Text = "Save Logs";
             this._saveLogsButton.UseVisualStyleBackColor = true;
@@ -91,7 +91,7 @@ namespace ProfiConfig.View
             // lights1
             // 
             this.lights1.BackColor = System.Drawing.SystemColors.WindowText;
-            this.lights1.Location = new System.Drawing.Point(305, 13);
+            this.lights1.Location = new System.Drawing.Point(265, 13);
             this.lights1.Name = "lights1";
             this.lights1.Size = new System.Drawing.Size(100, 52);
             this.lights1.TabIndex = 7;
