@@ -8,12 +8,12 @@ using System;
 
 namespace ProfiConfig.Commands
 {
-    public class CloseSerialPortCommand : CommandBase
+    public class CancelCommand : CommandBase
     {
         private readonly ISerialProvider _serialProvider;
         private readonly INewModuleService _newModuleService;
 
-        public CloseSerialPortCommand(ISerialProvider serialProvider, INewModuleService newModuleService)
+        public CancelCommand(ISerialProvider serialProvider, INewModuleService newModuleService)
         {
             _serialProvider = serialProvider;
             _newModuleService = newModuleService;
@@ -24,10 +24,11 @@ namespace ProfiConfig.Commands
 
         public override async void Execute(object _)
         {
+            IsEnabled = false;
+
             _ = await _newModuleService.TryCancelRun();
             if (await _serialProvider.TryClose())
             {
-                IsEnabled = false;
                 EventAggregator.Instance.Publish(new SerialClosedEvent());
             }
         }

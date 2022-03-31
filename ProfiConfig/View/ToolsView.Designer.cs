@@ -31,7 +31,7 @@ namespace ProfiConfig.View
         {
             this._serialPortComboBox = new System.Windows.Forms.ComboBox();
             this._newModuleButton = new System.Windows.Forms.Button();
-            this._closeSerialButton = new System.Windows.Forms.Button();
+            this._cancelButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
             this._saveLogsButton = new System.Windows.Forms.Button();
             this.lights1 = new ProfiConfig.View.Lights();
@@ -57,15 +57,15 @@ namespace ProfiConfig.View
             this._newModuleButton.Text = "New Module";
             this._newModuleButton.UseVisualStyleBackColor = true;
             // 
-            // _closeSerialButton
+            // _cancelButton
             // 
-            this._closeSerialButton.Location = new System.Drawing.Point(139, 13);
-            this._closeSerialButton.Name = "_closeSerialButton";
-            this._closeSerialButton.Size = new System.Drawing.Size(120, 23);
-            this._closeSerialButton.TabIndex = 3;
-            this._closeSerialButton.TabStop = false;
-            this._closeSerialButton.Text = "Close serial port";
-            this._closeSerialButton.UseVisualStyleBackColor = true;
+            this._cancelButton.Location = new System.Drawing.Point(139, 13);
+            this._cancelButton.Name = "_cancelButton";
+            this._cancelButton.Size = new System.Drawing.Size(120, 23);
+            this._cancelButton.TabIndex = 3;
+            this._cancelButton.TabStop = false;
+            this._cancelButton.Text = "Cancel";
+            this._cancelButton.UseVisualStyleBackColor = true;
             // 
             // _infoButton
             // 
@@ -103,7 +103,7 @@ namespace ProfiConfig.View
             this.Controls.Add(this.lights1);
             this.Controls.Add(this._saveLogsButton);
             this.Controls.Add(this._infoButton);
-            this.Controls.Add(this._closeSerialButton);
+            this.Controls.Add(this._cancelButton);
             this.Controls.Add(this._newModuleButton);
             this.Controls.Add(this._serialPortComboBox);
             this.Name = "ToolsView";
@@ -117,7 +117,7 @@ namespace ProfiConfig.View
 
         private System.Windows.Forms.ComboBox _serialPortComboBox;
         private System.Windows.Forms.Button _newModuleButton;
-        private System.Windows.Forms.Button _closeSerialButton;
+        private System.Windows.Forms.Button _cancelButton;
         private System.Windows.Forms.Button _infoButton;
         private System.Windows.Forms.Button _saveLogsButton;
         private Lights lights1;
