@@ -1,0 +1,12 @@
+{
+  "TimestampCreated": "2022-03-01T13:40:00.00+01:00",
+  "TimestampLastModified": "2022-03-01T13:40:00.00+01:00",
+  "Manufacturer": "Rossmanith (1EA)",
+  "MacAddressMin": "00:0E:CF:0F:70:6F",
+  "MacAddressMax": "00:0E:CF:0F:70:8C",
+  "SerialNumberMin": "0000000000000105",
+  "SerialNumberMax": "0000000000000114",
+  "NextFreeMacAddress": "00:0E:CF:0F:70:6F",
+  "NextFreeSerialNumber": "0000000000000105",
+  "FsprogExePath": "c:\\Program Files (x86)\\Phoenix Contact Software\\TPS Configurator\\FS_PROG\\FS_PROG.exe"
+}
