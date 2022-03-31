@@ -109,6 +109,7 @@ namespace ProfiConfig.Presenter
             }
             catch (Exception ex)
             {
+                _cleanupService.SetError();
                 _messageBoxDisplayService.ShowError(ex.Message);
                 Application.Exit();
             }

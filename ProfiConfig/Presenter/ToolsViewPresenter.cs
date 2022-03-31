@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Commands;
 using ProfiConfig.View;
+using ProfiConfig.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +11,10 @@ namespace ProfiConfig.Presenter
 {
     public class ToolsViewPresenter
     {
-        public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands)
+        public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands, ICleanupService cleanupService)
         {
+            toolsView.WireLights(cleanupService);
+
             toolsView.WireControlsWithCommands(commands);
 
             foreach (var command in commands)

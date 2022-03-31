@@ -65,7 +65,7 @@ namespace ProfiConfig
             _toolsCommands.Add(_selectModeCommand.GetType(), _selectModeCommand);
             _toolsCommands.Add(_saveLogsCommand.GetType(), _saveLogsCommand);
 
-            var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands);
+            var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands, _cleanupService);
             var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,

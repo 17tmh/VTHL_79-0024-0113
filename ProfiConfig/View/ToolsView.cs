@@ -1,15 +1,10 @@
 ﻿using ProfiConfig.Commands;
+using ProfiConfig.Services;
 using ProfiConfig.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO.Ports;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-//using ProfiConfig.StateMachine;
-
-#if DEBUG
-using ProfiConfig.Events;
-#endif
 
 namespace ProfiConfig.View
 {
@@ -25,6 +20,21 @@ namespace ProfiConfig.View
         {
             _serialPortComboBox.Items.Clear();
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
+        }
+
+        public void WireLights(ICleanupService cleanupService)
+        {
+            cleanupService.ErrorStateChanged += (_, _) =>
+            {
+                if (cleanupService.ErrorState)
+                {
+                    lights1.SetCurrentColor(Lights.LightsColor.Red);
+                }
+                else
+                {
+                    lights1.SetCurrentColor(Lights.LightsColor.Green);
+                }
+            };
         }
 
         public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands)
