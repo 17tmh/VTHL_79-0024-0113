@@ -51,7 +51,7 @@ namespace ProfiConfig.Presenter
         {
             //EventAggregator.Instance.Publish(new ExitEvent());
             _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
-                                                      "Goodbye");
+                                                      "Goodbye!");
         }
 
         private void MainViewOnHelpRequested(object sender, HelpEventArgs helpevent)

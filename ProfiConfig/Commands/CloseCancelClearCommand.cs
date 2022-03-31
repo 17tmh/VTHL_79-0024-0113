@@ -8,11 +8,11 @@ using System;
 
 namespace ProfiConfig.Commands
 {
-    public class CancelCommand : CommandBase
+    public class CloseCancelClearCommand : CommandBase
     {
         private readonly ICleanupService _cleanupService;
 
-        public CancelCommand(ICleanupService cleanupService)
+        public CloseCancelClearCommand(ICleanupService cleanupService)
         {
             _cleanupService = cleanupService;
 

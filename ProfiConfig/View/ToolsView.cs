@@ -31,7 +31,7 @@ namespace ProfiConfig.View
         {
             WireComboBoxToCommand(_serialPortComboBox, commands[typeof(OpenSerialPortCommand)]);
             WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
-            WireButtonToCommand(_cancelButton, commands[typeof(CancelCommand)], null);
+            WireButtonToCommand(_closeClearButton, commands[typeof(CloseCancelClearCommand)], null);
             WireButtonToCommand(_newModuleButton, commands[typeof(NewModuleCommand)], null);
             WireButtonToCommand(_saveLogsButton, commands[typeof(SaveLogsCommand)], null);
         }

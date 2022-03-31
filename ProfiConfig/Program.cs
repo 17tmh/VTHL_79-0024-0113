@@ -53,14 +53,14 @@ namespace ProfiConfig
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
-            var _cancelCommand = new CancelCommand(_cleanupService);
+            var _closeCancelClearCommand = new CloseCancelClearCommand(_cleanupService);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
             var _selectModeCommand = new NewModuleCommand(_newModuleService);
             var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1View, _messageBoxDisplayService, _openSerialPortCommand);
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>();
             _toolsCommands.Add(_openSerialPortCommand.GetType(), _openSerialPortCommand);
-            _toolsCommands.Add(_cancelCommand.GetType(), _cancelCommand);
+            _toolsCommands.Add(_closeCancelClearCommand.GetType(), _closeCancelClearCommand);
             _toolsCommands.Add(_showInfoViewCommand.GetType(), _showInfoViewCommand);
             _toolsCommands.Add(_selectModeCommand.GetType(), _selectModeCommand);
             _toolsCommands.Add(_saveLogsCommand.GetType(), _saveLogsCommand);
