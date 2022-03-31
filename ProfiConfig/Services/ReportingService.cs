@@ -49,6 +49,12 @@ namespace ProfiConfig.Services
             var settings = ProfiConfigSettings.CurrentSettings;
             var nowLocal = DateTimeOffset.Now;
 
+            if (settings.SerialLeft == 0)
+            {
+                throw new InvalidOperationException("There are no more free MacAddresses and SerialNumbers left!\r\n" +
+                                                    "Please contact VTHL to get new ones.");
+            }
+
             CurrentModuleReport = new ModuleReport(device.HardwareName,
                                                    device.HardwareSapNumber,
                                                    settings.Manufacturer,

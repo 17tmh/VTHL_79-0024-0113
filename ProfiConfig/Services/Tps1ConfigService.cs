@@ -27,7 +27,7 @@ namespace ProfiConfig.Services
             _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
         }
 
-        public void ConsumeSelectedDevice()
+        public void ProcessSelectedDevice()
         {
             _configXmlFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.ConfigXmlFile;
         }
@@ -36,8 +36,8 @@ namespace ProfiConfig.Services
         {
             if (!File.Exists(_configXmlFilePath))
             {
-                throw new FileNotFoundException($"File not found:\r\n" +
-                                                $"{_configXmlFilePath}\r\n" +
+                throw new FileNotFoundException($"File not found:\r\n\r\n" +
+                                                $"{_configXmlFilePath}\r\n\r\n" +
                                                 $"Please check your setup!");
             }
         }

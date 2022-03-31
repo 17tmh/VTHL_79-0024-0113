@@ -35,7 +35,8 @@ namespace ProfiConfig.Commands
                 EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
                 IsEnabled = true;
             }
-            catch (Exception ex) when (ex is TimeoutException ||
+            catch (Exception ex) when (ex is InvalidOperationException ||
+                                       ex is TimeoutException ||
                                        ex is NoProgressDetectedException ||
                                        ex is UnreachableCodeException)
             {

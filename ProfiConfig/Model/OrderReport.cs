@@ -23,6 +23,9 @@ namespace ProfiConfig.Model
         {
             _jsonOptions = new JsonSerializerOptions();
             _jsonOptions.WriteIndented = true;
+            _jsonOptions.Converters.Add(new MacAddress.MacAddressJsonConverter());
+            _jsonOptions.Converters.Add(new SerialNumber.SerialNumberJsonConverter());
+            _jsonOptions.Converters.Add(new ProfinetId.ProfinetVendorIdDeviceIdJsonConverter());
             _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
         }
 

@@ -25,6 +25,7 @@ namespace ProfiConfig.Services
         private readonly ITps1ConfigService _tps1ConfigService;
         private readonly ITps1UpdaterService _tps1UpdaterService;
         private readonly IReportingService _reportingService;
+        private readonly IMessageBoxDisplayService _messageBoxDisplayService;
 
         private object _runLock = new object();
         private CancellationTokenSource _ctsRun = new CancellationTokenSource();
@@ -34,13 +35,15 @@ namespace ProfiConfig.Services
                                 ITps1BootLoaderService tps1BootLoaderService,
                                 ITps1ConfigService tps1ConfigService,
                                 ITps1UpdaterService tps1UpdaterService,
-                                IReportingService reportingService)
+                                IReportingService reportingService,
+                                IMessageBoxDisplayService messageBoxDisplayService)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
             _tps1ConfigService = tps1ConfigService;
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
+            _messageBoxDisplayService = messageBoxDisplayService;
 
             _ctsRun.Dispose();
             _tcsRun.TrySetResult();
@@ -71,7 +74,10 @@ namespace ProfiConfig.Services
                 await EraseFlash(_ctsRun.Token);
 
                 if (mode == Mode.EraseFlash)
+                {
+                    _messageBoxDisplayService.ShowInformation("Erase Flash successfully completed!");
                     return;
+                }
 
                 await Starter(_ctsRun.Token);
                 await Config(_ctsRun.Token);
@@ -79,6 +85,8 @@ namespace ProfiConfig.Services
                 await SendTarget(_ctsRun.Token);
                 WriteReports();
                 UpdateSetting();
+                _messageBoxDisplayService.ShowInformation($"Full Init successfully completed!\r\n" +
+                                                          $"Used serial number: {_reportingService.CurrentModuleReport.SerialNumber.ToInt()}");
             }
             finally
             {

@@ -6,8 +6,6 @@ using ProfiConfig.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Utils;
-using System.Threading.Tasks;
-using System.Diagnostics;
 
 namespace ProfiConfig.Presenter
 {
@@ -54,7 +52,7 @@ namespace ProfiConfig.Presenter
             if (e.CloseReason == CloseReason.ApplicationExitCall)
             {
                 _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
-                                          "Goodbye!");
+                                                          "Goodbye!");
             }
             else
             {
@@ -75,7 +73,6 @@ namespace ProfiConfig.Presenter
             helpevent.Handled = true;
         }
 
-
         private void MainViewOnShown(object sender, EventArgs e)
         {
             try
@@ -88,32 +85,10 @@ namespace ProfiConfig.Presenter
 #if RELEASE
                 ProfiConfigSettings.CurrentSettings.ValidateFsprogExePath();
 #endif
-
                 EvaluateSerialLeft(ProfiConfigSettings.CurrentSettings.SerialLeft);
-
-                switch (_sessionService.GetSessionInformation())
-                {
-                    case SessionDialogResult.Valid:
-                        _reportingService.SetCurrentOrderId(_sessionService.OrderId);
-                        ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
-                        break;
-                    case SessionDialogResult.Invalid:
-                        throw new Exception("Invalid session information!");
-                    case SessionDialogResult.Quit:
-                        Application.Exit();
-                        throw new UnreachableCodeException();
-                    default:
-                        throw new UnreachableCodeException();
-                }
-
+                GetSessionInformation();
                 SetUpOrderReport();
-
-                _tps1BootLoaderService.ValidateFiles();
-                _tps1ConfigService.ConsumeSelectedDevice();
-                _tps1ConfigService.ValidateFiles();
-                _tps1UpdaterService.ConsumeSelectedDevice();
-                _tps1UpdaterService.ValidateFiles();
-
+                InitTps1Services();
                 EventAggregator.Instance.Publish(new InitializationCompletedEvent());
                 _mainView.Enabled = true;
             }
@@ -122,6 +97,33 @@ namespace ProfiConfig.Presenter
                 EventAggregator.Instance.Publish(new LogErrorEvent());
                 _messageBoxDisplayService.ShowError(ex.Message);
                 Application.Exit();
+            }
+        }
+
+        private void InitTps1Services()
+        {
+            _tps1BootLoaderService.ValidateFiles();
+            _tps1ConfigService.ProcessSelectedDevice();
+            _tps1ConfigService.ValidateFiles();
+            _tps1UpdaterService.ConsumeSelectedDevice();
+            _tps1UpdaterService.ValidateFiles();
+        }
+
+        private void GetSessionInformation()
+        {
+            switch (_sessionService.GetSessionInformation())
+            {
+                case SessionDialogResult.Valid:
+                    _reportingService.SetCurrentOrderId(_sessionService.OrderId);
+                    ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
+                    break;
+                case SessionDialogResult.Invalid:
+                    throw new Exception("Invalid session information!");
+                case SessionDialogResult.Quit:
+                    Application.Exit();
+                    throw new UnreachableCodeException();
+                default:
+                    throw new UnreachableCodeException();
             }
         }
 
@@ -135,10 +137,12 @@ namespace ProfiConfig.Presenter
             }
             else
             {
-                _messageBoxDisplayService.ShowInformation($"Found an existing order report to continue with:\r\n\r\n" +
-                                                          $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
-                                                          $"Created (local time):\r\n{_reportingService.CurrentOrderReport.TimestampCreated.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}\r\n" +
-                                                          $"Last modified (local time):\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}");
+                _messageBoxDisplayService.ShowInformation(
+                    $"Found an existing order report to continue with:\r\n\r\n" +
+                    $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
+                    $"Created (local time):\r\n{_reportingService.CurrentOrderReport.TimestampCreated.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}\r\n" +
+                    $"Last modified (local time):\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")}"
+                    );
             }
         }
 
@@ -147,7 +151,7 @@ namespace ProfiConfig.Presenter
             if(serialLeft == 0)
             {
                 throw new Exception("There are no more free MacAddresses and SerialNumbers left!\r\n" +
-                                    "Please contact VTHL to new ones.");
+                                    "Please contact VTHL to get new ones.");
             }
             else if(serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))
             {

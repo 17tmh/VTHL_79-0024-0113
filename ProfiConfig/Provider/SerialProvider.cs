@@ -161,7 +161,7 @@ namespace ProfiConfig.Provider
                 throw new TimeoutException($"Timeout when trying to close serial port {_serialPort.PortName}.\n\r" +
                                            $"Probably a wrong port was selected in the first place.\n\r\n\r" +
                                            $"This indicates a serious error.\n\r" +
-                                           $"Application will be closed!");
+                                           $"The application will be closed!");
             }
         }
 

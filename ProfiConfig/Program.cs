@@ -9,6 +9,7 @@ using ProfiConfig.Services;
 using ProfiConfig.Commands;
 using ProfiConfig.Presenter;
 using ProfiConfig.View;
+using System.Reflection;
 
 namespace ProfiConfig
 {
@@ -20,10 +21,11 @@ namespace ProfiConfig
         [STAThread]
         static void Main()
         {
-            //Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            //Application.ThreadException += ApplicationOnThreadException;
-            //AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
-
+#if RELEASE
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += ApplicationOnThreadException;
+            AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+#endif
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -48,7 +50,8 @@ namespace ProfiConfig
                                              _tps1BootLoaderService,
                                              _tps1ConfigService,
                                              _tps1UpdaterService,
-                                             _reportingService);
+                                             _reportingService,
+                                             _messageBoxDisplayService);
 
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService);
 
@@ -91,11 +94,14 @@ namespace ProfiConfig
 
         private static void ShowUnexpectedError(string message)
         {
-            var text = String.Format($"Sorry, something went wrong.\r\n" +
-                            $"{message}\r\n" +
-                            $"Please contact VTHL.");
+            var caption = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product + " Unexpected Error";
+            var text = $"Sorry, something went wrong.\r\n\r\n" +
+                       $"{message}\r\n\r\n" +
+                       $"Please contact VTHL and report the error message." +
+                       $"The application will be closed";
 
-            MessageBox.Show(text, "Unexpected Error");
+            MessageBox.Show(text, caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Application.Exit();
         }
     }
 }

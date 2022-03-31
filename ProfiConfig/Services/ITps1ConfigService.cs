@@ -5,7 +5,7 @@ namespace ProfiConfig.Services
 {
     public interface ITps1ConfigService
     {
-        void ConsumeSelectedDevice();
+        void ProcessSelectedDevice();
         void ValidateFiles();
         Task<bool> CanPingTps1Async(CancellationToken token);
         Task SendConfigAsync(int timeout, CancellationToken token);

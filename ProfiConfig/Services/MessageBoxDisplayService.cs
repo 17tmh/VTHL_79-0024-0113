@@ -1,21 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Reflection;
 using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {
     public class MessageBoxDisplayService : IMessageBoxDisplayService
     {
-        string _appName;
-
-        public MessageBoxDisplayService()
-        {
-            _appName = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product;
-        }
+        string _appName = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product;
 
         public void ShowInformation(string message)
         {
