@@ -24,7 +24,7 @@ namespace ProfiConfig.Commands
             WireIsEnabledSymmetricWith(otherCommand);
         }
 
-        public override void Execute(object argument)
+        public override void ExecuteAsync(object argument)
         {
             Debug.Assert(IsEnabled);
 

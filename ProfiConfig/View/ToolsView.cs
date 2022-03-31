@@ -26,7 +26,7 @@ namespace ProfiConfig.View
         {
             cleanupService.ErrorStateChanged += (_, _) =>
             {
-                if (cleanupService.ErrorState)
+                if (cleanupService.ErrorDetected)
                 {
                     lights1.SetCurrentColor(Lights.LightsColor.Red);
                 }
@@ -49,13 +49,13 @@ namespace ProfiConfig.View
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
         {
             WireIsEnabledSymmetric(command, comboBox);
-            comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
+            comboBox.SelectedValueChanged += (_, _) => command.ExecuteAsync(comboBox.SelectedItem);
         }
 
         private void WireButtonToCommand(Button button, IToolsCommand command, object arg)
         {
             WireIsEnabledSymmetric(command, button);
-            button.Click += (_, _) => command.Execute(arg);
+            button.Click += (_, _) => command.ExecuteAsync(arg);
         }
 
         private void WireIsEnabledSymmetric(IToolsCommand master, Control slave)

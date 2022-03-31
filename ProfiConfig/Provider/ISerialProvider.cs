@@ -13,7 +13,7 @@ namespace ProfiConfig.Provider
         Task<bool> TryCancelReading();
         Task<bool> TryClose(int timeout);
 
-        Task Read(Action<byte[]> onDataReceived, Action onReadCancellation);
+        Task Read(Action<byte[]> onDataReceived);
         Task WriteFile(string filePath, CancellationToken token, IProgress<int> progressInPercent);
         Task WriteLine(string line, CancellationToken token);
     }

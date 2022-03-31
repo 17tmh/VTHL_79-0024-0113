@@ -84,7 +84,7 @@ namespace ProfiConfig.Provider
             }
         }
 
-        public async Task Read(Action<byte[]> onDataReceived, Action onReadCancellation)
+        public async Task Read(Action<byte[]> onDataReceived)
         {
             lock (_readingLock)
             {
@@ -107,7 +107,6 @@ namespace ProfiConfig.Provider
                 if (!IsExpectedReadException(ex))
                     throw;
 
-                onReadCancellation?.Invoke();
                 PrintDebugInfo(ex);
             }
             finally
@@ -122,6 +121,8 @@ namespace ProfiConfig.Provider
 
         private void PrintDebugInfo(Exception ex)
         {
+            Debug.WriteLine("###### User Code Debug Start ######");
+            Debug.WriteLine("Exception thrown in SerialProvider.Read():");
             switch (ex)
             {
                 case TaskCanceledException:
@@ -133,6 +134,7 @@ namespace ProfiConfig.Provider
                 default:
                     throw new UnreachableCodeException();
             }
+            Debug.WriteLine("###### User Code Debug Stop ######");
         }
 
         private bool IsExpectedReadException(Exception ex)
@@ -156,8 +158,10 @@ namespace ProfiConfig.Provider
             }
             catch (CanceledAwaitException)
             {
-                throw new TimeoutException("Timeout when closing serial port.\n\r" +
-                                           "Application must be closed!");
+                throw new TimeoutException($"Timeout when trying to close serial port {_serialPort.PortName}.\n\r" +
+                                           $"Probably a wrong port was selected in the first place.\n\r\n\r" +
+                                           $"This indicates a serious error.\n\r" +
+                                           $"Application will be closed!");
             }
         }
 

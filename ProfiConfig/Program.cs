@@ -50,7 +50,7 @@ namespace ProfiConfig
                                              _tps1UpdaterService,
                                              _reportingService);
 
-            var _cleanupService = new CleanupService(_serialProvider, _newModuleService);
+            var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _closeCancelClearCommand = new CloseCancelClearCommand(_cleanupService);

@@ -48,6 +48,6 @@ namespace ProfiConfig.Commands
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("IsEnabled"));
         }
 
-        public abstract void Execute(object argument);
+        public abstract void ExecuteAsync(object argument);
     }
 }

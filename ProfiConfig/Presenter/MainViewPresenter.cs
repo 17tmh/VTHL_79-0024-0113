@@ -49,7 +49,6 @@ namespace ProfiConfig.Presenter
 
         private void MainViewOnFormClosing(object sender, FormClosingEventArgs e)
         {
-            //EventAggregator.Instance.Publish(new ExitEvent());
             _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
                                                       "Goodbye!");
         }
@@ -109,7 +108,7 @@ namespace ProfiConfig.Presenter
             }
             catch (Exception ex)
             {
-                _cleanupService.SetError();
+                EventAggregator.Instance.Publish(new LogErrorEvent());
                 _messageBoxDisplayService.ShowError(ex.Message);
                 Application.Exit();
             }

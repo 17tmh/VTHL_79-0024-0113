@@ -9,8 +9,8 @@ namespace ProfiConfig.Services
     public interface ICleanupService
     {
         event EventHandler ErrorStateChanged;
-        bool ErrorState { get; }
-        void SetError();
+        bool ErrorDetected { get; }
 
+        Task CloseCancelClear();
     }
 }

@@ -19,7 +19,7 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
         }
 
-        public override async void Execute(object modeObject)
+        public override async void ExecuteAsync(object modeObject)
         {
             Debug.Assert(IsEnabled);
 
@@ -28,17 +28,21 @@ namespace ProfiConfig.Commands
                 IsEnabled = false;
                 EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
+                IsEnabled = true;
             }
-            catch (Exception ex) when (ex is OperationCanceledException ||
-                                       ex is TimeoutException ||
+            catch (OperationCanceledException ex)
+            {
+                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
+                IsEnabled = true;
+            }
+            catch (Exception ex) when (ex is TimeoutException ||
                                        ex is NoProgressDetectedException ||
                                        ex is UnreachableCodeException)
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
+                EventAggregator.Instance.Publish(new LogErrorEvent(ex.Message));
             }
             finally
             {
-                IsEnabled = true;
                 EventAggregator.Instance.Publish(new LogInfoEvent("### New module: Finished. ###"));
             }
             

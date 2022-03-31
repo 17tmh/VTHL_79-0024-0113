@@ -29,6 +29,12 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<LogInfoEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine(ea.Message));
 
+            EventAggregator.Instance.Subscribe<LogErrorEvent>( ea => 
+            {
+                if (ea is not null)
+                    _statusAndTps1View.StatusTextBoxAppendLine(ea.Message);
+            });
+
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));
 

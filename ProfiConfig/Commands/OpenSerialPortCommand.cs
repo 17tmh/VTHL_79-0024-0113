@@ -20,7 +20,7 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
-        public override async void Execute(object argument)
+        public override async void ExecuteAsync(object argument)
         {
             Debug.Assert(IsEnabled);
             string port = (string)argument;
@@ -37,8 +37,7 @@ namespace ProfiConfig.Commands
                 await _serialProvider.Open(port, baudrate, 3000, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
 
-                var onReadCancellation = new Action(() => EventAggregator.Instance.Publish(new LogInfoEvent("Reading stopped...")));
-                await _serialProvider.Read(onDataReceived, onReadCancellation);
+                await _serialProvider.Read(onDataReceived);
             }
             catch (Exception ex)
             {
