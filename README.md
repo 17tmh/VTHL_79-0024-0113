@@ -7,22 +7,16 @@
 - C#
 - .NET5
 
-## Release V1.2.0
-
-- This version bundles the config file for the tool "Profinet Smart Control Express" which is used for testing the modules after successful configuration.
-- File can be foundin `testing/IPPNIO_smart_control.xml`.
-
-## Release V1.1.0
-
-- ProfiConfig only works in conjunction with a HS4-A10 running a special gateway firmware.
-- This version includes the necessary hex-file `gateway/Hs4A10_Tps1UartGateway.hex` of the gateway firmware for HS4-A10.
-
 ## Release V1.0.0
 
 - Initial version of ProfiConfig.
 - Supported Devices:
   - ID: 0x0010
-- Build with publish to folder. Post-build events copy the necessary files to the publish folder.
+- Build by publishing to folder `bin\Release\net5.0-windows\publish`.
+- Post-build events copy the necessary files to the publish folder.
+- These files include:
+  - `gateway/Hs4A10_Tps1UartGateway.hex` - The firmware hex-file for the HS4-A10.
+  - `testing/IPPNIO_smart_control.xml` - The configuration file for the testing tool "Profinet Smart Control Express".
 - Customize the file `ProfiConfigSettings.json` with valid ranges for MacAddress and SerialNumber.
 
 ```json
