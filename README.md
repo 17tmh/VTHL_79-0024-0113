@@ -7,6 +7,12 @@
 - C#
 - .NET5
 
+## Todo
+
+- Maybe include an Installer project
+  - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
+- Reconsider a (small) state machine for handling errors (and the traffic lights!) in the application in a more concise way.
+
 ## Release V1.0.0
 
 - Initial version of ProfiConfig.
