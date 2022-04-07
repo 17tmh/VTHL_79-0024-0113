@@ -6,7 +6,7 @@ namespace ProfiConfig.Utils
 {
     [Serializable]
     internal class CanceledAwaitException : Exception
-    { 
+    {
         public CancellationToken Token { get; private set; }
 
         public CanceledAwaitException()

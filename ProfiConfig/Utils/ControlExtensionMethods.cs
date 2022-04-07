@@ -49,7 +49,7 @@ namespace ProfiConfig.Utils
             }
         }
 
-        public static void RunActionThreadSafe<T1, T2>(this Control control, Action<T1, T2> controlAction, T1 arg1, T2 arg2,  bool runAsync)
+        public static void RunActionThreadSafe<T1, T2>(this Control control, Action<T1, T2> controlAction, T1 arg1, T2 arg2, bool runAsync)
         {
             if (control.InvokeRequired)
             {
