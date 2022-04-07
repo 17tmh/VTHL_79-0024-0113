@@ -1,20 +1,15 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Model;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProfiConfig.Tests
+namespace ProfiConfig.Model
 {
     [TestFixture]
-    public class When_have_one_ModuleReport_instance
+    public class ModuleReportTests
     {
-        ModuleReport _instance;
+        private ModuleReport _instance;
 
         [OneTimeSetUp]
-        public void Get_instance()
+        public void CreateInstance()
         {
             _instance = new ModuleReport(
                 "ProductName",

@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
@@ -25,7 +22,7 @@ namespace ProfiConfig.Model
             _jsonOptions.WriteIndented = true;
             _jsonOptions.Converters.Add(new MacAddressJsonConverter());
             _jsonOptions.Converters.Add(new SerialNumberJsonConverter());
-            _jsonOptions.Converters.Add(new ProfinetId.ProfinetVendorIdDeviceIdJsonConverter());
+            _jsonOptions.Converters.Add(new ProfinetIdJsonConverter());
             _jsonOptions.Converters.Add(new ManufacturerInfoJsonConverter());
         }
 
@@ -50,7 +47,8 @@ namespace ProfiConfig.Model
                                                timestampLastModified,
                                                manufacturer,
                                                orderId,
-                                               new List<ModuleReport>()) { }
+                                               new List<ModuleReport>())
+        { }
 
         public void UpdateTimestampLastModified(ModuleReport newModuleReport)
         {

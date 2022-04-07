@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Globalization;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using ProfiConfig.Utils;
 
@@ -9,14 +7,9 @@ namespace ProfiConfig.Model
 {
     public class ProfinetId: IEquatable<ProfinetId>, IComparable<ProfinetId>
     {
-        private static readonly Regex _regexPattern;
+        private static readonly Regex RegexPattern = new Regex(@"^0x([0-9a-fA-F]{4})$");
 
         private UInt16 Id { get; }
-
-        static ProfinetId()
-        {
-            _regexPattern = new Regex(@"^0x([0-9a-fA-F]{4})$");
-        }
 
         public ProfinetId(UInt16 id)
         {
@@ -25,7 +18,7 @@ namespace ProfiConfig.Model
 
         public static bool TryParse(string input, out ProfinetId result)
         {
-            Match match = _regexPattern.Match(input);
+            Match match = RegexPattern.Match(input);
             if (match.Success && match.Value == input && match.Groups.Count == 2)
             {
                 UInt16 id = UInt16.Parse(match.Groups[1].ToString(), NumberStyles.AllowHexSpecifier);
@@ -65,24 +58,5 @@ namespace ProfiConfig.Model
         public static bool operator >(ProfinetId left, ProfinetId right) => left.CompareTo(right) > 0;
         public static bool operator <=(ProfinetId left, ProfinetId right) => left.CompareTo(right) <= 0;
         public static bool operator >=(ProfinetId left, ProfinetId right) => left.CompareTo(right) >= 0;
-
-        public class ProfinetVendorIdDeviceIdJsonConverter : JsonConverter<ProfinetId>
-        {
-            public override ProfinetId Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-            {
-                if (ProfinetId.TryParse(reader.GetString(), out ProfinetId result))
-                {
-                    return result;
-                }
-                throw new JsonException("Invalid ProfinetVendorIdDeviceId");
-            }
-
-            public override void Write(Utf8JsonWriter writer, ProfinetId value, JsonSerializerOptions options)
-            {
-                writer.WriteStringValue(value.ToString());
-            }
-        }
-
-
     }
 }

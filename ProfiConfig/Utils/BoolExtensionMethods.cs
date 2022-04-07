@@ -10,7 +10,7 @@ namespace ProfiConfig.Utils
     {
         public static int ToInt(this bool value)
         {
-            if(value == true)
+            if (value == true)
             {
                 return 1;
             }

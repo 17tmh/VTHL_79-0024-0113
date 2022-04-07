@@ -12,7 +12,7 @@ namespace ProfiConfig.Model
             {
                 return result;
             }
-            throw new JsonException("Invalid MacAddress.");
+            throw new JsonException($"Invalid {nameof(typeToConvert)}.");
         }
 
         public override void Write(Utf8JsonWriter writer, MacAddress value, JsonSerializerOptions options)
