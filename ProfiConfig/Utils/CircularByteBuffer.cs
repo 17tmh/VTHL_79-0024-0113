@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Utils
 {
@@ -21,13 +18,12 @@ namespace ProfiConfig.Utils
         {
             if (size < 1)
             {
-                throw new ArgumentOutOfRangeException("Argument size must be greater than one.");
+                throw new ArgumentOutOfRangeException("Argument \"size\" must be greater than one.");
             }
 
             Size = size;
             InitValue = initValue;
-            _buffer = Enumerable.Repeat<byte>(InitValue, Size).ToArray();
-            _indexWriteAndRead = 0;
+            Reset();
         }
 
         public CircularByteBuffer(int size, char initChar) : this(size, (byte)initChar) { }
@@ -65,11 +61,8 @@ namespace ProfiConfig.Utils
 
         public void Reset()
         {
+            _buffer = Enumerable.Repeat(InitValue, Size).ToArray();
             _indexWriteAndRead = 0;
-            for (int i = 0; i < Size; i++)
-            {
-                WriteByte(InitValue);
-            }
         }
 
         private int GetNext(int index)
