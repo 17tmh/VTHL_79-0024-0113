@@ -8,34 +8,35 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Tests
 {
-
     [TestFixture]
-    public class When_have_one_MacAddress
+    public class MacAddressTests
     {
-        MacAddress _instance;
+        MacAddress _macHigh;
+        MacAddress _macLow;
 
-        [OneTimeSetUp]
-        public void Create_new_instance()
+        [SetUp]
+        public void CreateTwoInstances()
         {
-            _instance = new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC);
+            _macHigh = new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xFF);
+            _macLow = new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC);
         }
 
         [Test]
-        public void Should_get_proper_ToString()
+        public void ShoudlFormatCorrectly()
         {
-            Assert.That(_instance.ToString, Is.EqualTo("12:34:56:78:9A:BC"));
+            Assert.That(_macHigh.ToString(), Is.EqualTo("12:34:56:78:9A:FF"));
         }
 
         [Test]
-        public void Should_get_proper_ToStringNoSeperator()
+        public void ShouldFormatCorrectlyWithoutSeperator()
         {
-            Assert.That(_instance.ToStringNoSeperator, Is.EqualTo("123456789ABC"));
+            Assert.That(_macHigh.ToStringNoSeperator(), Is.EqualTo("123456789AFF"));
         }
 
         [Test]
-        public void Should_get_proper_incremented()
+        public void ShouldGetNext()
         {
-            Assert.That(_instance.GetIncremented(1), Is.EqualTo(new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9A, 0xBD)));
+            Assert.That(_macHigh.GetIncremented(1), Is.EqualTo(new MacAddress(0x12, 0x34, 0x56, 0x78, 0x9B, 0x00)));
         }
 
     }
