@@ -28,7 +28,7 @@ namespace ProfiConfig.Model
             _jsonOptions.Converters.Add(new MacAddressJsonConverter());
             _jsonOptions.Converters.Add(new SerialNumberJsonConverter());
             _jsonOptions.Converters.Add(new ProfinetId.ProfinetVendorIdDeviceIdJsonConverter());
-            _jsonOptions.Converters.Add(new ManufacturerInfo.ManufacturerInfoJsonConverter());
+            _jsonOptions.Converters.Add(new ManufacturerInfoJsonConverter());
         }
 
         public ModuleReport(string hardwareName,

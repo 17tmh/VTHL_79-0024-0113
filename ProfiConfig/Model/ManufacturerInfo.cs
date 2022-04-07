@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Model
 {
@@ -82,23 +75,6 @@ namespace ProfiConfig.Model
         public override int GetHashCode()
         {
             return this.ToString().GetHashCode();
-        }
-
-        public class ManufacturerInfoJsonConverter : JsonConverter<ManufacturerInfo>
-        {
-            public override ManufacturerInfo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-            {
-                if (ManufacturerInfo.TryParse(reader.GetString(), out ManufacturerInfo result))
-                {
-                    return result;
-                }
-                throw new JsonException("Invalid ManufacturerInfo.");
-            }
-
-            public override void Write(Utf8JsonWriter writer, ManufacturerInfo value, JsonSerializerOptions options)
-            {
-                writer.WriteStringValue(value.ToString());
-            }
         }
 
     }
