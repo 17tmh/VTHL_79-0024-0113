@@ -1,15 +1,14 @@
-using System;
-using System.Threading;
-using System.Windows.Forms;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Threading.Tasks;
+using ProfiConfig.Commands;
+using ProfiConfig.Events;
+using ProfiConfig.Presenter;
 using ProfiConfig.Provider;
 using ProfiConfig.Services;
-using ProfiConfig.Commands;
-using ProfiConfig.Presenter;
 using ProfiConfig.View;
+using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace ProfiConfig
 {
@@ -39,7 +38,7 @@ namespace ProfiConfig
             var _infoViewService = new InfoService();
 
             var _serialProvider = new SerialProvider();
-            var _tps1SerialParser = new Tps1SerialParser();
+            var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
 
             var _reportingService = new ReportingService();
             var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);

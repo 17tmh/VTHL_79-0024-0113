@@ -20,6 +20,7 @@ namespace ProfiConfig.Provider
         }
 
         private const int BufferSize = 20;
+
         private const string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private const string _whenDownloadProgresses = "....................";
         private const string _whenExpectsConfiguration = "factory settings...\n";
@@ -27,7 +28,8 @@ namespace ProfiConfig.Provider
         private const string _whenExpectsTargetImage = "store updater image\n";
         private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
-        private ICircularByteBuffer _circularBuffer;
+        private readonly IEventAggregator _eventAggregator;
+        private readonly ICircularByteBuffer _circularBuffer;
 
         private TaskCompletionSource<bool> _tcsEnterBootloader = new TaskCompletionSource<bool>();
         private TaskCompletionSource<bool> _tcsDownloadProgress = new TaskCompletionSource<bool>();
@@ -46,10 +48,12 @@ namespace ProfiConfig.Provider
             Debug.Assert(BufferSize == _whenSuccessfulConfiguration.Length);
         }
 
-        public Tps1SerialParser()
+        public Tps1SerialParser(IEventAggregator eventAggregator)
         {
+            _eventAggregator = eventAggregator;
+            _eventAggregator.Subscribe<SerialDataReceivedEvent>(OnDataReceived);
+
             _circularBuffer = new CircularByteBuffer(BufferSize, '-');
-            EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(OnDataReceived);
         }
 
         private void OnDataReceived(SerialDataReceivedEvent message)
@@ -60,29 +64,35 @@ namespace ProfiConfig.Provider
 
         private void Parse()
         {
-            string buffer = _circularBuffer.ContentAsString;
+            switch (_circularBuffer.ContentAsString)
+            {
+                case _whenEnteredBootloader:
+                    _tcsEnterBootloader.TrySetResult(true);
+                    break;
+                case _whenDownloadProgresses:
+                    _tcsDownloadProgress.TrySetResult(true);
+                    break;
+                case _whenExpectsConfiguration:
+                    _tcsExpectConfiguration.TrySetResult(true);
+                    break;
+                case _whenExpectsUpdaterImage:
+                    _tcsExpectUpdaterImage.TrySetResult(true);
+                    break;
+                case _whenExpectsTargetImage:
+                    _tcsExpectTargetImage.TrySetResult(true);
+                    break;
+                case _whenSuccessfulConfiguration:
+                    _tcsSuccessfulConfiguration.TrySetResult(true);
+                    break;
+                default:
+                    return;
+            }
 
-            if (ResetBufferIfTrue(buffer == _whenEnteredBootloader))
-                _tcsEnterBootloader.TrySetResult(true);
-            else if (ResetBufferIfTrue(buffer == _whenDownloadProgresses))
-                _tcsDownloadProgress.TrySetResult(true);
-            else if (ResetBufferIfTrue(buffer == _whenExpectsConfiguration))
-                _tcsExpectConfiguration.TrySetResult(true);
-            else if (ResetBufferIfTrue(buffer == _whenExpectsUpdaterImage))
-                _tcsExpectUpdaterImage.TrySetResult(true);
-            else if (ResetBufferIfTrue(buffer == _whenExpectsTargetImage))
-                _tcsExpectTargetImage.TrySetResult(true);
-            else if (ResetBufferIfTrue(buffer == _whenSuccessfulConfiguration))
-                _tcsSuccessfulConfiguration.TrySetResult(true);
+            _circularBuffer.Reset();
         }
 
         public void StopWaitTps1EnteredBootloader() => _tcsEnterBootloader.TrySetResult(false);
         public void StopWaitTps1DownloadProgresses() => _tcsDownloadProgress.TrySetResult(false);
-        public void StopWaitTps1ExpectsConfiguration() => _tcsExpectConfiguration.TrySetResult(false);
-        public void StopWaitTps1ExpectsUpdaterImage() => _tcsExpectUpdaterImage.TrySetResult(false);
-        public void StopWaitTps1ExpectsTargetImage() => _tcsExpectTargetImage.TrySetResult(false);
-        public void StopWaitTps1SuccessfulConfiguration() => _tcsSuccessfulConfiguration.TrySetResult(false);
-
 
         public async Task<bool> WaitTps1EnteredBootloader(int timeout, CancellationToken token)
         {
@@ -126,9 +136,8 @@ namespace ProfiConfig.Provider
             using var regToken = token.Register(onToken);
 
             if (timeout >= 0)
-            {
                 ctsTimeout.CancelAfter(timeout);
-            }
+
             return await tcs.Task;
         }
 
@@ -161,16 +170,6 @@ namespace ProfiConfig.Provider
             }
 
             return tcs;
-        }
-
-
-        private bool ResetBufferIfTrue(bool value)
-        {
-            if (value)
-            {
-                _circularBuffer.Reset();
-            }
-            return value;
         }
     }
 }

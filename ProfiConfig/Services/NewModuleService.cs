@@ -1,14 +1,12 @@
-﻿using System;
+﻿using ProfiConfig.Events;
+using ProfiConfig.Model;
+using ProfiConfig.Properties;
+using ProfiConfig.Provider;
+using ProfiConfig.View;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using ProfiConfig.Events;
-using ProfiConfig.Provider;
-using ProfiConfig.View;
-using ProfiConfig.Model;
 using System.Windows.Forms;
-using System.IO;
-using ProfiConfig.Properties;
 
 namespace ProfiConfig.Services
 {

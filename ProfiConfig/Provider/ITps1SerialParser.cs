@@ -14,9 +14,5 @@ namespace ProfiConfig.Provider
 
         void StopWaitTps1EnteredBootloader();
         void StopWaitTps1DownloadProgresses();
-        void StopWaitTps1ExpectsConfiguration();
-        void StopWaitTps1ExpectsUpdaterImage();
-        void StopWaitTps1ExpectsTargetImage();
-        void StopWaitTps1SuccessfulConfiguration();
     }
 }
