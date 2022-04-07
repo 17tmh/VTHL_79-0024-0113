@@ -1,8 +1,6 @@
 ﻿using ProfiConfig.Utils;
 using System;
 using System.Globalization;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 
@@ -12,15 +10,12 @@ namespace ProfiConfig.Model
     {
         public static readonly MacAddress Min = new MacAddress(0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
         public static readonly MacAddress Max = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF);
-
+        public static readonly string RegexPattern = @"^([0-9a-fA-F][0-9a-fA-F]" + Seperator + @"){5}([0-9a-fA-F][0-9a-fA-F])$";
         public const char Seperator = ':';
         public const int NumberOfBytes = 6;
 
-        // Source:  https://regexlib.com/REDetails.aspx?regexp_id=154
-        public static readonly string RegEx = @"^([0-9a-fA-F][0-9a-fA-F]" + Seperator + @"){5}([0-9a-fA-F][0-9a-fA-F])$";
-        
         private Int64 AsInt { get; }
-        
+
         public MacAddress(Int64 addressAsInt)
         {
             if (addressAsInt > Max.AsInt)
@@ -61,7 +56,7 @@ namespace ProfiConfig.Model
 
         public static bool TryParse(string input, out MacAddress result)
         {
-            if (Regex.IsMatch(input, RegEx))
+            if (Regex.IsMatch(input, RegexPattern))
             {
                 byte[] bytes = new byte[NumberOfBytes];
                 for (int i = 0; i < NumberOfBytes; i++)
@@ -82,7 +77,7 @@ namespace ProfiConfig.Model
             if (incremented.AsInt > Max.AsInt)
                 throw new ArgumentException($"Incremented MacAddress would be greater than MacAddress.Max.");
 
-            return incremented;            
+            return incremented;
         }
 
         public override string ToString()
@@ -109,7 +104,7 @@ namespace ProfiConfig.Model
 
         public static Int64 NumberOfFreeMacAddresses(MacAddress min, MacAddress max)
         {
-            if(min > max)
+            if (min > max)
                 return 0;
 
             return max.AsInt - min.AsInt + 1;
@@ -147,23 +142,5 @@ namespace ProfiConfig.Model
         public static bool operator >(MacAddress left, MacAddress right) => left.CompareTo(right) > 0;
         public static bool operator <=(MacAddress left, MacAddress right) => left.CompareTo(right) <= 0;
         public static bool operator >=(MacAddress left, MacAddress right) => left.CompareTo(right) >= 0;
-
-        public class MacAddressJsonConverter : JsonConverter<MacAddress>
-        {
-            public override MacAddress Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-            {
-                if(MacAddress.TryParse(reader.GetString(), out MacAddress result))
-                {
-                    return result;
-                }
-                throw new JsonException("Invalid MacAddress");
-            }
-
-            public override void Write(Utf8JsonWriter writer, MacAddress value, JsonSerializerOptions options)
-            {
-                writer.WriteStringValue(value.ToString());
-            }
-        }
-
     }
 }

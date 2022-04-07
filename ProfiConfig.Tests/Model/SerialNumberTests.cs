@@ -1,11 +1,10 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Model;
 using System;
 
-namespace ProfiConfig.Tests
+namespace ProfiConfig.Model
 {
     [TestFixture]
-    public class When_have_serialnumber_string
+    public class SerialNumberTests
     {
         [Test]
         [TestCase("1234567891234567", 1234567891234567)]
@@ -25,11 +24,7 @@ namespace ProfiConfig.Tests
         {
             Assert.That(SerialNumber.TryParse(input, out SerialNumber result), Is.False);
         }
-    }
 
-    [TestFixture]
-    public class When_have_two_different_serials
-    {
         [Test]
         [TestCase(100, 111, 12)]
         [TestCase(111, 100, 0)]
