@@ -1,11 +1,6 @@
 ﻿using ProfiConfig.Events;
 using ProfiConfig.View;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Presenter
 {
@@ -29,11 +24,11 @@ namespace ProfiConfig.Presenter
             EventAggregator.Instance.Subscribe<LogInfoEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine(ea.Message));
 
-            EventAggregator.Instance.Subscribe<LogErrorEvent>( ea => 
-            {
-                if (ea is not null)
-                    _statusAndTps1View.StatusTextBoxAppendLine(ea.Message);
-            });
+            EventAggregator.Instance.Subscribe<LogErrorEvent>(ea =>
+           {
+               if (ea is not null)
+                   _statusAndTps1View.StatusTextBoxAppendLine(ea.Message);
+           });
 
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
                 ea => _statusAndTps1View.StatusTextBoxAppendLine($"Opened serial port {ea.Port}."));

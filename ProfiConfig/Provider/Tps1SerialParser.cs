@@ -1,12 +1,12 @@
-﻿using System;
-using System.Diagnostics;
+﻿using ProfiConfig.Events;
 using ProfiConfig.Utils;
-using ProfiConfig.Events;
-using System.Threading.Tasks;
+using System;
+using System.Diagnostics;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
-{ 
+{
     public class Tps1SerialParser : ITps1SerialParser
     {
         private enum Tps1WaitState
@@ -129,7 +129,6 @@ namespace ProfiConfig.Provider
             {
                 ctsTimeout.CancelAfter(timeout);
             }
-
             return await tcs.Task;
         }
 
@@ -167,7 +166,7 @@ namespace ProfiConfig.Provider
 
         private bool ResetBufferIfTrue(bool value)
         {
-            if(value)
+            if (value)
             {
                 _circularBuffer.Reset();
             }

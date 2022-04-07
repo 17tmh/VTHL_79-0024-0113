@@ -1,5 +1,5 @@
-﻿using System.Windows.Forms;
-using ProfiConfig.Model;
+﻿using ProfiConfig.Model;
+using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
@@ -22,7 +22,7 @@ namespace ProfiConfig.View
             FillWithAvailableDevices();
             _profinetDeviceComboBox.SelectedIndex = 0;
 #if DEBUG
-            _orderIdTextBox.Text = "123";
+            _orderIdTextBox.Text = "123456789";
 #endif
         }
 

@@ -2,16 +2,6 @@
 {
     public static class BoolExtensionMethods
     {
-        public static int ToInt(this bool value)
-        {
-            if (value == true)
-            {
-                return 1;
-            }
-            else
-            {
-                return 0;
-            }
-        }
+        public static int ToInt(this bool value) => value ? 1 : 0;
     }
 }

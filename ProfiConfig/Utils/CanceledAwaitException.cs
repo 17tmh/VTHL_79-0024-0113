@@ -9,9 +9,7 @@ namespace ProfiConfig.Utils
     {
         public CancellationToken Token { get; private set; }
 
-        public CanceledAwaitException()
-        {
-        }
+        public CanceledAwaitException() { }
 
         public CanceledAwaitException(CancellationToken token)
         {
@@ -23,16 +21,8 @@ namespace ProfiConfig.Utils
             Token = token;
         }
 
-        public CanceledAwaitException(string message) : base(message)
-        {
-        }
-
-        public CanceledAwaitException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
-
-        protected CanceledAwaitException(SerializationInfo info, StreamingContext context) : base(info, context)
-        {
-        }
+        public CanceledAwaitException(string message) : base(message) { }
+        public CanceledAwaitException(string message, Exception innerException) : base(message, innerException) { }
+        protected CanceledAwaitException(SerializationInfo info, StreamingContext context) : base(info, context) { }
     }
 }

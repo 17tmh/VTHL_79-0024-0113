@@ -4,9 +4,6 @@ namespace ProfiConfig.Utils
 {
     public static class MiscUtils
     {
-        public static string GetThreadId()
-        {
-            return $"ThreadId = {Thread.CurrentThread.ManagedThreadId}";
-        }
+        public static string GetThreadId() => $"ThreadId = {Thread.CurrentThread.ManagedThreadId}";
     }
 }

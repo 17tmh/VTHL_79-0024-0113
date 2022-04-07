@@ -1,12 +1,12 @@
-﻿using System;
-using System.Windows.Forms;
-using ProfiConfig.View;
-using ProfiConfig.Services;
+﻿using ProfiConfig.Events;
 using ProfiConfig.Model;
-using ProfiConfig.Events;
 using ProfiConfig.Properties;
+using ProfiConfig.Services;
 using ProfiConfig.Utils;
+using ProfiConfig.View;
+using System;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace ProfiConfig.Presenter
 {
@@ -150,12 +150,12 @@ namespace ProfiConfig.Presenter
 
         private void EvaluateSerialLeft(Int64 serialLeft)
         {
-            if(serialLeft == 0)
+            if (serialLeft == 0)
             {
                 throw new Exception("There are no more free MacAddresses and SerialNumbers left!\r\n" +
                                     "Please contact VTHL to get new ones.");
             }
-            else if(serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))
+            else if (serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))
             {
                 _messageBoxDisplayService.ShowInformation($"MacAddresses and SerialNumbers left for only {serialLeft} module(s).\r\n" +
                                                           $"Please contact VTHL to get more.");

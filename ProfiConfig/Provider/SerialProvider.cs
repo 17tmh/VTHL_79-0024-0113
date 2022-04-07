@@ -1,20 +1,20 @@
-﻿using System;
+﻿using ProfiConfig.Utils;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using ProfiConfig.Utils;
 
 namespace ProfiConfig.Provider
 {
     public class SerialProvider : ISerialProvider
     {
         private const int ReadBufferSize = 2048;
-        
+
         /// <summary>
-        /// Important background:
+        /// Important background on SerialPort class.
         /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
         /// </summary>
         private SerialPort _serialPort = new SerialPort();
@@ -105,7 +105,7 @@ namespace ProfiConfig.Provider
                     onDataReceived?.Invoke(buffer.SubArray(0, size));
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 if (!IsExpectedReadException(ex))
                     throw;
