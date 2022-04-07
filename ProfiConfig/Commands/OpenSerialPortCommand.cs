@@ -1,12 +1,11 @@
-﻿using System;
+﻿using ProfiConfig.Events;
+using ProfiConfig.Properties;
+using ProfiConfig.Provider;
+using ProfiConfig.Utils;
+using System;
 using System.Diagnostics;
 using System.IO;
-using ProfiConfig.Events;
-using ProfiConfig.Provider;
-using ProfiConfig.Properties;
 using System.Text;
-using System.Threading.Tasks;
-using ProfiConfig.Utils;
 
 namespace ProfiConfig.Commands
 {
@@ -20,7 +19,7 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);
         }
 
-        public override async void ExecuteAsync(object argument)
+        public override async void Execute(object argument)
         {
             Debug.Assert(IsEnabled);
             string port = (string)argument;
@@ -74,7 +73,7 @@ namespace ProfiConfig.Commands
                     return $"IOException. Something is wrong with the selected serial port {port}.";
                 default:
                     throw new UnreachableCodeException();
-            }   
+            }
         }
     }
 }

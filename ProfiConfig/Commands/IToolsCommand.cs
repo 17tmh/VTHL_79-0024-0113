@@ -7,6 +7,6 @@ namespace ProfiConfig.Commands
         bool IsEnabled { get; }
 
         void Init();
-        void ExecuteAsync(object argument);
+        void Execute(object argument);
     }
 }

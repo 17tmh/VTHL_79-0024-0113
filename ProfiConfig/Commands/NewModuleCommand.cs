@@ -1,9 +1,8 @@
-﻿using System;
-using System.Diagnostics;
-using ProfiConfig.Events;
+﻿using ProfiConfig.Events;
 using ProfiConfig.Services;
-using System.Linq;
 using ProfiConfig.Utils;
+using System;
+using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
@@ -19,7 +18,7 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => IsEnabled = false);
         }
 
-        public override async void ExecuteAsync(object modeObject)
+        public override async void Execute(object modeObject)
         {
             Debug.Assert(IsEnabled);
 
@@ -46,7 +45,7 @@ namespace ProfiConfig.Commands
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent("### New module: Finished. ###"));
             }
-            
+
         }
     }
 }

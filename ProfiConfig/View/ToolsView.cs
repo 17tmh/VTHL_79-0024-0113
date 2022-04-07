@@ -49,13 +49,13 @@ namespace ProfiConfig.View
         private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
         {
             WireIsEnabledSymmetric(command, comboBox);
-            comboBox.SelectedValueChanged += (_, _) => command.ExecuteAsync(comboBox.SelectedItem);
+            comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
         }
 
         private void WireButtonToCommand(Button button, IToolsCommand command, object arg)
         {
             WireIsEnabledSymmetric(command, button);
-            button.Click += (_, _) => command.ExecuteAsync(arg);
+            button.Click += (_, _) => command.Execute(arg);
         }
 
         private void WireIsEnabledSymmetric(IToolsCommand master, Control slave)

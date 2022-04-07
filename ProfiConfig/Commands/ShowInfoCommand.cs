@@ -1,5 +1,4 @@
-﻿using ProfiConfig.Events;
-using ProfiConfig.Services;
+﻿using ProfiConfig.Services;
 using System.Diagnostics;
 
 namespace ProfiConfig.Commands
@@ -14,7 +13,7 @@ namespace ProfiConfig.Commands
             WireIsEnabledSymmetricWith(otherCommand);
         }
 
-        public override void ExecuteAsync(object _)
+        public override void Execute(object _)
         {
             Debug.Assert(IsEnabled);
             _infoViewService.ShowInfo();

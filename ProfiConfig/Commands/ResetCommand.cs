@@ -1,10 +1,6 @@
 ﻿using ProfiConfig.Events;
-using ProfiConfig.Provider;
-using System.Diagnostics;
 using ProfiConfig.Services;
-using ProfiConfig.Utils;
-using System.Threading.Tasks;
-using System;
+using System.Diagnostics;
 
 namespace ProfiConfig.Commands
 {
@@ -19,7 +15,7 @@ namespace ProfiConfig.Commands
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => IsEnabled = true);
         }
 
-        public override async void ExecuteAsync(object _)
+        public override async void Execute(object _)
         {
             Debug.Assert(IsEnabled);
 

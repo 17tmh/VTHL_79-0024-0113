@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProfiConfig.View;
-using System.IO;
-using ProfiConfig.Properties;
-using System.Diagnostics;
+﻿using ProfiConfig.Properties;
 using ProfiConfig.Services;
+using ProfiConfig.View;
+using System;
+using System.Diagnostics;
+using System.IO;
 
 namespace ProfiConfig.Commands
 {
@@ -24,7 +20,7 @@ namespace ProfiConfig.Commands
             WireIsEnabledSymmetricWith(otherCommand);
         }
 
-        public override void ExecuteAsync(object argument)
+        public override void Execute(object argument)
         {
             Debug.Assert(IsEnabled);
 
