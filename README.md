@@ -3,9 +3,9 @@
 ## General Information
 - Configuration tool for VTHL PROFINET modules.
 - HL_EL: `\\euro1\rut\Turbo\VTHL\R&D\010_TECH\030_AUT\010_Product\000_HL\0024\0113`
-- Visual Studio
+- Visual Studio 2022
 - C#
-- .NET5
+- .NET 6
 
 ## Todo
 
@@ -18,7 +18,7 @@
 - Initial version of ProfiConfig.
 - Supported Devices:
   - ID: 0x0010
-- Build by publishing to folder `bin\Release\net5.0-windows\publish`.
+- Build by publishing to folder `bin\publish`.
 - Post-build events copy the necessary files to the publish folder.
 - These files include:
   - `gateway/Hs4A10_Tps1UartGateway.hex` - The firmware hex-file for the HS4-A10.
