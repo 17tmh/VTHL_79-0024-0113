@@ -127,7 +127,8 @@ namespace ProfiConfig.Services
         {
             var filePath = Resources.ReportsDirectoryPath + @"\" +
                            $"{CurrentModuleReport.TimestampInit.ToString("yyyy-MM-dd")}" +
-                           $"_ModuleReport_{CurrentModuleReport.SerialNumber}.json";
+                           $"_{CurrentModuleReport.HardwareSapNumber}" +
+                           $"_{CurrentModuleReport.SerialNumber}.json";
             File.WriteAllText(filePath, CurrentModuleReport.ToJson());
         }
     }
