@@ -13,6 +13,14 @@
     <Version>0.0.0</Version>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <WarningLevel>5</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <WarningLevel>5</WarningLevel>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="System.IO.Ports" Version="6.0.0" />
   </ItemGroup>
@@ -54,7 +62,7 @@
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="echo &quot;Post-build start&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(OutDir)configdata&quot;&#xD;&#xA;mkdir &quot;$(OutDir)gateway&quot;&#xD;&#xA;mkdir &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(OutDir)&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot; &quot;$(OutDir)configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(OutDir)gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\Release\net5.0-windows\publish&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\configdata&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\gateway&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(ProjectDir)bin\Release\net5.0-windows\publish&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot;  &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(ProjectDir)bin\Release\net5.0-windows\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Post-build end&quot;" />
+    <Exec Command="echo &quot;Post-build start&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(OutDir)configdata&quot;&#xD;&#xA;mkdir &quot;$(OutDir)gateway&quot;&#xD;&#xA;mkdir &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(OutDir)&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot; &quot;$(OutDir)configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(OutDir)gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot;   &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot;               &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot;   &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Post-build end&quot;" />
   </Target>
 
 </Project>
