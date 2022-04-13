@@ -11,6 +11,7 @@
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
     <Win32Resource />
     <Version>0.0.0</Version>
+	<PublishSingleFile>true</PublishSingleFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
