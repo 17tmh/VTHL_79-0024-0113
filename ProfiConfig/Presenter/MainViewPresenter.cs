@@ -81,7 +81,7 @@ namespace ProfiConfig.Presenter
             {
                 _mainView.Enabled = false;
 
-                ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFilePath);
+                ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFile);
                 ProfiConfigSettings.CurrentSettings.ValidateManufacturer();
                 ProfiConfigSettings.CurrentSettings.ValidateMacSerialRatio();
 #if RELEASE

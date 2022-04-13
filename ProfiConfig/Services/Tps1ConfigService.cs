@@ -29,7 +29,7 @@ namespace ProfiConfig.Services
 
         public void ProcessSelectedDevice()
         {
-            _configXmlFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.ConfigXmlFile;
+            _configXmlFilePath = Resources.ConfigDataDirectory + ProfinetDeviceInfo.CurrentDevice.ConfigXmlFile;
         }
 
         public void ValidateFiles()

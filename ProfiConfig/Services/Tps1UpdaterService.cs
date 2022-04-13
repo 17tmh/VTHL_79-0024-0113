@@ -28,9 +28,9 @@ namespace ProfiConfig.Services
 
         public void ConsumeSelectedDevice()
         {
-            _tps1UpdaterControlFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.Tps1UpdaterControlFile;
-            _updaterImageFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.UpdaterImageFile;
-            _targetImageFilePath = Resources.ConfigDataDirectoryPath + @"\" + ProfinetDeviceInfo.CurrentDevice.TargetImageFile;
+            _tps1UpdaterControlFilePath = Resources.ConfigDataDirectory + ProfinetDeviceInfo.CurrentDevice.Tps1UpdaterControlFile;
+            _updaterImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceInfo.CurrentDevice.UpdaterImageFile;
+            _targetImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceInfo.CurrentDevice.TargetImageFile;
 
             if (File.Exists(_tps1UpdaterControlFilePath))
             {

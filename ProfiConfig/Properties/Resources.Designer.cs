@@ -19,7 +19,7 @@ namespace ProfiConfig.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -61,11 +61,11 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\configdata.
+        ///   Looks up a localized string similar to configdata\.
         /// </summary>
-        internal static string ConfigDataDirectoryPath {
+        internal static string ConfigDataDirectory {
             get {
-                return ResourceManager.GetString("ConfigDataDirectoryPath", resourceCulture);
+                return ResourceManager.GetString("ConfigDataDirectory", resourceCulture);
             }
         }
         
@@ -88,29 +88,29 @@ namespace ProfiConfig.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\ProfiConfigSettings.json.
+        ///   Looks up a localized string similar to ProfiConfigSettings.json.
         /// </summary>
-        internal static string ProfiConfigSettingsFilePath {
+        internal static string ProfiConfigSettingsFile {
             get {
-                return ResourceManager.GetString("ProfiConfigSettingsFilePath", resourceCulture);
+                return ResourceManager.GetString("ProfiConfigSettingsFile", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\reports.
+        ///   Looks up a localized string similar to reports\.
         /// </summary>
-        internal static string ReportsDirectoryPath {
+        internal static string ReportsDirectory {
             get {
-                return ResourceManager.GetString("ReportsDirectoryPath", resourceCulture);
+                return ResourceManager.GetString("ReportsDirectory", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .\savedlogs.
+        ///   Looks up a localized string similar to savedlogs\.
         /// </summary>
-        internal static string SavedLogsDirectoryPath {
+        internal static string SavedLogsDirectory {
             get {
-                return ResourceManager.GetString("SavedLogsDirectoryPath", resourceCulture);
+                return ResourceManager.GetString("SavedLogsDirectory", resourceCulture);
             }
         }
         
