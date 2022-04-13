@@ -18,7 +18,8 @@
 - Initial version of ProfiConfig.
 - Supported Devices:
   - ID: 0x0010
-- Build by publishing to folder `bin\publish`.
+- Deploy to folder `bin\publish` via command line:
+  - `dotnet publish -o bin\publish -c Release --runtime win-x86 --self-contained true`
 - Post-build events copy the necessary files to the publish folder.
 - These files include:
   - `gateway/Hs4A10_Tps1UartGateway.hex` - The firmware hex-file for the HS4-A10.
