@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Commands;
+using ProfiConfig.Events;
 using ProfiConfig.Services;
 using ProfiConfig.View;
 using System;
@@ -18,6 +19,8 @@ namespace ProfiConfig.Presenter
             {
                 command.Value.Init();
             }
+
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => toolsView.ResetSerialPortComboBoxText());
         }
     }
 }

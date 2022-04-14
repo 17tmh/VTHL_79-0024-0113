@@ -7,7 +7,9 @@ namespace ProfiConfig.View
 {
     public interface IToolsView
     {
-        public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands);
+        void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands);
         void WireLights(ICleanupService cleanupService);
+
+        void ResetSerialPortComboBoxText();
     }
 }

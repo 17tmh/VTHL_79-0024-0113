@@ -10,9 +10,11 @@ namespace ProfiConfig.View
 {
     public partial class ToolsView : UserControl, IToolsView
     {
+        private readonly string _serialPortComboBoxDefaultText;
         public ToolsView()
         {
             InitializeComponent();
+            _serialPortComboBoxDefaultText = _serialPortComboBox.Text;
             _serialPortComboBox.DropDown += (_, _) => FillWithAvailableSerialPorts();
         }
 
@@ -67,6 +69,11 @@ namespace ProfiConfig.View
                     slave.SetEnablePropertyThreadSafe(master.IsEnabled, false);
                 }
             };
+        }
+
+        public void ResetSerialPortComboBoxText()
+        {
+            _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
         }
     }
 }
