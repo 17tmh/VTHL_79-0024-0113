@@ -69,6 +69,7 @@ namespace ProfiConfig.Services
                 }
 
                 await Launch(_ctsRun.Token);
+                Application.UseWaitCursor = true;
                 await EraseFlash(_ctsRun.Token);
 
                 if (mode == Mode.EraseFlash)
@@ -95,6 +96,7 @@ namespace ProfiConfig.Services
                     _ctsRun.Dispose();
                     _tcsRun.TrySetResult();
                 }
+                Application.UseWaitCursor = false;
             }
 
         }
