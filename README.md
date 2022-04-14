@@ -3,34 +3,45 @@
 ## General Information
 - Configuration tool for VTHL PROFINET modules.
 - HL_EL: `\\euro1\rut\Turbo\VTHL\R&D\010_TECH\030_AUT\010_Product\000_HL\0024\0113`
+- Azure: https://dev.azure.com/VoithMain/VTHL_Projects/_git/79-0024-0113
 - Toolchain:
   - Visual Studio 2022
   - C#
   - .NET 6
+ 
+![missing](main_screen.png)
 
 ## Todo
-
 - Maybe include an Installer project
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
 - Reconsider a (small) state machine for handling errors (and the traffic lights!) in the application in a more concise way.
 
-## Release V1.0.0
+## New Release Instructions
+- Create release branch
+- Change the version from `V0.0.0` to the the new version
+- Publish (see below)
 
+## Release V1.0.0
+### Run test
+- Open shell in directory `ProfiConfig.Tests/`
+- Run `dotnet test`
+
+### Build for deployment
+- Open shell in directory `ProfiConfig/`
+- Run `dotnet publish -o bin/publish/ -c Release --runtime win-x86 --self-contained true`
+- ... to publish to directory `ProfiConfig/bin/publish/`
+- Post-build events copy the files from `ProfiConfig/ToCopy/` to the publish folder
+
+### Notes
 - Initial version of ProfiConfig.
 - Supported Devices:
   - ID: 0x0010
-- Testing
-  - Open command line in `.ProfiConfig.Tests`
-  - Run all test with: `dotnet test`
-- Deployment
-  - Open command line in `./ProfiConfig`
-  - Publish to `./ProfiConfig/bin/publish` with:
-  - `dotnet publish -o bin\publish -c Release --runtime win-x86 --self-contained true`
-- Post-build events copy the necessary files to the publish folder.
-- These files include:
-  - `gateway/Hs4A10_Tps1UartGateway.hex` - The firmware hex-file for the HS4-A10.
-  - `testing/IPPNIO_smart_control.xml` - The configuration file for the testing tool "Profinet Smart Control Express".
-- Customize the file `ProfiConfigSettings.json` with valid ranges for MacAddress and SerialNumber.
+- Including:
+  - The firmware hex file for the HS4-A10
+    - `gateway/Hs4A10_Tps1UartGateway.hex`
+  - The project file for the testing tool "Profinet Smart Control Express"
+    - `testing/IPPNIO_smart_control.xml`
+- Template for file `ProfiConfigSettings.json`:
 
 ```json
 {
@@ -47,10 +58,12 @@
 }
 ```
 
-- Allowed manufacturers are:
+- Insert valid ranges for MacAddress and SerialNumber
+- Insert valid manufacturer:
   - `"Rossmanith (1EA)"`
   - `"Innotech (1UB)"`
+- Directory for documentation of given away SerialNumbers / MacAddresses and the configured modules:
+  `\\euro1\rut\Turbo\VTHL\R&D\010_TECH\030_AUT\010_Product\000_HL\0004\0018\00\prod\`
+  
+  
 
-## Screenshot
-
-![missing](main_screen.png)
