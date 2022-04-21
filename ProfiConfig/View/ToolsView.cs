@@ -48,19 +48,19 @@ namespace ProfiConfig.View
             WireButtonToCommand(_saveLogsButton, commands[typeof(SaveLogsCommand)], null);
         }
 
-        private void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
+        private static void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
         {
             WireIsEnabledSymmetric(command, comboBox);
             comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
         }
 
-        private void WireButtonToCommand(Button button, IToolsCommand command, object arg)
+        private static void WireButtonToCommand(Button button, IToolsCommand command, object arg)
         {
             WireIsEnabledSymmetric(command, button);
             button.Click += (_, _) => command.Execute(arg);
         }
 
-        private void WireIsEnabledSymmetric(IToolsCommand master, Control slave)
+        private static void WireIsEnabledSymmetric(IToolsCommand master, Control slave)
         {
             master.PropertyChanged += (_, ea) =>
             {

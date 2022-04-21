@@ -17,15 +17,15 @@ namespace ProfiConfig.Provider
         /// Important background on SerialPort class.
         /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
         /// </summary>
-        private SerialPort _serialPort = new SerialPort();
+        private SerialPort _serialPort = new();
 
-        private object _openLock = new object();
-        private CancellationTokenSource _ctsOpen = new CancellationTokenSource();
-        private TaskCompletionSource _tcsOpen = new TaskCompletionSource();
+        private readonly object _openLock = new();
+        private CancellationTokenSource _ctsOpen = new();
+        private TaskCompletionSource _tcsOpen = new();
 
-        private object _readingLock = new object();
-        private CancellationTokenSource _ctsReading = new CancellationTokenSource();
-        private TaskCompletionSource _tcsReading = new TaskCompletionSource();
+        private readonly object _readingLock = new();
+        private CancellationTokenSource _ctsReading = new();
+        private TaskCompletionSource _tcsReading = new();
 
         public SerialProvider()
         {
@@ -122,7 +122,7 @@ namespace ProfiConfig.Provider
             }
         }
 
-        private void PrintDebugInfo(Exception ex)
+        private static void PrintDebugInfo(Exception ex)
         {
             Debug.WriteLine("###### User Code Debug Start ######");
             Debug.WriteLine("Exception thrown in SerialProvider.Read():");
@@ -140,7 +140,7 @@ namespace ProfiConfig.Provider
             Debug.WriteLine("###### User Code Debug Stop ######");
         }
 
-        private bool IsExpectedReadException(Exception ex)
+        private static bool IsExpectedReadException(Exception ex)
         {
             return ex is TaskCanceledException || ex is CanceledAwaitException;
         }

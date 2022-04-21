@@ -31,7 +31,7 @@ namespace ProfiConfig.Commands
         {
             otherCommand.PropertyChanged += (_, ea) =>
             {
-                if (ea.PropertyName == "IsEnabled")
+                if (ea.PropertyName == nameof(IsEnabled))
                 {
                     IsEnabled = otherCommand.IsEnabled;
                 }
@@ -42,7 +42,7 @@ namespace ProfiConfig.Commands
         {
             otherCommand.PropertyChanged += (_, ea) =>
             {
-                if (ea.PropertyName == "IsEnabled")
+                if (ea.PropertyName == nameof(IsEnabled))
                 {
                     IsEnabled = !otherCommand.IsEnabled;
                 }
@@ -51,7 +51,7 @@ namespace ProfiConfig.Commands
 
         public void Init()
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("IsEnabled"));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEnabled)));
         }
 
         public abstract void Execute(object argument);
