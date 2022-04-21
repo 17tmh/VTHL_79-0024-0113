@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace ProfiConfig.Commands
 {
@@ -16,9 +17,14 @@ namespace ProfiConfig.Commands
                 if (_isEnabled != value)
                 {
                     _isEnabled = value;
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("IsEnabled"));
+                    RaisePropertyChanged();
                 }
             }
+        }
+
+        private void RaisePropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         protected void WireIsEnabledSymmetricWith(IToolsCommand otherCommand)
