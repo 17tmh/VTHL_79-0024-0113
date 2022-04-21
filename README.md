@@ -15,6 +15,8 @@
 - Maybe include an Installer project
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
 - Reconsider a (small) state machine for handling errors (and the traffic lights!) in the application in a more concise way.
+- Implement proper MVVM
+- Check the `Task List` in Visual Studio to find TODOs in the code
 
 ## New Release Instructions
 - Create release branch

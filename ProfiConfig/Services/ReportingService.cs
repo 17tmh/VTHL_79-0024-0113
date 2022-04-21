@@ -105,7 +105,7 @@ namespace ProfiConfig.Services
 
         private string[] GetMatchingOrderReports()
         {
-            // TODO: Check if timestamp in the filename (just the date) is plausible.
+            // TODO: Make sure that timestamp in the filename (just the date) is plausible.
             var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
             string orderRegex = $@"20\d\d-[01]\d-[0123]\d_OrderReport_" +
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +

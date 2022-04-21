@@ -81,6 +81,8 @@ namespace ProfiConfig.Presenter
             {
                 _mainView.Enabled = false;
 
+                // TODO: Make sure that NextFreeMacAddress and NextFreeSerialNumber are within their Min-Max range.
+                // TODO: Make sure that TimestampLastModified is later (or equal) than TimestampCreated.
                 ProfiConfigSettings.LoadCurrentSettings(Resources.ProfiConfigSettingsFile);
                 ProfiConfigSettings.CurrentSettings.ValidateManufacturer();
                 ProfiConfigSettings.CurrentSettings.ValidateMacSerialRatio();
