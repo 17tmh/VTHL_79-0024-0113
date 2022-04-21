@@ -71,7 +71,7 @@ namespace ProfiConfig.View
             };
         }
 
-        // TODO: Make sure that this function ust also be called when opening the port fails.
+        // TODO: Make sure that this function is also called when opening the port fails.
         public void ResetSerialPortComboBoxText()
         {
             _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
