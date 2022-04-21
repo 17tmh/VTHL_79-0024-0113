@@ -10,7 +10,7 @@
     <Copyright>© Voith 2022</Copyright>
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
     <Win32Resource />
-    <Version>0.0.0</Version>
+    <Version>1.0.0</Version>
 	<PublishSingleFile>true</PublishSingleFile>
   </PropertyGroup>
 
