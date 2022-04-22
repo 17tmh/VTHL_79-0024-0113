@@ -95,7 +95,7 @@ namespace ProfiConfig.Services
         {
             var nowLocal = DateTimeOffset.Now;
             var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
-            CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal.ToString("yyyy-MM-dd")}" +
+            CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, ProfiConfigSettings.CurrentSettings.Manufacturer, CurrentOrderId);
@@ -125,7 +125,7 @@ namespace ProfiConfig.Services
         public void WriteModuleReport()
         {
             var filePath = Resources.ReportsDirectory +
-                           $"{CurrentModuleReport.TimestampInit.ToString("yyyy-MM-dd")}" +
+                           $"{CurrentModuleReport.TimestampInit:yyyy-MM-dd}" +
                            $"_{CurrentModuleReport.HardwareSapNumber}" +
                            $"_{CurrentModuleReport.SerialNumber}.json";
             File.WriteAllText(filePath, CurrentModuleReport.ToJson());
