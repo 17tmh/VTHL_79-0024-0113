@@ -12,7 +12,7 @@ namespace ProfiConfig.Model
             {
                 return result;
             }
-            throw new JsonException($"Invalid {nameof(typeToConvert)}.");
+            throw new JsonException($"Invalid {typeToConvert.FullName}.");
         }
 
         public override void Write(Utf8JsonWriter writer, ManufacturerInfo value, JsonSerializerOptions options)
