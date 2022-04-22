@@ -1,5 +1,4 @@
 ﻿using ProfiConfig.Utils;
-using System;
 using System.Windows.Forms;
 
 namespace ProfiConfig.View
@@ -7,7 +6,7 @@ namespace ProfiConfig.View
     public partial class StatusAndTps1View : UserControl, IStatusAndTps1View
     {
         public string StatusText { get => _statusTextBox.Text; }
-        public string Tps1UartText { get => _tps1UartTextBox.Text;}
+        public string Tps1UartText { get => _tps1UartTextBox.Text; }
 
         public StatusAndTps1View()
         {

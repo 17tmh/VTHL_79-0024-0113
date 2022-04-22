@@ -1,7 +1,6 @@
-﻿using System;
-using System.Windows.Forms;
-using ProfiConfig.Model;
+﻿using ProfiConfig.Model;
 using ProfiConfig.View;
+using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {
@@ -55,7 +54,7 @@ namespace ProfiConfig.Services
 
         private bool TryGetDevice(SessionView sessionView)
         {
-            if(sessionView.Device is ProfinetDeviceInfo)
+            if (sessionView.Device is ProfinetDeviceInfo)
             {
                 Device = (ProfinetDeviceInfo)sessionView.Device;
                 return true;

@@ -1,11 +1,10 @@
 ﻿using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using System;
-using System.Diagnostics;
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Linq;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace ProfiConfig.Services
 {
@@ -32,7 +31,7 @@ namespace ProfiConfig.Services
             {
                 case 0:
                     CreateNewOrderReport();
-                    IsNewReport =  true;
+                    IsNewReport = true;
                     break;
                 case 1:
                     LoadExistingOrderReport(matchingOrderReports[0]);

@@ -7,14 +7,13 @@ namespace ProfiConfig.Events
     public class EventAggregator : IEventAggregator
     {
         private static readonly IEventAggregator instance = new EventAggregator();
-        public static IEventAggregator Instance { get { return instance; } }
+        public static IEventAggregator Instance { get => instance; }
 
-        private readonly ConcurrentDictionary<Type, List<object>> subscriptions = new ConcurrentDictionary<Type, List<object>>();
+        private readonly ConcurrentDictionary<Type, List<object>> subscriptions = new();
 
         public void Publish<T>(T message) where T : IApplicationEvent
         {
-            List<object> subscribers;
-            if (subscriptions.TryGetValue(typeof(T), out subscribers))
+            if (subscriptions.TryGetValue(typeof(T), out List<object> subscribers))
             {
                 // To Array creates a copy in case someone unsubscribes in their own handler
                 foreach (var subscriber in subscribers.ToArray())
@@ -35,8 +34,7 @@ namespace ProfiConfig.Events
 
         public void Unsubscribe<T>(Action<T> action) where T : IApplicationEvent
         {
-            List<object> subscribers;
-            if (subscriptions.TryGetValue(typeof(T), out subscribers))
+            if (subscriptions.TryGetValue(typeof(T), out List<object> subscribers))
             {
                 lock (subscribers)
                 {
@@ -45,9 +43,6 @@ namespace ProfiConfig.Events
             }
         }
 
-        public void Dispose()
-        {
-            subscriptions.Clear();
-        }
+        public void Dispose() => subscriptions.Clear();
     }
 }

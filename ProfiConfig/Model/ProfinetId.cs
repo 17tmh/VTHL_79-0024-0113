@@ -1,11 +1,11 @@
-﻿using System;
+﻿using ProfiConfig.Utils;
+using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using ProfiConfig.Utils;
 
 namespace ProfiConfig.Model
 {
-    public class ProfinetId: IEquatable<ProfinetId>, IComparable<ProfinetId>
+    public class ProfinetId : IEquatable<ProfinetId>, IComparable<ProfinetId>
     {
         private static readonly Regex RegexPattern = new(@"^0x([0-9a-fA-F]{4})$");
 

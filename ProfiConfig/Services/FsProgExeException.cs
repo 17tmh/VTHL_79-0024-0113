@@ -17,7 +17,7 @@ namespace ProfiConfig.Services
             ExitCode = exitCode;
         }
 
-        public FsProgExeException(int exitCode, string message) : this (message)
+        public FsProgExeException(int exitCode, string message) : this(message)
         {
             ExitCode = exitCode;
         }

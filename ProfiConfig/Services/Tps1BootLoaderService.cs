@@ -1,11 +1,11 @@
-﻿using System;
+﻿using ProfiConfig.Properties;
+using ProfiConfig.Provider;
+using ProfiConfig.Utils;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using ProfiConfig.Properties;
-using ProfiConfig.Provider;
-using ProfiConfig.Utils;
 
 namespace ProfiConfig.Services
 {
@@ -65,7 +65,7 @@ namespace ProfiConfig.Services
                 for (int i = 1; i <= 5; i++)
                 {
                     Task firstFinished = await Task.WhenAny(download, progress);
-                    if(firstFinished == progress)
+                    if (firstFinished == progress)
                     {
                         try
                         {
@@ -93,7 +93,7 @@ namespace ProfiConfig.Services
             }
             catch (CanceledAwaitException)
             {
-                if(token.IsCancellationRequested)
+                if (token.IsCancellationRequested)
                     throw new OperationCanceledException("Download file cancelled!");
                 else if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException("Download file timeout!");
