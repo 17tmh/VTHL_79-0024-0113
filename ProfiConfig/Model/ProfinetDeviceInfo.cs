@@ -39,8 +39,10 @@ namespace ProfiConfig.Model
                 "TPS_Target_Debug_D1507.img"
                 );
 
-            _devices = new List<ProfinetDeviceInfo>();
-            _devices.Add(_profinetDevice_0x0584_0x0010);
+            _devices = new List<ProfinetDeviceInfo>
+            {
+                _profinetDevice_0x0584_0x0010
+            };
         }
 
         public static ProfinetDeviceInfo[] GetAllDevices()

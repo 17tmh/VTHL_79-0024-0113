@@ -8,8 +8,8 @@ namespace ProfiConfig.Model
 {
     public class MacAddress : IEquatable<MacAddress>, IComparable<MacAddress>
     {
-        public static readonly MacAddress Min = new MacAddress(0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
-        public static readonly MacAddress Max = new MacAddress(0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF);
+        public static readonly MacAddress Min = new(0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
+        public static readonly MacAddress Max = new(0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF);
         public static readonly string RegexPattern = @"^([0-9a-fA-F][0-9a-fA-F]" + Seperator + @"){5}([0-9a-fA-F][0-9a-fA-F])$";
         public const char Seperator = ':';
         public const int NumberOfBytes = 6;
@@ -19,7 +19,7 @@ namespace ProfiConfig.Model
         public MacAddress(Int64 addressAsInt)
         {
             if (addressAsInt > Max.AsInt)
-                throw new ArgumentOutOfRangeException("No valid MAC address.");
+                throw new ArgumentOutOfRangeException(nameof(addressAsInt), "Must not be greater than 0xFFFFFFFFFFFF.");
 
             AsInt = addressAsInt;
         }
@@ -73,7 +73,7 @@ namespace ProfiConfig.Model
 
         public MacAddress GetIncremented(int increment)
         {
-            MacAddress incremented = new MacAddress(AsInt + increment);
+            MacAddress incremented = new(AsInt + increment);
             if (incremented.AsInt > Max.AsInt)
                 throw new ArgumentException($"Incremented MacAddress would be greater than MacAddress.Max.");
 

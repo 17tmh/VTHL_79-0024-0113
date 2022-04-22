@@ -7,7 +7,7 @@ namespace ProfiConfig.Model
 {
     public class ProfinetId: IEquatable<ProfinetId>, IComparable<ProfinetId>
     {
-        private static readonly Regex RegexPattern = new Regex(@"^0x([0-9a-fA-F]{4})$");
+        private static readonly Regex RegexPattern = new(@"^0x([0-9a-fA-F]{4})$");
 
         private UInt16 Id { get; }
 

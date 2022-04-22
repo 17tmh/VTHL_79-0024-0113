@@ -20,9 +20,11 @@ namespace ProfiConfig.Model
             Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
             Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
 
-            _manufacturers = new List<ManufacturerInfo>();
-            _manufacturers.Add(Manufacturer_Rossmanith);
-            _manufacturers.Add(Manufacturer_Innotech);
+            _manufacturers = new List<ManufacturerInfo>
+            {
+                Manufacturer_Rossmanith,
+                Manufacturer_Innotech
+            };
         }
 
         public static bool IsValidManufacturer(ManufacturerInfo manufacturerUnderTest)

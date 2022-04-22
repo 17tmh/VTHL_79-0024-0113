@@ -17,9 +17,7 @@ namespace ProfiConfig.Utils
         public CircularByteBuffer(int size, byte initValue)
         {
             if (size < 1)
-            {
-                throw new ArgumentOutOfRangeException("Argument \"size\" must be greater than one.");
-            }
+                throw new ArgumentOutOfRangeException(nameof(size), "Must be greater than one.");
 
             Size = size;
             InitValue = initValue;

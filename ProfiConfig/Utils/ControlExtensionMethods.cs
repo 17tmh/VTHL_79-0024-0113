@@ -7,7 +7,7 @@ namespace ProfiConfig.Utils
     {
         public static void SetEnablePropertyThreadSafe(this Control control, bool value, bool runAsync)
         {
-            Action<bool> setEnablePropertyAction = new Action<bool>(x => control.Enabled = x);
+            Action<bool> setEnablePropertyAction = new(x => control.Enabled = x);
             control.RunActionThreadSafe<bool>(setEnablePropertyAction, value, runAsync);
         }
 

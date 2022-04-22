@@ -41,7 +41,7 @@ namespace ProfiConfig.Services
             _controlFileContentTarget = GenerateConrolFileContent(updateTarget: true);
         }
 
-        private string GenerateConrolFileContent(bool updateTarget)
+        private static string GenerateConrolFileContent(bool updateTarget)
         {
             return $"UpdateTarget  = {updateTarget.ToInt()}\r\n" +
                    $"TargetFName   = {ProfinetDeviceInfo.CurrentDevice.TargetImageFile}\r\n" +
