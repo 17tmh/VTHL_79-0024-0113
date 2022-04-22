@@ -20,8 +20,8 @@ namespace ProfiConfig.Services
         private readonly ISerialProvider _serialProvider;
         private readonly ITps1SerialParser _tps1SerialParser;
 
-        private string _tps1EraseFlashFilePath;
-        private string _tps1StarterFilePath;
+        private readonly string _tps1EraseFlashFilePath;
+        private readonly string _tps1StarterFilePath;
 
         public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1SerialParser tps1SerialParser)
         {

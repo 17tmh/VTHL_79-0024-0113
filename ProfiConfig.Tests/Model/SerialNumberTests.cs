@@ -22,7 +22,7 @@ namespace ProfiConfig.Model
         [TestCase("01234567891234567")]
         public void Should_not_be_parsable(string input)
         {
-            Assert.That(SerialNumber.TryParse(input, out SerialNumber result), Is.False);
+            Assert.That(SerialNumber.TryParse(input, out _), Is.False);
         }
 
         [Test]

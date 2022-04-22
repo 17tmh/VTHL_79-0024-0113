@@ -27,7 +27,7 @@ namespace ProfiConfig.Services
         public void LoadCurrentOrderReport()
         {
             var matchingOrderReports = GetMatchingOrderReports();
-            switch (matchingOrderReports.Count())
+            switch (matchingOrderReports.Length)
             {
                 case 0:
                     CreateNewOrderReport();

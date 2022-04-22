@@ -54,9 +54,9 @@ namespace ProfiConfig.Services
 
         private bool TryGetDevice(SessionView sessionView)
         {
-            if (sessionView.Device is ProfinetDeviceInfo)
+            if (sessionView.Device is ProfinetDeviceInfo device)
             {
-                Device = (ProfinetDeviceInfo)sessionView.Device;
+                Device = device;
                 return true;
             }
             else

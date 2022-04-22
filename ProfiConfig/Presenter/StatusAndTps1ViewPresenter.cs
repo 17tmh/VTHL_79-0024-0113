@@ -6,7 +6,7 @@ namespace ProfiConfig.Presenter
 {
     public class StatusAndTps1ViewPresenter
     {
-        IStatusAndTps1View _statusAndTps1View;
+        private readonly IStatusAndTps1View _statusAndTps1View;
 
         public StatusAndTps1ViewPresenter(IStatusAndTps1View statusAndTps1View)
         {
@@ -43,7 +43,7 @@ namespace ProfiConfig.Presenter
                 ea => _statusAndTps1View.Tps1UartTextBoxAppend(ea.Data.Replace("\n\r", "\r\n")));
         }
 
-        private string GetWelcomeMessage()
+        private static string GetWelcomeMessage()
         {
             return $"###################################\r\n" +
                    $"\r\n" +

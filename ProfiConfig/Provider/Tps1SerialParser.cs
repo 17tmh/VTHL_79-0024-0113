@@ -31,12 +31,12 @@ namespace ProfiConfig.Provider
         private readonly IEventAggregator _eventAggregator;
         private readonly ICircularByteBuffer _circularBuffer;
 
-        private TaskCompletionSource<bool> _tcsEnterBootloader = new TaskCompletionSource<bool>();
-        private TaskCompletionSource<bool> _tcsDownloadProgress = new TaskCompletionSource<bool>();
-        private TaskCompletionSource<bool> _tcsExpectConfiguration = new TaskCompletionSource<bool>();
-        private TaskCompletionSource<bool> _tcsExpectUpdaterImage = new TaskCompletionSource<bool>();
-        private TaskCompletionSource<bool> _tcsExpectTargetImage = new TaskCompletionSource<bool>();
-        private TaskCompletionSource<bool> _tcsSuccessfulConfiguration = new TaskCompletionSource<bool>();
+        private TaskCompletionSource<bool> _tcsEnterBootloader = new();
+        private TaskCompletionSource<bool> _tcsDownloadProgress = new();
+        private TaskCompletionSource<bool> _tcsExpectConfiguration = new();
+        private TaskCompletionSource<bool> _tcsExpectUpdaterImage = new();
+        private TaskCompletionSource<bool> _tcsExpectTargetImage = new();
+        private TaskCompletionSource<bool> _tcsSuccessfulConfiguration = new();
 
         static Tps1SerialParser()
         {
@@ -128,8 +128,8 @@ namespace ProfiConfig.Provider
         {
             TaskCompletionSource<bool> tcs = NewTcs(state);
 
-            Action onTimeout = () => tcs.TrySetException(new TimeoutException());
-            Action onToken = () => tcs.TrySetException(new OperationCanceledException());
+            void onTimeout() => tcs.TrySetException(new TimeoutException());
+            void onToken() => tcs.TrySetException(new OperationCanceledException());
 
             var ctsTimeout = new CancellationTokenSource();
             using var regTimeout = ctsTimeout.Token.Register(onTimeout);
@@ -143,7 +143,7 @@ namespace ProfiConfig.Provider
 
         private TaskCompletionSource<bool> NewTcs(Tps1WaitState state)
         {
-            TaskCompletionSource<bool> tcs = new TaskCompletionSource<bool>();
+            TaskCompletionSource<bool> tcs = new();
 
             switch (state)
             {

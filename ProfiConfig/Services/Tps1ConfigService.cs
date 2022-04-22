@@ -12,8 +12,8 @@ namespace ProfiConfig.Services
 {
     public class Tps1ConfigService : ITps1ConfigService
     {
-        private IPAddress _destinationIp;
-        private IPAddress _sourceIp;
+        private readonly IPAddress _destinationIp;
+        private readonly IPAddress _sourceIp;
         private string _configXmlFilePath;
 
         private readonly IReportingService _reportingService;
@@ -69,7 +69,7 @@ namespace ProfiConfig.Services
 
         private ProcessStartInfo SetUpProcess()
         {
-            ProcessStartInfo info = new ProcessStartInfo();
+            ProcessStartInfo info = new();
             info.FileName = ProfiConfigSettings.CurrentSettings.FsprogExePath;
             info.ArgumentList.Add(_configXmlFilePath);
             info.ArgumentList.Add(_destinationIp.ToString());
@@ -86,12 +86,12 @@ namespace ProfiConfig.Services
             return await IsPingableAsync(_destinationIp, 6, token);
         }
 
-        private async Task<bool> IsPingableAsync(IPAddress address, int numberOfAttempts, CancellationToken token)
+        private static async Task<bool> IsPingableAsync(IPAddress address, int numberOfAttempts, CancellationToken token)
         {
             for (int i = 0; i < numberOfAttempts; i++)
             {
                 token.ThrowIfCancellationRequested();
-                using Ping pinger = new Ping();
+                using Ping pinger = new();
                 PingReply pingReply = await pinger.SendPingAsync(address, 500);
                 if (pingReply.Status == IPStatus.Success)
                 {
