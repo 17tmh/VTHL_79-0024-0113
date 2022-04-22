@@ -221,7 +221,9 @@ namespace ProfiConfig.Provider
 
         public async Task WriteLine(string line, CancellationToken token)
         {
-            await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2)).CancelAwait(token);
+            await Task.Run(() =>
+                    _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2),
+                    CancellationToken.None).CancelAwait(token);
         }
     }
 }

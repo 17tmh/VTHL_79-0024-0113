@@ -31,11 +31,16 @@ namespace ProfiConfig.Model
 
         static ProfiConfigSettings()
         {
-            _jsonOptions = new JsonSerializerOptions();
-            _jsonOptions.WriteIndented = true;
-            _jsonOptions.Converters.Add(new MacAddressJsonConverter());
-            _jsonOptions.Converters.Add(new SerialNumberJsonConverter());
-            _jsonOptions.Converters.Add(new ManufacturerInfoJsonConverter());
+            _jsonOptions = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Converters =
+                {
+                    new MacAddressJsonConverter(),
+                    new SerialNumberJsonConverter(),
+                    new ManufacturerInfoJsonConverter()
+                }
+            };
         }
 
         [JsonConstructor]
