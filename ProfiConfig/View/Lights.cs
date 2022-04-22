@@ -14,9 +14,9 @@ namespace ProfiConfig.View
 
         private const int LightsPadding = 5;
 
-        private SolidBrush _greyBrush = new SolidBrush(Color.Gray);
-        private SolidBrush _greenBrush = new SolidBrush(Color.Green);
-        private SolidBrush _redBrush = new SolidBrush(Color.Crimson);
+        private readonly SolidBrush _greyBrush = new(Color.Gray);
+        private readonly SolidBrush _greenBrush = new(Color.Green);
+        private readonly SolidBrush _redBrush = new(Color.Crimson);
 
         private Rectangle _rectForGreen;
         private Rectangle _rectForRed;

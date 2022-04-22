@@ -5,7 +5,7 @@ namespace ProfiConfig.Services
 {
     public class MessageBoxDisplayService : IMessageBoxDisplayService
     {
-        string _appName = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product;
+        private readonly string _appName = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product;
 
         public void ShowInformation(string message)
         {

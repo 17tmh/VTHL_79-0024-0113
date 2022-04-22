@@ -51,7 +51,7 @@ namespace ProfiConfig.Commands
             }
         }
 
-        private bool IsExpectedException(Exception ex)
+        private static bool IsExpectedException(Exception ex)
         {
             return ex is TimeoutException ||
                    ex is CanceledAwaitException ||

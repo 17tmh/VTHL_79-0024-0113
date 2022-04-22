@@ -25,9 +25,9 @@ namespace ProfiConfig.Services
         private readonly IReportingService _reportingService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
 
-        private object _runLock = new object();
-        private CancellationTokenSource _ctsRun = new CancellationTokenSource();
-        private TaskCompletionSource _tcsRun = new TaskCompletionSource();
+        private readonly object _runLock = new();
+        private CancellationTokenSource _ctsRun = new();
+        private TaskCompletionSource _tcsRun = new();
 
         public NewModuleService(ITps1SerialParser tps1SerialParser,
                                 ITps1BootLoaderService tps1BootLoaderService,
@@ -161,9 +161,9 @@ namespace ProfiConfig.Services
         {
             EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"Starter\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
-            await Task.Delay(500);
+            await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, token, null);
-            await Task.Delay(500);
+            await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
             EventAggregator.Instance.Publish(new LogInfoEvent("Waiting until Tps1 is ready for configuration."));
             await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, token);
@@ -173,9 +173,9 @@ namespace ProfiConfig.Services
         {
             EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"EraseFlash\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
-            await Task.Delay(500);
+            await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, token, null);
-            await Task.Delay(500);
+            await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
             EventAggregator.Instance.Publish(new LogInfoEvent("Waiting to reenter bootloader."));
             await _tps1SerialParser.WaitTps1EnteredBootloader(15000, token);

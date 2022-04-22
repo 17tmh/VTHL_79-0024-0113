@@ -67,7 +67,6 @@ namespace ProfiConfig.View
             this._continueButton.TabIndex = 2;
             this._continueButton.Text = "Continue";
             this._continueButton.UseVisualStyleBackColor = true;
-            this._continueButton.Click += new System.EventHandler(this._continueButton_Click);
             // 
             // _cancelButton
             // 
@@ -78,7 +77,6 @@ namespace ProfiConfig.View
             this._cancelButton.TabIndex = 3;
             this._cancelButton.Text = "Cancel";
             this._cancelButton.UseVisualStyleBackColor = true;
-            this._cancelButton.Click += new System.EventHandler(this._cancelButton_Click);
             // 
             // ModuleReportView
             // 

@@ -5,7 +5,7 @@ namespace ProfiConfig.View
 {
     public partial class LauncherView : Form
     {
-        private TaskCompletionSource<bool> _tcs = new TaskCompletionSource<bool>();
+        private readonly TaskCompletionSource<bool> _tcs = new();
 
         public LauncherView()
         {

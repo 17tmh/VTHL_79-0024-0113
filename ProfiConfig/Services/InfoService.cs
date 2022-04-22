@@ -10,14 +10,15 @@ namespace ProfiConfig.Services
     {
         public void ShowInfo()
         {
-            var infoView = new InfoView();
-
-            infoView.Product = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product;
-            infoView.Version = $"Version {Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion}";
-            infoView.HlelNumber = $"HL_EL: {Resources.HlelNumber}";
-            infoView.SupportEmail = $"Contact: {Resources.SupportEmail}";
-            infoView.Company = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCompanyAttribute>().Company;
-            infoView.Copyright = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
+            var infoView = new InfoView
+            {
+                Product = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product,
+                Version = $"Version {Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion}",
+                HlelNumber = $"HL_EL: {Resources.HlelNumber}",
+                SupportEmail = $"Contact: {Resources.SupportEmail}",
+                Company = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCompanyAttribute>().Company,
+                Copyright = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright
+            };
 
             var result = infoView.ShowDialog();
             Debug.Assert(result == DialogResult.OK);

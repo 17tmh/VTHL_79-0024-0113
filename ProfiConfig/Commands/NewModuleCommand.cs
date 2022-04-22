@@ -8,7 +8,7 @@ namespace ProfiConfig.Commands
 {
     public class NewModuleCommand : CommandBase
     {
-        INewModuleService _newModuleService;
+        private readonly INewModuleService _newModuleService;
 
         public NewModuleCommand(INewModuleService newModuleService)
         {
