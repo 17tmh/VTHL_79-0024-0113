@@ -1,8 +1,6 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Common.Model;
-using System.Diagnostics;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class MacAddressTests

@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Utils;
+﻿using ProfiConfig.Common.Utils;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -22,7 +22,7 @@ namespace ProfiConfig.Common.Model
 
         public MacAddress(Int64 addressAsInt)
         {
-            if(addressAsInt < MinAsInt || addressAsInt > MaxAsInt)
+            if (addressAsInt < MinAsInt || addressAsInt > MaxAsInt)
                 throw new ArgumentOutOfRangeException(nameof(addressAsInt));
 
             AsInt = addressAsInt;

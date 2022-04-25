@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Utils
+﻿namespace ProfiConfig.Common.Utils
 {
     public static class ByteExtensionMethods
     {

@@ -1,8 +1,7 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Common.Model;
 using System;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class SerialNumberTests
