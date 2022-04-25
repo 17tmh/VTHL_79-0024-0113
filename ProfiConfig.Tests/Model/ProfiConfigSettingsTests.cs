@@ -1,5 +1,6 @@
 ﻿using NUnit.Framework;
 using ProfiConfig.Common.Model;
+using ProfiConfig.Provider;
 using System;
 
 namespace ProfiConfig.Model
@@ -17,7 +18,7 @@ namespace ProfiConfig.Model
         [SetUp]
         public void CreateInstance()
         {
-            _manufacturerInfo = ManufacturerInfo.Manufacturer_Innotech;
+            _manufacturerInfo = ManufacturerInfoProvider.Manufacturer_Innotech;
             _numOfModules = 100;
             _serialMin = new SerialNumber(105);
             _macMin = new MacAddress(0x00, 0x0E, 0xCF, 0x0F, 0x70, 0x6F);
@@ -94,7 +95,7 @@ namespace ProfiConfig.Model
         [Test]
         public void ShouldHaveValidManufacturer()
         {
-            Assert.That(ManufacturerInfo.IsValidManufacturer(_settings.Manufacturer));
+            Assert.That(ManufacturerInfoProvider.IsValidManufacturer(_settings.Manufacturer));
         }
     }
 }

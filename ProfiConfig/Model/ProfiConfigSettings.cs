@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Model;
+using ProfiConfig.Provider;
 using System;
 using System.IO;
 using System.Text.Json;
@@ -113,7 +114,7 @@ namespace ProfiConfig.Model
 
         public void ValidateManufacturer()
         {
-            if (ManufacturerInfo.IsValidManufacturer(Manufacturer) == false)
+            if (ManufacturerInfoProvider.IsValidManufacturer(Manufacturer) == false)
             {
                 throw new InvalidStateException($"Invalid manufacturer found!\r\n\r\n" +
                                                 $"Please contact VTHL.");
