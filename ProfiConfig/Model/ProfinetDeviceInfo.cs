@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using ProfiConfig.Common.Model;
+using System.Collections.Generic;
 
 namespace ProfiConfig.Model
 {
