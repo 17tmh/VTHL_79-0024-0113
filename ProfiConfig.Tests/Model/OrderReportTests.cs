@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using ProfiConfig.Common.Handlers;
 using System;
 
 namespace ProfiConfig.Model
@@ -12,7 +13,7 @@ namespace ProfiConfig.Model
         public void CreateInstance()
         {
             var now = DateTimeOffset.Now;
-            _orderReport = new OrderReport(now, now, ManufacturerInfo.Manufacturer_Innotech, 123456);
+            _orderReport = new OrderReport(now, now, ManufacturerInfoProvider.Manufacturer_Innotech, 123456);
         }
 
         [Test]

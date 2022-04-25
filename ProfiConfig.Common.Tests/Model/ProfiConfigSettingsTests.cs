@@ -1,15 +1,17 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Common.Model;
-using ProfiConfig.Provider;
+using ProfiConfig.Common.Handlers;
 using System;
+using System.Diagnostics.CodeAnalysis;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class ProfiConfigSettingsTests
     {
+        [AllowNull]
         private ProfiConfigSettings _settings;
 
+        [AllowNull]
         private ManufacturerInfo _manufacturerInfo;
         private int _numOfModules;
         private SerialNumber _serialMin;
@@ -59,38 +61,38 @@ namespace ProfiConfig.Model
             Assert.That(ProfiConfigSettings.FromJson(_settings.ToJson()), Is.EqualTo(_settings));
         }
 
-        [Test]
-        public void ShouldHaveValidateMacSerialRatio()
-        {
-            Assert.That(() => _settings.ValidateMacSerialRatio(), Throws.Nothing);
-        }
+        //[Test]
+        //public void ShouldHaveValidateMacSerialRatio()
+        //{
+        //    Assert.That(() => _settings.ValidateMacSerialRatio(), Throws.Nothing);
+        //}
 
-        [Test]
-        public void ShouldHaveValidateMacSerialRatioAfterUpdate()
-        {
-            _settings.Update(DateTimeOffset.Now);
-            Assert.That(() => _settings.ValidateMacSerialRatio(), Throws.Nothing);
-        }
+        //[Test]
+        //public void ShouldHaveValidateMacSerialRatioAfterUpdate()
+        //{
+        //    _settings.Update(DateTimeOffset.Now);
+        //    Assert.That(() => _settings.ValidateMacSerialRatio(), Throws.Nothing);
+        //}
 
-        [Test]
-        public void ShouldBeOneLeftAfterNumOfModulesMinusOneUpdates()
-        {
-            for (int i = 0; i < _numOfModules - 1; i++)
-            {
-                _settings.Update(DateTimeOffset.Now);
-            }
-            Assert.That(_settings.SerialLeft, Is.EqualTo(1));
-        }
+        //[Test]
+        //public void ShouldBeOneLeftAfterNumOfModulesMinusOneUpdates()
+        //{
+        //    for (int i = 0; i < _numOfModules - 1; i++)
+        //    {
+        //        _settings.Update(DateTimeOffset.Now);
+        //    }
+        //    Assert.That(_settings.SerialLeft, Is.EqualTo(1));
+        //}
 
-        [Test]
-        public void ShouldBeZeroLeftAfterNumOfModulesUpdates()
-        {
-            for (int i = 0; i < _numOfModules; i++)
-            {
-                _settings.Update(DateTimeOffset.Now);
-            }
-            Assert.That(_settings.SerialLeft, Is.EqualTo(0));
-        }
+        //[Test]
+        //public void ShouldBeZeroLeftAfterNumOfModulesUpdates()
+        //{
+        //    for (int i = 0; i < _numOfModules; i++)
+        //    {
+        //        _settings.Update(DateTimeOffset.Now);
+        //    }
+        //    Assert.That(_settings.SerialLeft, Is.EqualTo(0));
+        //}
 
         [Test]
         public void ShouldHaveValidManufacturer()

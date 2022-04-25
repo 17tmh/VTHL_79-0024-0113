@@ -1,7 +1,6 @@
 ﻿using ProfiConfig.Common.Model;
-using System.Collections.Generic;
 
-namespace ProfiConfig.Provider
+namespace ProfiConfig.Common.Handlers
 {
     public class ManufacturerInfoProvider
     {

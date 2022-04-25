@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Events;
-using ProfiConfig.Model;
+﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Provider;
 using ProfiConfig.View;
@@ -120,8 +120,8 @@ namespace ProfiConfig.Services
 
         private void UpdateSetting()
         {
-            ProfiConfigSettings.CurrentSettings.Update(_reportingService.CurrentModuleReport.TimestampInit);
-            ProfiConfigSettings.WriteCurrentSettings(Resources.ProfiConfigSettingsFile);
+            ProfiConfigSettingsHandler.Update(_reportingService.CurrentModuleReport.TimestampInit);
+            ProfiConfigSettingsHandler.WriteCurrentSettings(Resources.ProfiConfigSettingsFile);
         }
 
         private void WriteReports()

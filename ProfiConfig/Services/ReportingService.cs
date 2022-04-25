@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Model;
+﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using System;
 using System.IO;
@@ -45,10 +46,10 @@ namespace ProfiConfig.Services
         public void GenerateCurrentModuleReport()
         {
             var device = ProfinetDeviceInfo.CurrentDevice;
-            var settings = ProfiConfigSettings.CurrentSettings;
+            var settings = ProfiConfigSettingsHandler.CurrentSettings;
             var nowLocal = DateTimeOffset.Now;
 
-            if (settings.SerialLeft == 0)
+            if (settings.GetSerialLeft() == 0)
             {
                 throw new InvalidOperationException("There are no more free MacAddresses and SerialNumbers left!\r\n" +
                                                     "Please contact VTHL to get new ones.");
@@ -94,18 +95,18 @@ namespace ProfiConfig.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
+            var manufacturer = ProfiConfigSettingsHandler.CurrentSettings.Manufacturer;
             CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
                                          $"_{CurrentOrderId}.json";
-            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, ProfiConfigSettings.CurrentSettings.Manufacturer, CurrentOrderId);
+            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, ProfiConfigSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 
         private string[] GetMatchingOrderReports()
         {
             // TODO: Make sure that timestamp in the filename (just the date) is plausible.
-            var manufacturer = ProfiConfigSettings.CurrentSettings.Manufacturer;
+            var manufacturer = ProfiConfigSettingsHandler.CurrentSettings.Manufacturer;
             string orderRegex = $@"20\d\d-[01]\d-[0123]\d_OrderReport_" +
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
                                 $@"_{CurrentOrderId}.json";
