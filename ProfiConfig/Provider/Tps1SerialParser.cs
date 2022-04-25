@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Events;
+﻿using ProfiConfig.Common.Utils;
+using ProfiConfig.Events;
 using ProfiConfig.Utils;
 using System;
 using System.Diagnostics;
@@ -58,7 +59,7 @@ namespace ProfiConfig.Provider
 
         private void OnDataReceived(SerialDataReceivedEvent message)
         {
-            _circularBuffer.WriteString(message.Data);
+            _circularBuffer.Write(message.Data);
             Parse();
         }
 
