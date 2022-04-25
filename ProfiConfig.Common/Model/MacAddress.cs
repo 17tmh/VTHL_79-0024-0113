@@ -58,9 +58,9 @@ namespace ProfiConfig.Common.Model
                 };
         }
 
-        public static bool TryParse(string input, out MacAddress result)
+        public static bool TryParse(string? input, out MacAddress result)
         {
-            if (Regex.IsMatch(input, RegexPattern))
+            if (input != null && Regex.IsMatch(input, RegexPattern))
             {
                 byte[] bytes = new byte[NumberOfBytes];
                 for (int i = 0; i < NumberOfBytes; i++)

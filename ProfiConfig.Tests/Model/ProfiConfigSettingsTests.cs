@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using ProfiConfig.Common.Model;
 using System;
 
 namespace ProfiConfig.Model

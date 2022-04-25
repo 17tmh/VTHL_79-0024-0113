@@ -19,14 +19,17 @@ namespace ProfiConfig.Common.Model
             Id = id;
         }
 
-        public static bool TryParse(string input, out ProfinetId result)
+        public static bool TryParse(string? input, out ProfinetId result)
         {
-            Match match = RegexPattern.Match(input);
-            if (match.Success && match.Value == input && match.Groups.Count == 2)
+            if(input != null)
             {
-                UInt16 id = UInt16.Parse(match.Groups[1].ToString(), NumberStyles.AllowHexSpecifier);
-                result = new ProfinetId(id);
-                return true;
+                Match match = RegexPattern.Match(input);
+                if (match.Success && match.Value == input && match.Groups.Count == 2)
+                {
+                    UInt16 id = UInt16.Parse(match.Groups[1].ToString(), NumberStyles.AllowHexSpecifier);
+                    result = new ProfinetId(id);
+                    return true;
+                }
             }
 
             result = default;

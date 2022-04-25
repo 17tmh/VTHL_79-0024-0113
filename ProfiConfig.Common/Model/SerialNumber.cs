@@ -23,9 +23,9 @@ namespace ProfiConfig.Common.Model
             Serial = serial;
         }
 
-        public static bool TryParse(string input, out SerialNumber result)
+        public static bool TryParse(string? input, out SerialNumber result)
         {
-            if (Regex.IsMatch(input, RegexPattern))
+            if (input != null && Regex.IsMatch(input, RegexPattern))
             {
                 // Source: https://www.geeksforgeeks.org/remove-leading-zeros-from-a-number-given-as-a-string/
                 input = Regex.Replace(input, "^0*(?!$)", string.Empty);
