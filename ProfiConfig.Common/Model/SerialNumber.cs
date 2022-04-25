@@ -37,7 +37,7 @@ namespace ProfiConfig.Common.Model
             return false;
         }
 
-        public SerialNumber GetIncremented(int increment) => new(Serial+increment);
+        public SerialNumber GetIncremented(int increment) => new(Serial + increment);
 
         public Int64 ToInt() => Serial;
 

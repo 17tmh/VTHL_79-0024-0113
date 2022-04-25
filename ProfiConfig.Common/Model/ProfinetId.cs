@@ -21,7 +21,7 @@ namespace ProfiConfig.Common.Model
 
         public static bool TryParse(string? input, out ProfinetId result)
         {
-            if(input != null)
+            if (input != null)
             {
                 Match match = RegexPattern.Match(input);
                 if (match.Success && match.Value == input && match.Groups.Count == 2)

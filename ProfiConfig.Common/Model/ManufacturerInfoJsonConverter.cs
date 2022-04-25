@@ -1,14 +1,13 @@
-﻿using System;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     public class ManufacturerInfoJsonConverter : JsonConverter<ManufacturerInfo>
     {
         public override ManufacturerInfo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
-            if (ManufacturerInfo.TryParse(reader.GetString(), out ManufacturerInfo result))
+            if (ManufacturerInfo.TryParse(reader.GetString(), out ManufacturerInfo? result))
             {
                 return result;
             }

@@ -1,6 +1,8 @@
 ﻿using NUnit.Framework;
+using System;
+using System.Diagnostics;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class ManufacturerInfoTest
