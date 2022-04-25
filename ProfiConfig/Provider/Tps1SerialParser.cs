@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Common.Utils;
+﻿using ProfiConfig.Common.Exceptions;
+using ProfiConfig.Common.Utils;
 using ProfiConfig.Events;
-using ProfiConfig.Utils;
 using System;
 using System.Diagnostics;
 using System.Threading;

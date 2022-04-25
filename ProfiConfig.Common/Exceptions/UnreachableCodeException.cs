@@ -1,10 +1,9 @@
-﻿using System;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
-namespace ProfiConfig.Utils
+namespace ProfiConfig.Common.Exceptions
 {
     [Serializable]
-    internal class UnreachableCodeException : Exception
+    public class UnreachableCodeException : Exception
     {
         public UnreachableCodeException() { }
         public UnreachableCodeException(string message) : base(message) { }

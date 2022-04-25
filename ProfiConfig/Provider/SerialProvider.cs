@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.Utils;
-using ProfiConfig.Utils;
+﻿using ProfiConfig.Common.Exceptions;
+using ProfiConfig.Common.Utils;
 using System;
 using System.Diagnostics;
 using System.IO;

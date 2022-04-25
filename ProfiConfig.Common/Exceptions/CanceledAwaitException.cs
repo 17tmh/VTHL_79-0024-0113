@@ -1,11 +1,9 @@
-﻿using System;
-using System.Runtime.Serialization;
-using System.Threading;
+﻿using System.Runtime.Serialization;
 
-namespace ProfiConfig.Utils
+namespace ProfiConfig.Common.Exceptions
 {
     [Serializable]
-    internal class CanceledAwaitException : Exception
+    public class CanceledAwaitException : Exception
     {
         public CancellationToken Token { get; private set; }
 

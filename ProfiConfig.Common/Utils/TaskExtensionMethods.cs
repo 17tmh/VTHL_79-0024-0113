@@ -1,7 +1,6 @@
-﻿using System.Threading;
-using System.Threading.Tasks;
+﻿using ProfiConfig.Common.Exceptions;
 
-namespace ProfiConfig.Utils
+namespace ProfiConfig.Common.Utils
 {
     public static class TaskExtensionMethods
     {
@@ -16,7 +15,7 @@ namespace ProfiConfig.Utils
         public static async Task<T> CancelAwait<T>(this Task<T> task, CancellationToken token)
         {
             var tcs = new TaskCompletionSource();
-            using var reg = token.Register(s => (s as TaskCompletionSource).TrySetResult(), tcs);
+            using var reg = token.Register(s => (s as TaskCompletionSource)!.TrySetResult(), tcs);
             if (task != await Task.WhenAny(task, tcs.Task))
             {
                 throw new CanceledAwaitException("Stopped waiting for task to complete.", token);
@@ -27,7 +26,7 @@ namespace ProfiConfig.Utils
         public static async Task CancelAwait(this Task task, CancellationToken token)
         {
             var tcs = new TaskCompletionSource();
-            using var reg = token.Register(s => (s as TaskCompletionSource).TrySetResult(), tcs);
+            using var reg = token.Register(s => (s as TaskCompletionSource)!.TrySetResult(), tcs);
             if (task != await Task.WhenAny(task, tcs.Task))
             {
                 throw new CanceledAwaitException("Stopped waiting for task to complete.", token);

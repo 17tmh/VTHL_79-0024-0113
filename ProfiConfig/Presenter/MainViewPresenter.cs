@@ -1,8 +1,8 @@
-﻿using ProfiConfig.Events;
+﻿using ProfiConfig.Common.Exceptions;
+using ProfiConfig.Events;
 using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using ProfiConfig.Services;
-using ProfiConfig.Utils;
 using ProfiConfig.View;
 using System;
 using System.Threading.Tasks;

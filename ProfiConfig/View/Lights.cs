@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Utils;
+﻿using ProfiConfig.Common.Exceptions;
 using System.Drawing;
 using System.Windows.Forms;
 
