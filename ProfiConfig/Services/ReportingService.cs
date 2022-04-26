@@ -90,7 +90,7 @@ namespace ProfiConfig.Services
         {
             var nowLocal = DateTimeOffset.Now;
             CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
-                                         $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()})" +
+                                         $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()}" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId, new());
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
