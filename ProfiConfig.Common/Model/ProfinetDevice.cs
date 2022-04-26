@@ -2,11 +2,6 @@
 {
     public class ProfinetDevice
     {
-        private static readonly ProfinetDevice _profinetDevice_0x0584_0x0010;
-        private static readonly List<ProfinetDevice> _devices;
-
-        public static ProfinetDevice CurrentDevice { get; private set; }
-
         public string HardwareName { get; private set; }
         public string HardwareSapNumber { get; private set; }
         public string Tps1ToolkitVersion { get; private set; }
@@ -17,37 +12,6 @@
         public string Tps1UpdaterControlFile { get; private set; }
         public string UpdaterImageFile { get; private set; }
         public string TargetImageFile { get; private set; }
-
-        static ProfinetDevice()
-        {
-            _profinetDevice_0x0584_0x0010 = new ProfinetDevice(
-                "HS4-PROFINET",
-                "250.01932710",
-                "D1.5.0.7",
-                new ProfinetId(0x0584),
-                new ProfinetId(0x0010),
-                "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml",
-                "0x0584_0x0010_config.xml",
-                "584_10_01upd.dat",
-                "TPS_UpdaterTarget.img",
-                "TPS_Target_Debug_D1507.img"
-                );
-
-            _devices = new List<ProfinetDevice>
-            {
-                _profinetDevice_0x0584_0x0010
-            };
-        }
-
-        public static ProfinetDevice[] GetAllDevices()
-        {
-            return _devices.ToArray();
-        }
-
-        public static void SetCurrentDevice(ProfinetDevice device)
-        {
-            CurrentDevice = device;
-        }
 
         public ProfinetDevice(string hardwareName,
                               string hardwareSapNumber,
@@ -72,9 +36,6 @@
             TargetImageFile = targetImageFile;
         }
 
-        public override string ToString()
-        {
-            return $"Profinet VendorId={ProfinetVendorId} DeviceId={ProfinetDeviceId}";
-        }
+        public override string ToString() => $"Profinet VendorId={ProfinetVendorId} DeviceId={ProfinetDeviceId}";
     }
 }

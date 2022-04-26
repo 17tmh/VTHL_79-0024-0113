@@ -1,12 +1,14 @@
 ﻿using NUnit.Framework;
 using ProfiConfig.Common.Model;
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Model
 {
     [TestFixture]
     public class ModuleReportTests
     {
+        [AllowNull]
         private ModuleReport _instance;
 
         [OneTimeSetUp]

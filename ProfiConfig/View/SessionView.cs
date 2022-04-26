@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Common.Model;
+﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Model;
 using System.Windows.Forms;
 
 namespace ProfiConfig.View
@@ -29,7 +30,7 @@ namespace ProfiConfig.View
         private void FillWithAvailableDevices()
         {
             _profinetDeviceComboBox.Items.Clear();
-            _profinetDeviceComboBox.Items.AddRange(ProfinetDevice.GetAllDevices());
+            _profinetDeviceComboBox.Items.AddRange(ProfinetDeviceHandler.GetAllDevices());
         }
     }
 }

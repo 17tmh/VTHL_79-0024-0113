@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Exceptions;
+using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
 using ProfiConfig.Common.Utils;
 using ProfiConfig.Properties;
@@ -24,9 +25,9 @@ namespace ProfiConfig.Services
 
         public void ConsumeSelectedDevice()
         {
-            _tps1UpdaterControlFilePath = Resources.ConfigDataDirectory + ProfinetDevice.CurrentDevice.Tps1UpdaterControlFile;
-            _updaterImageFilePath = Resources.ConfigDataDirectory + ProfinetDevice.CurrentDevice.UpdaterImageFile;
-            _targetImageFilePath = Resources.ConfigDataDirectory + ProfinetDevice.CurrentDevice.TargetImageFile;
+            _tps1UpdaterControlFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
+            _updaterImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
+            _targetImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
 
             if (File.Exists(_tps1UpdaterControlFilePath))
             {
@@ -40,10 +41,10 @@ namespace ProfiConfig.Services
         private static string GenerateConrolFileContent(bool updateTarget)
         {
             return $"UpdateTarget  = {updateTarget.ToInt()}\r\n" +
-                   $"TargetFName   = {ProfinetDevice.CurrentDevice.TargetImageFile}\r\n" +
+                   $"TargetFName   = {ProfinetDeviceHandler.CurrentDevice.TargetImageFile}\r\n" +
                    $"NextBoot      = {(!updateTarget).ToInt()}\r\n" +
                    $"UpdateUpdater = {(!updateTarget).ToInt()}\r\n" +
-                   $"UpdaterFName  = {ProfinetDevice.CurrentDevice.UpdaterImageFile}";
+                   $"UpdaterFName  = {ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile}";
         }
 
         public void ValidateFiles()
