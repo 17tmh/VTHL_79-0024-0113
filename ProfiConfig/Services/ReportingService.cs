@@ -46,28 +46,21 @@ namespace ProfiConfig.Services
         public void GenerateCurrentModuleReport()
         {
             var device = ProfinetDeviceInfo.CurrentDevice;
-            var settings = CurrentSettingsHandler.CurrentSettings;
             var nowLocal = DateTimeOffset.Now;
-
-            if (settings.GetSerialLeft() == 0)
-            {
-                throw new InvalidOperationException("There are no more free MacAddresses and SerialNumbers left!\r\n" +
-                                                    "Please contact VTHL to get new ones.");
-            }
 
             CurrentModuleReport = new ModuleReport(device.HardwareName,
                                                    device.HardwareSapNumber,
-                                                   settings.Manufacturer,
+                                                   CurrentSettingsHandler.CurrentSettings.Manufacturer,
                                                    CurrentOrderReport.OrderId,
                                                    device.Tps1ToolkitVersion,
                                                    device.ProfinetVendorId,
                                                    device.ProfinetDeviceId,
                                                    device.ProfinetGsdmlFile,
                                                    nowLocal,
-                                                   settings.NextFreeSerialNumber,
-                                                   settings.NextFreeMacAddress,
-                                                   settings.NextFreeMacAddress.GetIncremented(1),
-                                                   settings.NextFreeMacAddress.GetIncremented(2)
+                                                   CurrentSettingsHandler.CurrentSettings.NextFreeSerialNumber,
+                                                   CurrentSettingsHandler.CurrentSettings.NextFreeMacAddress,
+                                                   CurrentSettingsHandler.CurrentSettings.NextFreeMacAddress.GetIncremented(1),
+                                                   CurrentSettingsHandler.CurrentSettings.NextFreeMacAddress.GetIncremented(2)
                                                    );
         }
 
@@ -95,9 +88,8 @@ namespace ProfiConfig.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            var manufacturer = CurrentSettingsHandler.CurrentSettings.Manufacturer;
             CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
-                                         $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
+                                         $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()})" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());

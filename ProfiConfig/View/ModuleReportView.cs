@@ -11,7 +11,7 @@ namespace ProfiConfig.View
             _cancelButton.Click += (_, _) => DialogResult = DialogResult.Abort;
         }
 
-        public void WriteModuleReport(string text)
+        public void ShowModuleReport(string text)
         {
             _moduleReportTextBox.Text = text;
         }

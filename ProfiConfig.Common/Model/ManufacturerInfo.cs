@@ -12,6 +12,12 @@ namespace ProfiConfig.Common.Model
 
         public ManufacturerInfo(string fullName, string vthlShortName)
         {
+            if (fullName.Contains(" "))
+                throw new ArgumentException(nameof(fullName));
+
+            if (vthlShortName.Contains(" "))
+                throw new ArgumentException(nameof(vthlShortName));
+
             FullName = fullName;
             VthlShortName = vthlShortName;
         }
@@ -31,6 +37,8 @@ namespace ProfiConfig.Common.Model
             result = default;
             return false;
         }
+
+        public string ToStringNoSeperator() => ToString().Replace(" ", string.Empty);
 
         public override string ToString() => $"{FullName} ({VthlShortName})";
         public override bool Equals(object? obj) => Equals(obj as ManufacturerInfo);

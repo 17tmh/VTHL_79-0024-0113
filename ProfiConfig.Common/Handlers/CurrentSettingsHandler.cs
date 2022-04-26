@@ -38,10 +38,19 @@ namespace ProfiConfig.Common.Handlers
 
         public static void ValidateManufacturer()
         {
-            if (ManufacturerInfoProvider.IsValidManufacturer(CurrentSettings.Manufacturer) == false)
+            if (!ManufacturerInfoProvider.IsValidManufacturer(CurrentSettings.Manufacturer))
             {
                 throw new InvalidDataException($"Invalid manufacturer found!\r\n\r\n" +
                                                $"Please contact VTHL.");
+            }
+        }
+
+        public static void ValidateSerialLeft()
+        {
+            if (CurrentSettings.GetSerialLeft() == 0)
+            {
+                throw new Exception("There are no more free MacAddresses and SerialNumbers left!\r\n" +
+                                    "Please contact VTHL to get new ones.");
             }
         }
 
@@ -63,8 +72,6 @@ namespace ProfiConfig.Common.Handlers
                                                 $"Please check your setup!");
             }
         }
-
-
 
         public static void Update(DateTimeOffset timestamp)
         {

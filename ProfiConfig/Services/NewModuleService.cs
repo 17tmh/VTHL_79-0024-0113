@@ -61,9 +61,10 @@ namespace ProfiConfig.Services
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
                 if (mode == Mode.FullInit)
                 {
+                    CurrentSettingsHandler.ValidateSerialLeft();
                     _reportingService.GenerateCurrentModuleReport();
                     var moduleReportDialog = new ModuleReportView();
-                    moduleReportDialog.WriteModuleReport(_reportingService.CurrentModuleReport.ToJson());
+                    moduleReportDialog.ShowModuleReport(_reportingService.CurrentModuleReport.ToJson());
                     if (moduleReportDialog.ShowDialog() == DialogResult.Abort)
                         return;
                 }
