@@ -74,7 +74,7 @@
 
         public override string ToString()
         {
-            return $"Profinet VendorId={ProfinetVendorId} DeviceId={ProfinetVendorId}";
+            return $"Profinet VendorId={ProfinetVendorId} DeviceId={ProfinetDeviceId}";
         }
     }
 }
