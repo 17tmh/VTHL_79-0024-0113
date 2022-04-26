@@ -1,8 +1,7 @@
 ﻿using ProfiConfig.Common.Json;
-using ProfiConfig.Common.Model;
 using System.Text.Json;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     public class OrderReport : IEquatable<OrderReport>
     {

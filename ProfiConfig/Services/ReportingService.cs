@@ -1,6 +1,5 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
-using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using System;
 using System.IO;

@@ -2,7 +2,7 @@
 using ProfiConfig.Common.Handlers;
 using System;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class OrderReportTests
