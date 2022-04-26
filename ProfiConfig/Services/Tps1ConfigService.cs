@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Common.Handlers;
-using ProfiConfig.Model;
+using ProfiConfig.Common.Model;
 using ProfiConfig.Properties;
 using System;
 using System.Diagnostics;

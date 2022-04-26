@@ -1,7 +1,7 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Model;
 using ProfiConfig.Events;
-using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using ProfiConfig.Services;
 using ProfiConfig.View;

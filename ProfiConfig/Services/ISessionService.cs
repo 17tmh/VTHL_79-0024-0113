@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Model;
+﻿using ProfiConfig.Common.Model;
 
 namespace ProfiConfig.Services
 {

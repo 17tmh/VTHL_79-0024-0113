@@ -1,7 +1,4 @@
-﻿using ProfiConfig.Common.Model;
-using System.Collections.Generic;
-
-namespace ProfiConfig.Model
+﻿namespace ProfiConfig.Common.Model
 {
     public class ProfinetDevice
     {
