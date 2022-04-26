@@ -3,7 +3,7 @@
 namespace ProfiConfig.Common.Model
 {
     [TestFixture]
-    public class ManufacturerInfoTest
+    public class ManufacturerTests
     {
         [Test]
         [TestCase("Manufacturer0001 (m1)")]
