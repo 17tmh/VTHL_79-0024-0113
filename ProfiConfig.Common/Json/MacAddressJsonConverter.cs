@@ -1,7 +1,8 @@
-﻿using System.Text.Json;
+﻿using ProfiConfig.Common.Model;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ProfiConfig.Common.Model
+namespace ProfiConfig.Common.Json
 {
     public class MacAddressJsonConverter : JsonConverter<MacAddress>
     {

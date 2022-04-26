@@ -12,11 +12,11 @@ namespace ProfiConfig.Common.Model
 
         public ManufacturerInfo(string fullName, string vthlShortName)
         {
-            if (fullName.Contains(" "))
-                throw new ArgumentException(nameof(fullName));
+            if (fullName.Contains(' '))
+                throw new ArgumentException("Must not contain whitespace.", nameof(fullName));
 
-            if (vthlShortName.Contains(" "))
-                throw new ArgumentException(nameof(vthlShortName));
+            if (vthlShortName.Contains(' '))
+                throw new ArgumentException("Must not contain whitespace.", nameof(vthlShortName));
 
             FullName = fullName;
             VthlShortName = vthlShortName;

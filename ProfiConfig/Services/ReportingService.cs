@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Model;
 using ProfiConfig.Model;
 using ProfiConfig.Properties;
 using System;
@@ -91,7 +92,7 @@ namespace ProfiConfig.Services
             CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()})" +
                                          $"_{CurrentOrderId}.json";
-            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId);
+            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId, new());
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 
@@ -109,9 +110,7 @@ namespace ProfiConfig.Services
 
         public void UpdateOrderReport()
         {
-            CurrentOrderReport.UpdateTimestampLastModified(CurrentModuleReport);
-            CurrentOrderReport.AddModuleReport(CurrentModuleReport);
-
+            CurrentOrderReport.Update(CurrentModuleReport);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 

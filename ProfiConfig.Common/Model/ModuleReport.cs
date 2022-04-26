@@ -1,13 +1,10 @@
-﻿using ProfiConfig.Common.Model;
-using System;
+﻿using ProfiConfig.Common.Json;
 using System.Text.Json;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     public class ModuleReport : IEquatable<ModuleReport>
     {
-        private static readonly JsonSerializerOptions _jsonOptions;
-
         public string HardwareName { get; }
         public string HardwareSapNumber { get; }
         public ManufacturerInfo Manufacturer { get; }
@@ -22,20 +19,6 @@ namespace ProfiConfig.Model
         public MacAddress MacAddressPort1 { get; }
         public MacAddress MacAddressPort2 { get; }
 
-        static ModuleReport()
-        {
-            _jsonOptions = new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Converters =
-                {
-                    new MacAddressJsonConverter(),
-                    new SerialNumberJsonConverter(),
-                    new ProfinetIdJsonConverter(),
-                    new ManufacturerInfoJsonConverter()
-                }
-            };
-        }
 
         public ModuleReport(string hardwareName,
                             string hardwareSapNumber,
@@ -66,30 +49,24 @@ namespace ProfiConfig.Model
             MacAddressPort2 = macAddressPort2;
         }
 
-        public string ToJson()
+        private static readonly JsonSerializerOptions JsonOptions = new()
         {
-            return JsonSerializer.Serialize(this, typeof(ModuleReport), _jsonOptions);
-        }
+            WriteIndented = true,
+            Converters =
+                {
+                    new MacAddressJsonConverter(),
+                    new SerialNumberJsonConverter(),
+                    new ProfinetIdJsonConverter(),
+                    new ManufacturerInfoJsonConverter()
+                }
+        };
 
-        public static ModuleReport FromJson(string json)
-        {
-            return JsonSerializer.Deserialize<ModuleReport>(json, _jsonOptions);
-        }
+        public string ToJson() => JsonSerializer.Serialize(this, typeof(ModuleReport), JsonOptions);
+        public static ModuleReport? FromJson(string json) => JsonSerializer.Deserialize<ModuleReport>(json, JsonOptions);
 
         public override string ToString() => ToJson();
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ModuleReport);
-        }
-
-        public bool Equals(ModuleReport other)
-        {
-            if (other is null)
-                return false;
-
-            return this.ToString() == other.ToString();
-        }
-
+        public override bool Equals(object? obj) => Equals(obj as ModuleReport);
+        public bool Equals(ModuleReport? other) => other != null && ToString() == other.ToString();
         public override int GetHashCode() => ToString().GetHashCode();
     }
 }

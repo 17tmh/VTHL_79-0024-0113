@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using ProfiConfig.Common.Json;
+using System.Text.Json;
 
 namespace ProfiConfig.Common.Model
 {
