@@ -71,7 +71,7 @@ namespace ProfiConfig.Services
         private ProcessStartInfo SetUpProcess()
         {
             ProcessStartInfo info = new();
-            info.FileName = ProfiConfigSettingsHandler.CurrentSettings.FsprogExePath;
+            info.FileName = CurrentSettingsHandler.CurrentSettings.FsprogExePath;
             info.ArgumentList.Add(_configXmlFilePath);
             info.ArgumentList.Add(_destinationIp.ToString());
             info.ArgumentList.Add(_sourceIp.ToString());

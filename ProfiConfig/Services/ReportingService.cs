@@ -46,7 +46,7 @@ namespace ProfiConfig.Services
         public void GenerateCurrentModuleReport()
         {
             var device = ProfinetDeviceInfo.CurrentDevice;
-            var settings = ProfiConfigSettingsHandler.CurrentSettings;
+            var settings = CurrentSettingsHandler.CurrentSettings;
             var nowLocal = DateTimeOffset.Now;
 
             if (settings.GetSerialLeft() == 0)
@@ -95,18 +95,18 @@ namespace ProfiConfig.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            var manufacturer = ProfiConfigSettingsHandler.CurrentSettings.Manufacturer;
+            var manufacturer = CurrentSettingsHandler.CurrentSettings.Manufacturer;
             CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{manufacturer.FullName}({manufacturer.VthlShortName})" +
                                          $"_{CurrentOrderId}.json";
-            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, ProfiConfigSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId);
+            CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 
         private string[] GetMatchingOrderReports()
         {
             // TODO: Make sure that timestamp in the filename (just the date) is plausible.
-            var manufacturer = ProfiConfigSettingsHandler.CurrentSettings.Manufacturer;
+            var manufacturer = CurrentSettingsHandler.CurrentSettings.Manufacturer;
             string orderRegex = $@"20\d\d-[01]\d-[0123]\d_OrderReport_" +
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
                                 $@"_{CurrentOrderId}.json";

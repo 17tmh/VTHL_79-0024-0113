@@ -120,8 +120,8 @@ namespace ProfiConfig.Services
 
         private void UpdateSetting()
         {
-            ProfiConfigSettingsHandler.Update(_reportingService.CurrentModuleReport.TimestampInit);
-            ProfiConfigSettingsHandler.WriteCurrentSettings(Resources.ProfiConfigSettingsFile);
+            CurrentSettingsHandler.Update(_reportingService.CurrentModuleReport.TimestampInit);
+            CurrentSettingsHandler.Write(Resources.ProfiConfigSettingsFile);
         }
 
         private void WriteReports()

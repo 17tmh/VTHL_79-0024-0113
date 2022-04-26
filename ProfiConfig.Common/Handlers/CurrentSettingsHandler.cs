@@ -1,17 +1,21 @@
 ﻿using ProfiConfig.Common.Model;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace ProfiConfig.Common.Handlers
 {
-    public static class ProfiConfigSettingsHandler
+    public static class CurrentSettingsHandler
     {
+        [AllowNull]
         public static ProfiConfigSettings CurrentSettings { get; private set; }
 
-        public static void LoadCurrentSettings(string filePath)
+        public static void Load(string filePath)
         {
             try
             {
                 CurrentSettings = ProfiConfigSettings.FromJson(File.ReadAllText(filePath));
+                if (CurrentSettings == null)
+                    throw new JsonException();
             }
             catch (FileNotFoundException)
             {
@@ -27,17 +31,9 @@ namespace ProfiConfig.Common.Handlers
             }
         }
 
-        public static void WriteCurrentSettings(string filePath)
+        public static void Write(string filePath)
         {
             File.WriteAllText(filePath, CurrentSettings.ToJson());
-        }
-
-        public static void ValidateFsprogExePath()
-        {
-            if (!File.Exists(CurrentSettings.FsprogExePath))
-                throw new FileNotFoundException($"File not found:\r\n\r\n" +
-                                                $"{CurrentSettings.FsprogExePath}\r\n\r\n" +
-                                                $"Please check your setup!");
         }
 
         public static void ValidateManufacturer()
@@ -45,18 +41,29 @@ namespace ProfiConfig.Common.Handlers
             if (ManufacturerInfoProvider.IsValidManufacturer(CurrentSettings.Manufacturer) == false)
             {
                 throw new InvalidDataException($"Invalid manufacturer found!\r\n\r\n" +
-                                                $"Please contact VTHL.");
+                                               $"Please contact VTHL.");
             }
         }
 
-        public static void ValidateMacSerialRatio()
+        public static void ValidateMacLeftSerialLeftRatio()
         {
             if (!CurrentSettings.HasCorrectMacLeftSerialLeftRatio())
             {
-                throw new InvalidDataException($"Number of free MacAddresses and number of free SerialNumbers do not match!\r\n\r\n" +
-                                                $"Please contact VTHL.");
+                throw new InvalidDataException($"Number of free MacAddresses and\r\nnumber of free SerialNumbers do not match!\r\n\r\n" +
+                                               $"Please contact VTHL.");
             }
         }
+
+        public static void ValidateFsprogExePath()
+        {
+            if (!File.Exists(CurrentSettings.FsprogExePath))
+            {
+                throw new FileNotFoundException($"File not found:\r\n\r\n" +
+                                                $"{CurrentSettings.FsprogExePath}\r\n\r\n" +
+                                                $"Please check your setup!");
+            }
+        }
+
 
 
         public static void Update(DateTimeOffset timestamp)

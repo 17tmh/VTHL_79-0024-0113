@@ -85,13 +85,13 @@ namespace ProfiConfig.Presenter
                 // TODO: Make sure that NextFreeMacAddress and NextFreeSerialNumber are within their Min-Max range.
                 // TODO: Make sure that TimestampLastModified is later (or equal) than TimestampCreated.
 
-                ProfiConfigSettingsHandler.LoadCurrentSettings(Resources.ProfiConfigSettingsFile);
-                ProfiConfigSettingsHandler.ValidateManufacturer();
-                ProfiConfigSettingsHandler.ValidateMacSerialRatio();
+                CurrentSettingsHandler.Load(Resources.ProfiConfigSettingsFile);
+                CurrentSettingsHandler.ValidateManufacturer();
+                CurrentSettingsHandler.ValidateMacLeftSerialLeftRatio();
 #if RELEASE
-                ProfiConfigSettings.CurrentSettings.ValidateFsprogExePath();
+                CurrentSettingsHandler.ValidateFsprogExePath();
 #endif
-                EvaluateSerialLeft(ProfiConfigSettingsHandler.CurrentSettings.GetSerialLeft());
+                EvaluateSerialLeft(CurrentSettingsHandler.CurrentSettings.GetSerialLeft());
                 GetSessionInformation();
                 SetUpOrderReport();
                 InitTps1Services();

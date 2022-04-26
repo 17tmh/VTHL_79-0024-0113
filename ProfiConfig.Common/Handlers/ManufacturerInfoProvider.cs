@@ -2,7 +2,7 @@
 
 namespace ProfiConfig.Common.Handlers
 {
-    public class ManufacturerInfoProvider
+    public static class ManufacturerInfoProvider
     {
         public static readonly ManufacturerInfo Manufacturer_Rossmanith;
         public static readonly ManufacturerInfo Manufacturer_Innotech;
