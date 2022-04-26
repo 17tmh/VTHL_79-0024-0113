@@ -15,7 +15,7 @@ namespace ProfiConfig.Model
             _instance = new ModuleReport(
                 "ProductName",
                 "12345.6789",
-                new ManufacturerInfo("BestManufacturerEver", "BME"),
+                new Manufacturer("BestManufacturerEver", "BME"),
                 12345,
                 "V1.2.3",
                 new ProfinetId(1),

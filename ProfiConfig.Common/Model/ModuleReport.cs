@@ -7,7 +7,7 @@ namespace ProfiConfig.Common.Model
     {
         public string HardwareName { get; }
         public string HardwareSapNumber { get; }
-        public ManufacturerInfo Manufacturer { get; }
+        public Manufacturer Manufacturer { get; }
         public int OrderId { get; }
         public string Tps1ToolkitVersion { get; }
         public ProfinetId ProfinetVendorId { get; }
@@ -22,7 +22,7 @@ namespace ProfiConfig.Common.Model
 
         public ModuleReport(string hardwareName,
                             string hardwareSapNumber,
-                            ManufacturerInfo manufacturer,
+                            Manufacturer manufacturer,
                             int orderId,
                             string tps1ToolkitVersion,
                             ProfinetId profinetVendorId,

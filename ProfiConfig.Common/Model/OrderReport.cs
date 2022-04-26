@@ -8,13 +8,13 @@ namespace ProfiConfig.Model
     {
         public DateTimeOffset TimestampCreated { get; }
         public DateTimeOffset TimestampLastModified { get; }
-        public ManufacturerInfo Manufacturer { get; }
+        public Manufacturer Manufacturer { get; }
         public int OrderId { get; }
         public List<ModuleReport> Modules { get; }
 
         public OrderReport(DateTimeOffset timestampCreated,
                            DateTimeOffset timestampLastModified,
-                           ManufacturerInfo manufacturer,
+                           Manufacturer manufacturer,
                            int orderId,
                            List<ModuleReport> modules)
         {

@@ -3,14 +3,14 @@ using System.Text.RegularExpressions;
 
 namespace ProfiConfig.Common.Model
 {
-    public class ManufacturerInfo : IEquatable<ManufacturerInfo>
+    public class Manufacturer : IEquatable<Manufacturer>
     {
         private static readonly Regex Pattern = new(@"^(\w+) \((\w+)\)$");
 
         public string FullName { get; }
         public string VthlShortName { get; }
 
-        public ManufacturerInfo(string fullName, string vthlShortName)
+        public Manufacturer(string fullName, string vthlShortName)
         {
             if (fullName.Contains(' '))
                 throw new ArgumentException("Must not contain whitespace.", nameof(fullName));
@@ -22,7 +22,7 @@ namespace ProfiConfig.Common.Model
             VthlShortName = vthlShortName;
         }
 
-        public static bool TryParse(string? input, [NotNullWhen(true)] out ManufacturerInfo? result)
+        public static bool TryParse(string? input, [NotNullWhen(true)] out Manufacturer? result)
         {
             if (input != null)
             {
@@ -41,8 +41,8 @@ namespace ProfiConfig.Common.Model
         public string ToStringNoSeperator() => ToString().Replace(" ", string.Empty);
 
         public override string ToString() => $"{FullName} ({VthlShortName})";
-        public override bool Equals(object? obj) => Equals(obj as ManufacturerInfo);
+        public override bool Equals(object? obj) => Equals(obj as Manufacturer);
         public override int GetHashCode() => this.ToString().GetHashCode();
-        public bool Equals(ManufacturerInfo? other) => other != null && this.ToString() == other.ToString();
+        public bool Equals(Manufacturer? other) => other != null && this.ToString() == other.ToString();
     }
 }

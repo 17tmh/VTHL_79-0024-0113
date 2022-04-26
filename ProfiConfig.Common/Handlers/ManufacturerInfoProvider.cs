@@ -4,24 +4,24 @@ namespace ProfiConfig.Common.Handlers
 {
     public static class ManufacturerInfoProvider
     {
-        public static readonly ManufacturerInfo Manufacturer_Rossmanith;
-        public static readonly ManufacturerInfo Manufacturer_Innotech;
+        public static readonly Manufacturer Rossmanith;
+        public static readonly Manufacturer Innotech;
 
-        private static readonly List<ManufacturerInfo> _manufacturers;
+        private static readonly List<Manufacturer> _manufacturers;
 
         static ManufacturerInfoProvider()
         {
-            Manufacturer_Rossmanith = new ManufacturerInfo("Rossmanith", "1EA");
-            Manufacturer_Innotech = new ManufacturerInfo("Innotech", "1UB");
+            Rossmanith = new Manufacturer("Rossmanith", "1EA");
+            Innotech = new Manufacturer("Innotech", "1UB");
 
-            _manufacturers = new List<ManufacturerInfo>
+            _manufacturers = new List<Manufacturer>
             {
-                Manufacturer_Rossmanith,
-                Manufacturer_Innotech
+                Rossmanith,
+                Innotech
             };
         }
 
-        public static bool IsValidManufacturer(ManufacturerInfo manufacturerUnderTest)
+        public static bool IsValidManufacturer(Manufacturer manufacturerUnderTest)
         {
             foreach (var item in _manufacturers)
             {

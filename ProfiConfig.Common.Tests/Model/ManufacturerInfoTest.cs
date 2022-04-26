@@ -9,7 +9,7 @@ namespace ProfiConfig.Common.Model
         [TestCase("Manufacturer0001 (m1)")]
         public void ShouldBeValidManufacturerInfo(string input)
         {
-            Assert.That(ManufacturerInfo.TryParse(input, out ManufacturerInfo _), Is.True);
+            Assert.That(Manufacturer.TryParse(input, out Manufacturer _), Is.True);
         }
 
         [Test]
@@ -18,7 +18,7 @@ namespace ProfiConfig.Common.Model
         [TestCase("Manufacturer0001 (m1) ")]
         public void ShouldNotBeValidManufacturerInfo(string input)
         {
-            Assert.That(ManufacturerInfo.TryParse(input, out ManufacturerInfo _), Is.False);
+            Assert.That(Manufacturer.TryParse(input, out Manufacturer _), Is.False);
         }
     }
 }

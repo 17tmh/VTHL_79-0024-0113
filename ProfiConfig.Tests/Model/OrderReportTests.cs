@@ -13,7 +13,7 @@ namespace ProfiConfig.Model
         public void CreateInstance()
         {
             var now = DateTimeOffset.Now;
-            _orderReport = new OrderReport(now, now, ManufacturerInfoProvider.Manufacturer_Innotech, 123456);
+            _orderReport = new OrderReport(now, now, ManufacturerInfoProvider.Innotech, 123456, new());
         }
 
         [Test]

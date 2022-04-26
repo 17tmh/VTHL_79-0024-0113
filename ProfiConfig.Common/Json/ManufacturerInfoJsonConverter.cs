@@ -4,18 +4,18 @@ using System.Text.Json.Serialization;
 
 namespace ProfiConfig.Common.Json
 {
-    public class ManufacturerInfoJsonConverter : JsonConverter<ManufacturerInfo>
+    public class ManufacturerInfoJsonConverter : JsonConverter<Manufacturer>
     {
-        public override ManufacturerInfo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        public override Manufacturer Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
-            if (ManufacturerInfo.TryParse(reader.GetString(), out ManufacturerInfo? result))
+            if (Manufacturer.TryParse(reader.GetString(), out Manufacturer? result))
             {
                 return result;
             }
             throw new JsonException($"Invalid {typeToConvert.FullName}.");
         }
 
-        public override void Write(Utf8JsonWriter writer, ManufacturerInfo value, JsonSerializerOptions options)
+        public override void Write(Utf8JsonWriter writer, Manufacturer value, JsonSerializerOptions options)
         {
             writer.WriteStringValue(value.ToString());
         }

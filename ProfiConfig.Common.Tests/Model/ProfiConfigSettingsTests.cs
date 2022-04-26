@@ -12,7 +12,7 @@ namespace ProfiConfig.Common.Model
         private ProfiConfigSettings _settings;
 
         [AllowNull]
-        private ManufacturerInfo _manufacturerInfo;
+        private Manufacturer _manufacturerInfo;
         private int _numOfModules;
         private SerialNumber _serialMin;
         private MacAddress _macMin;
@@ -20,7 +20,7 @@ namespace ProfiConfig.Common.Model
         [SetUp]
         public void CreateInstance()
         {
-            _manufacturerInfo = ManufacturerInfoProvider.Manufacturer_Innotech;
+            _manufacturerInfo = ManufacturerInfoProvider.Innotech;
             _numOfModules = 100;
             _serialMin = new SerialNumber(105);
             _macMin = new MacAddress(0x00, 0x0E, 0xCF, 0x0F, 0x70, 0x6F);

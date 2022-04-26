@@ -7,7 +7,7 @@ namespace ProfiConfig.Common.Model
     {
         public DateTimeOffset TimestampCreated { get; }
         public DateTimeOffset TimestampLastModified { get; }
-        public ManufacturerInfo Manufacturer { get; }
+        public Manufacturer Manufacturer { get; }
         public MacAddress MacAddressMin { get; }
         public MacAddress MacAddressMax { get; }
         public SerialNumber SerialNumberMin { get; }
@@ -18,7 +18,7 @@ namespace ProfiConfig.Common.Model
 
         public ProfiConfigSettings(DateTimeOffset timestampCreated,
                                    DateTimeOffset timestampLastModified,
-                                   ManufacturerInfo manufacturer,
+                                   Manufacturer manufacturer,
                                    MacAddress macAddressMin,
                                    MacAddress macAddressMax,
                                    SerialNumber serialNumberMin,
