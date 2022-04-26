@@ -20,10 +20,10 @@ namespace ProfiConfig.Common.Model
         {
             if (input != null)
             {
-                Match match = Pattern.Match(input);
+                var match = Pattern.Match(input);
                 if (match.Success && match.Value == input && match.Groups.Count == 3)
                 {
-                    result = new ManufacturerInfo(match.Groups[1].ToString(), match.Groups[2].ToString());
+                    result = new(match.Groups[1].ToString(), match.Groups[2].ToString());
                     return true;
                 }
             }
