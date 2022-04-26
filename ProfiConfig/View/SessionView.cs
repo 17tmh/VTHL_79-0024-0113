@@ -29,7 +29,7 @@ namespace ProfiConfig.View
         private void FillWithAvailableDevices()
         {
             _profinetDeviceComboBox.Items.Clear();
-            _profinetDeviceComboBox.Items.AddRange(ProfinetDeviceInfo.GetAllDevices());
+            _profinetDeviceComboBox.Items.AddRange(ProfinetDevice.GetAllDevices());
         }
     }
 }

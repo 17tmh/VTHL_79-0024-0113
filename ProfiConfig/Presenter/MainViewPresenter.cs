@@ -123,7 +123,7 @@ namespace ProfiConfig.Presenter
             {
                 case SessionDialogResult.Valid:
                     _reportingService.SetCurrentOrderId(_sessionService.OrderId);
-                    ProfinetDeviceInfo.SetCurrentDevice(_sessionService.Device);
+                    ProfinetDevice.SetCurrentDevice(_sessionService.Device);
                     break;
                 case SessionDialogResult.Invalid:
                     throw new Exception("Invalid session information!");

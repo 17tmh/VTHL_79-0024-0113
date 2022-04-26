@@ -4,7 +4,7 @@ namespace ProfiConfig.Services
 {
     public interface ISessionService
     {
-        ProfinetDeviceInfo Device { get; }
+        ProfinetDevice Device { get; }
         int OrderId { get; }
 
         SessionDialogResult GetSessionInformation();

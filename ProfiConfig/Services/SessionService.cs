@@ -14,7 +14,7 @@ namespace ProfiConfig.Services
     public class SessionService : ISessionService
     {
         public int OrderId { get; private set; }
-        public ProfinetDeviceInfo Device { get; private set; }
+        public ProfinetDevice Device { get; private set; }
 
         public SessionDialogResult GetSessionInformation()
         {
@@ -54,7 +54,7 @@ namespace ProfiConfig.Services
 
         private bool TryGetDevice(SessionView sessionView)
         {
-            if (sessionView.Device is ProfinetDeviceInfo device)
+            if (sessionView.Device is ProfinetDevice device)
             {
                 Device = device;
                 return true;

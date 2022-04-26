@@ -46,7 +46,7 @@ namespace ProfiConfig.Services
 
         public void GenerateCurrentModuleReport()
         {
-            var device = ProfinetDeviceInfo.CurrentDevice;
+            var device = ProfinetDevice.CurrentDevice;
             var nowLocal = DateTimeOffset.Now;
 
             CurrentModuleReport = new ModuleReport(device.HardwareName,

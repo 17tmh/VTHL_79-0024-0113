@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 namespace ProfiConfig.Model
 {
-    public class ProfinetDeviceInfo
+    public class ProfinetDevice
     {
-        private static readonly ProfinetDeviceInfo _profinetDevice_0x0584_0x0010;
-        private static readonly List<ProfinetDeviceInfo> _devices;
+        private static readonly ProfinetDevice _profinetDevice_0x0584_0x0010;
+        private static readonly List<ProfinetDevice> _devices;
 
-        public static ProfinetDeviceInfo CurrentDevice { get; private set; }
+        public static ProfinetDevice CurrentDevice { get; private set; }
 
         public string HardwareName { get; private set; }
         public string HardwareSapNumber { get; private set; }
@@ -21,9 +21,9 @@ namespace ProfiConfig.Model
         public string UpdaterImageFile { get; private set; }
         public string TargetImageFile { get; private set; }
 
-        static ProfinetDeviceInfo()
+        static ProfinetDevice()
         {
-            _profinetDevice_0x0584_0x0010 = new ProfinetDeviceInfo(
+            _profinetDevice_0x0584_0x0010 = new ProfinetDevice(
                 "HS4-PROFINET",
                 "250.01932710",
                 "D1.5.0.7",
@@ -36,23 +36,23 @@ namespace ProfiConfig.Model
                 "TPS_Target_Debug_D1507.img"
                 );
 
-            _devices = new List<ProfinetDeviceInfo>
+            _devices = new List<ProfinetDevice>
             {
                 _profinetDevice_0x0584_0x0010
             };
         }
 
-        public static ProfinetDeviceInfo[] GetAllDevices()
+        public static ProfinetDevice[] GetAllDevices()
         {
             return _devices.ToArray();
         }
 
-        public static void SetCurrentDevice(ProfinetDeviceInfo device)
+        public static void SetCurrentDevice(ProfinetDevice device)
         {
             CurrentDevice = device;
         }
 
-        public ProfinetDeviceInfo(string hardwareName,
+        public ProfinetDevice(string hardwareName,
                               string hardwareSapNumber,
                               string tps1ToolkitVersion,
                               ProfinetId profinetVendorId,
