@@ -22,5 +22,28 @@ namespace ProfiConfig.View.Utils
             Action clearAction = new(() => textBox.Text = String.Empty);
             textBox.RunActionThreadSafe(clearAction, runAsync);
         }
+
+        public static void ScrollToEnd(this TextBox textBox)
+        {
+            textBox.SelectionStart = textBox.Text.Length;
+            textBox.ScrollToCaret();
+        }
+
+        public static void ScrollToEndThreadSafe(this TextBox textBox, bool runAsync)
+        {
+            Action scrollToEndAction = new(() => textBox.ScrollToEnd());
+            textBox.RunActionThreadSafe(scrollToEndAction, runAsync);
+        }
+
+        public static void SetText(this TextBox textBox, string text)
+        {
+            textBox.Text = text;
+        }
+
+        public static void SetTextThreadSafe(this TextBox textBox, string text, bool runAsync)
+        {
+            Action<string> setTextAction = new(t => textBox.SetText(t));
+            textBox.RunActionThreadSafe(setTextAction, text, runAsync);
+        }
     }
 }
