@@ -13,6 +13,7 @@
     <Version>0.0.0</Version>
 	<PublishSingleFile>true</PublishSingleFile>
 	<NeutralLanguage>en</NeutralLanguage>
+	<RootNamespace>ProfiConfig</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
