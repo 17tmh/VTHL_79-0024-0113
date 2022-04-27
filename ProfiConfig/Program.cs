@@ -1,6 +1,6 @@
 using ProfiConfig.Commands;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Common.ViewModel;
-using ProfiConfig.Events;
 using ProfiConfig.Presenter;
 using ProfiConfig.Provider;
 using ProfiConfig.Services;
@@ -32,9 +32,9 @@ namespace ProfiConfig
             Application.SetCompatibleTextRenderingDefault(false);
 
             var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+            var _statusAndTps1View = new StatusAndTps1View(_statusAndTps1ViewModel);
 
             var _toolsView = new ToolsView();
-            var _statusAndTps1View = new StatusAndTps1View(_statusAndTps1ViewModel);
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
@@ -62,7 +62,7 @@ namespace ProfiConfig
             var _resetCommand = new ResetCommand(_cleanupService);
             var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
             var _selectModeCommand = new NewModuleCommand(_newModuleService);
-            var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1View, _messageBoxDisplayService, _openSerialPortCommand);
+            var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1ViewModel, _messageBoxDisplayService, _openSerialPortCommand);
 
             var _toolsCommands = new Dictionary<Type, IToolsCommand>
             {
@@ -74,7 +74,7 @@ namespace ProfiConfig
             };
 
             var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands, _cleanupService);
-            var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
+            //var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,
                                                            _sessionService,

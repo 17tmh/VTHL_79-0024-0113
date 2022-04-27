@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class StatusAndTps1View : UserControl, IStatusAndTps1View
+    public partial class StatusAndTps1View : UserControl
     {
         private readonly IStatusAndTps1ViewModel _viewModel;
 

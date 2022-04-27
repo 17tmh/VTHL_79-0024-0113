@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Events;
+﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Provider;
 using System;
 using System.Diagnostics;

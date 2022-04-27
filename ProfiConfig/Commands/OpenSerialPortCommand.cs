@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.Exceptions;
-using ProfiConfig.Events;
+﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Properties;
 using ProfiConfig.Provider;
 using System;

@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Commands;
-using ProfiConfig.Events;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Services;
 using ProfiConfig.View;
 using System;

@@ -2,7 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace ProfiConfig.Events
+namespace ProfiConfig.Common.Events
 {
     public class EventAggregator : IEventAggregator
     {

@@ -1,6 +1,5 @@
 ﻿using System;
-
-namespace ProfiConfig.Events
+namespace ProfiConfig.Common.Events
 {
     public interface IEventAggregator
     {

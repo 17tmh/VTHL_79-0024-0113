@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.Handlers;
-using ProfiConfig.Events;
+﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Handlers;
 using ProfiConfig.Properties;
 using ProfiConfig.Tps1;
 using ProfiConfig.View;

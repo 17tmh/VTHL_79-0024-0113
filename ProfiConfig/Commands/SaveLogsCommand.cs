@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Properties;
+﻿using ProfiConfig.Common.ViewModel;
+using ProfiConfig.Properties;
 using ProfiConfig.Services;
-using ProfiConfig.View;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -9,12 +9,14 @@ namespace ProfiConfig.Commands
 {
     public class SaveLogsCommand : CommandBase
     {
-        private readonly IStatusAndTps1View _statusAndTps1View;
+        //private readonly StatusAndTps1ViewModel _statusAndTps1View;
+        private readonly StatusAndTps1ViewModel statusAndTps1ViewModel;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
 
-        public SaveLogsCommand(IStatusAndTps1View statusAndTps1View, IMessageBoxDisplayService messageBoxDisplayService, IToolsCommand otherCommand)
+        public SaveLogsCommand(StatusAndTps1ViewModel statusAndTps1ViewModel, IMessageBoxDisplayService messageBoxDisplayService, IToolsCommand otherCommand)
         {
-            _statusAndTps1View = statusAndTps1View;
+            //_statusAndTps1View = statusAndTps1View;
+            this.statusAndTps1ViewModel = statusAndTps1ViewModel;
             _messageBoxDisplayService = messageBoxDisplayService;
 
             WireIsEnabledSymmetricWith(otherCommand);
@@ -30,10 +32,10 @@ namespace ProfiConfig.Commands
             var timestampLocal = DateTimeOffset.Now.ToString("yyyy-MM-dd_HHmmss");
 
             var statusLogFilePath = Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
-            File.WriteAllText(statusLogFilePath, _statusAndTps1View.StatusText);
+            File.WriteAllText(statusLogFilePath, statusAndTps1ViewModel.StatusText);
 
             var tps1UartLogFilePath = Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
-            File.WriteAllText(tps1UartLogFilePath, _statusAndTps1View.Tps1UartText);
+            File.WriteAllText(tps1UartLogFilePath, statusAndTps1ViewModel.Tps1UartText);
 
             _messageBoxDisplayService.ShowInformation($"Saved log files:\r\n\r\n" +
                                                       $"{statusLogFilePath}\r\n" +

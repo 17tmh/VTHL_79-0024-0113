@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Common.Exceptions;
+﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Services;
 using ProfiConfig.Tps1;
