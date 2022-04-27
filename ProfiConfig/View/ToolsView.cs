@@ -1,6 +1,5 @@
 ﻿using ProfiConfig.Commands;
 using ProfiConfig.Services;
-using ProfiConfig.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO.Ports;
