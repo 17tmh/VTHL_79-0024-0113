@@ -1,5 +1,4 @@
-﻿using ProfiConfig.Common.Exceptions;
-using ProfiConfig.Events;
+﻿using ProfiConfig.Events;
 using ProfiConfig.Services;
 using ProfiConfig.Tps1;
 using System;
@@ -37,8 +36,7 @@ namespace ProfiConfig.Commands
             }
             catch (Exception ex) when (ex is InvalidOperationException ||
                                        ex is TimeoutException ||
-                                       ex is Tps1Exception ||
-                                       ex is UnreachableCodeException)
+                                       ex is Tps1Exception)
             {
                 EventAggregator.Instance.Publish(new LogErrorEvent(ex.Message));
             }
