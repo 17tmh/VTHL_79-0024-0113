@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace ProfiConfig.Common.Json
 {
-    public class ManufacturerInfoJsonConverter : JsonConverter<Manufacturer>
+    public class ManufacturerJsonConverter : JsonConverter<Manufacturer>
     {
         public override Manufacturer Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {

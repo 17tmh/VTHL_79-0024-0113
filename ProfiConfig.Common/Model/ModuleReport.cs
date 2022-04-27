@@ -57,7 +57,7 @@ namespace ProfiConfig.Common.Model
                     new MacAddressJsonConverter(),
                     new SerialNumberJsonConverter(),
                     new ProfinetIdJsonConverter(),
-                    new ManufacturerInfoJsonConverter()
+                    new ManufacturerJsonConverter()
                 }
         };
 
