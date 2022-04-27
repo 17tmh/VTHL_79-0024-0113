@@ -1,4 +1,5 @@
 using ProfiConfig.Commands;
+using ProfiConfig.Common.ViewModel;
 using ProfiConfig.Events;
 using ProfiConfig.Presenter;
 using ProfiConfig.Provider;
@@ -30,8 +31,10 @@ namespace ProfiConfig
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+
             var _toolsView = new ToolsView();
-            var _statusAndTps1View = new StatusAndTps1View();
+            var _statusAndTps1View = new StatusAndTps1View(_statusAndTps1ViewModel);
             var _mainView = new MainView(_toolsView, _statusAndTps1View);
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
