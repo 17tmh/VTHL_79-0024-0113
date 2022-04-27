@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace ProfiConfig.Services
 {
-    public class ReportingService : IReportingService
+    public class ReportingService
     {
         public int CurrentOrderId { get; private set; }
         public string CurrentOrderReportFilePath { get; private set; }

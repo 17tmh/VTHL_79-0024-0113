@@ -1,9 +1,9 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Common.Model;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
 using ProfiConfig.Services;
+using ProfiConfig.Tps1;
 using ProfiConfig.View;
 using System;
 using System.Threading.Tasks;
@@ -16,10 +16,10 @@ namespace ProfiConfig.Presenter
         private readonly IMainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly ISessionService _sessionService;
-        private readonly ITps1BootLoaderService _tps1BootLoaderService;
-        private readonly ITps1ConfigService _tps1ConfigService;
-        private readonly ITps1UpdaterService _tps1UpdaterService;
-        private readonly IReportingService _reportingService;
+        private readonly Tps1BootLoaderService _tps1BootLoaderService;
+        private readonly Tps1ConfigService _tps1ConfigService;
+        private readonly Tps1UpdaterService _tps1UpdaterService;
+        private readonly ReportingService _reportingService;
         private readonly ICleanupService _cleanupService;
 
         private bool _isHelping;
@@ -27,10 +27,10 @@ namespace ProfiConfig.Presenter
         public MainViewPresenter(IMainView mainView,
                                  IMessageBoxDisplayService messageBoxDisplayService,
                                  ISessionService sessionService,
-                                 ITps1BootLoaderService tps1BootLoaderService,
-                                 ITps1ConfigService tps1ConfigService,
-                                 ITps1UpdaterService tps1UpdaterService,
-                                 IReportingService reportingService,
+                                 Tps1BootLoaderService tps1BootLoaderService,
+                                 Tps1ConfigService tps1ConfigService,
+                                 Tps1UpdaterService tps1UpdaterService,
+                                 ReportingService reportingService,
                                  ICleanupService cleanupService)
         {
             _mainView = mainView;

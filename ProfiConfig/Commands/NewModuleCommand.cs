@@ -1,6 +1,7 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Events;
 using ProfiConfig.Services;
+using ProfiConfig.Tps1;
 using System;
 using System.Diagnostics;
 
@@ -8,9 +9,9 @@ namespace ProfiConfig.Commands
 {
     public class NewModuleCommand : CommandBase
     {
-        private readonly INewModuleService _newModuleService;
+        private readonly NewModuleService _newModuleService;
 
-        public NewModuleCommand(INewModuleService newModuleService)
+        public NewModuleCommand(NewModuleService newModuleService)
         {
             _newModuleService = newModuleService;
 
@@ -36,7 +37,7 @@ namespace ProfiConfig.Commands
             }
             catch (Exception ex) when (ex is InvalidOperationException ||
                                        ex is TimeoutException ||
-                                       ex is NoProgressDetectedException ||
+                                       ex is Tps1Exception ||
                                        ex is UnreachableCodeException)
             {
                 EventAggregator.Instance.Publish(new LogErrorEvent(ex.Message));

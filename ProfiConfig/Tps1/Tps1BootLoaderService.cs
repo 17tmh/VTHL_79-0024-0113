@@ -7,7 +7,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.Tps1
 {
     public enum Tps1BootLoaderFile
     {
@@ -15,15 +15,15 @@ namespace ProfiConfig.Services
         Starter,
     }
 
-    public class Tps1BootLoaderService : ITps1BootLoaderService
+    public class Tps1BootLoaderService
     {
         private readonly ISerialProvider _serialProvider;
-        private readonly ITps1SerialParser _tps1SerialParser;
+        private readonly Tps1SerialParser _tps1SerialParser;
 
         private readonly string _tps1EraseFlashFilePath;
         private readonly string _tps1StarterFilePath;
 
-        public Tps1BootLoaderService(ISerialProvider serialProvider, ITps1SerialParser tps1SerialParser)
+        public Tps1BootLoaderService(ISerialProvider serialProvider, Tps1SerialParser tps1SerialParser)
         {
             _serialProvider = serialProvider;
             _tps1SerialParser = tps1SerialParser;
@@ -98,7 +98,7 @@ namespace ProfiConfig.Services
                 else if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException("Download file timeout!");
                 else if (noProgressCts.IsCancellationRequested)
-                    throw new NoProgressDetectedException("No download progress detected!");
+                    throw new Tps1Exception("No download progress detected!");
                 else
                     throw;
             }

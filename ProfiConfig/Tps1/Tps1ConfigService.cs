@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Handlers;
-using ProfiConfig.Common.Model;
 using ProfiConfig.Properties;
+using ProfiConfig.Services;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -9,17 +9,17 @@ using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.Tps1
 {
-    public class Tps1ConfigService : ITps1ConfigService
+    public class Tps1ConfigService
     {
         private readonly IPAddress _destinationIp;
         private readonly IPAddress _sourceIp;
         private string _configXmlFilePath;
 
-        private readonly IReportingService _reportingService;
+        private readonly ReportingService _reportingService;
 
-        public Tps1ConfigService(IReportingService reportingService)
+        public Tps1ConfigService(ReportingService reportingService)
         {
             _reportingService = reportingService;
 
@@ -55,7 +55,7 @@ namespace ProfiConfig.Services
                 using Process process = Process.Start(info);
                 await process.WaitForExitAsync(linkedCts.Token);
                 if (process.ExitCode != 0)
-                    throw new FsProgExeException(process.ExitCode, $"FsProg ended with error: {process.ExitCode}");
+                    throw new Tps1Exception($"FsProg ended with error: {process.ExitCode}");
             }
             catch (Exception)
             {

@@ -1,13 +1,12 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Common.Model;
 using ProfiConfig.Common.Utils;
 using ProfiConfig.Properties;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.Tps1
 {
     public enum Tps1UpdaterSelector
     {
@@ -15,7 +14,7 @@ namespace ProfiConfig.Services
         Target
     }
 
-    public class Tps1UpdaterService : ITps1UpdaterService
+    public class Tps1UpdaterService
     {
         private string _tps1UpdaterControlFilePath;
         private string _updaterImageFilePath;

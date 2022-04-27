@@ -3,6 +3,7 @@ using ProfiConfig.Events;
 using ProfiConfig.Presenter;
 using ProfiConfig.Provider;
 using ProfiConfig.Services;
+using ProfiConfig.Tps1;
 using ProfiConfig.View;
 using System;
 using System.Collections.Generic;

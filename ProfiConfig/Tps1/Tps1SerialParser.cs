@@ -6,9 +6,9 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ProfiConfig.Provider
+namespace ProfiConfig.Tps1
 {
-    public class Tps1SerialParser : ITps1SerialParser
+    public class Tps1SerialParser
     {
         private enum Tps1WaitState
         {

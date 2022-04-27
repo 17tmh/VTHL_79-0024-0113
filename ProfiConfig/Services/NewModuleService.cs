@@ -1,7 +1,7 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Events;
 using ProfiConfig.Properties;
-using ProfiConfig.Provider;
+using ProfiConfig.Tps1;
 using ProfiConfig.View;
 using System.Diagnostics;
 using System.Threading;
@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {
-    public class NewModuleService : INewModuleService
+    public class NewModuleService
     {
         public enum Mode
         {
@@ -18,22 +18,22 @@ namespace ProfiConfig.Services
             FullInit,
         }
 
-        private readonly ITps1SerialParser _tps1SerialParser;
-        private readonly ITps1BootLoaderService _tps1BootLoaderService;
-        private readonly ITps1ConfigService _tps1ConfigService;
-        private readonly ITps1UpdaterService _tps1UpdaterService;
-        private readonly IReportingService _reportingService;
+        private readonly Tps1SerialParser _tps1SerialParser;
+        private readonly Tps1BootLoaderService _tps1BootLoaderService;
+        private readonly Tps1ConfigService _tps1ConfigService;
+        private readonly Tps1UpdaterService _tps1UpdaterService;
+        private readonly ReportingService _reportingService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
 
         private readonly object _runLock = new();
         private CancellationTokenSource _ctsRun = new();
         private TaskCompletionSource _tcsRun = new();
 
-        public NewModuleService(ITps1SerialParser tps1SerialParser,
-                                ITps1BootLoaderService tps1BootLoaderService,
-                                ITps1ConfigService tps1ConfigService,
-                                ITps1UpdaterService tps1UpdaterService,
-                                IReportingService reportingService,
+        public NewModuleService(Tps1SerialParser tps1SerialParser,
+                                Tps1BootLoaderService tps1BootLoaderService,
+                                Tps1ConfigService tps1ConfigService,
+                                Tps1UpdaterService tps1UpdaterService,
+                                ReportingService reportingService,
                                 IMessageBoxDisplayService messageBoxDisplayService)
         {
             _tps1SerialParser = tps1SerialParser;
@@ -151,7 +151,7 @@ namespace ProfiConfig.Services
             if (await _tps1ConfigService.CanPingTps1Async(token))
                 EventAggregator.Instance.Publish(new LogInfoEvent("Can ping Tps1! Sending configuration now."));
             else
-                throw new Tps1UnreachableException("Cannot ping Tps1!");
+                throw new Tps1Exception("Cannot ping Tps1!");
 
             await _tps1ConfigService.SendConfigAsync(20000, token);
             await _tps1SerialParser.WaitTps1ExpectsUpdaterImage(20000, token);
