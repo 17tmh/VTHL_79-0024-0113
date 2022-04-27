@@ -3,7 +3,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-
 namespace ProfiConfig.Common.Model
 {
     public struct MacAddress : IEquatable<MacAddress>, IComparable<MacAddress>

@@ -2,7 +2,7 @@
 
 namespace ProfiConfig.Common.Utils
 {
-    public class CircularByteBuffer : ICircularByteBuffer
+    public class CircularByteBuffer
     {
         private byte[] _buffer = Array.Empty<byte>();
         private int _indexWriteAndRead;
@@ -61,16 +61,6 @@ namespace ProfiConfig.Common.Utils
             _indexWriteAndRead = 0;
         }
 
-        private int Inc(int index)
-        {
-            return (index + 1) % Size;
-
-            //index++;
-            //if (index == Size)
-            //{
-            //    index = 0;
-            //}
-            //return index;
-        }
+        private int Inc(int index) => (index + 1) % Size;
     }
 }

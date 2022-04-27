@@ -30,7 +30,7 @@ namespace ProfiConfig.Provider
         private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
         private readonly IEventAggregator _eventAggregator;
-        private readonly ICircularByteBuffer _circularBuffer;
+        private readonly CircularByteBuffer _circularBuffer;
 
         private TaskCompletionSource<bool> _tcsEnterBootloader = new();
         private TaskCompletionSource<bool> _tcsDownloadProgress = new();
