@@ -1,8 +1,7 @@
-﻿using ProfiConfig.Common.Model;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ProfiConfig.Common.Json
+namespace ProfiConfig.Common.Model.Json
 {
     public class SerialNumberJsonConverter : JsonConverter<SerialNumber>
     {
