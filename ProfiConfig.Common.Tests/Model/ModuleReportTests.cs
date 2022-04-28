@@ -1,9 +1,8 @@
 ﻿using NUnit.Framework;
-using ProfiConfig.Common.Model;
 using System;
 using System.Diagnostics.CodeAnalysis;
 
-namespace ProfiConfig.Model
+namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class ModuleReportTests
