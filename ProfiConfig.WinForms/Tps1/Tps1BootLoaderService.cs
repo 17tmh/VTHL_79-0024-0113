@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Exceptions;
-using ProfiConfig.Properties;
 using ProfiConfig.Provider;
+using ProfiConfig.WinForms.Properties;
 using System;
 using System.Diagnostics;
 using System.IO;

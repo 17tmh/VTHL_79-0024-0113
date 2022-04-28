@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
-using ProfiConfig.Properties;
+using ProfiConfig.WinForms.Properties;
 using System;
 using System.IO;
 using System.Linq;

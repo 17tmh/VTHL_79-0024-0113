@@ -1,8 +1,8 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Properties;
 using ProfiConfig.Tps1;
 using ProfiConfig.View;
+using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;

@@ -1,7 +1,7 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Utils;
-using ProfiConfig.Properties;
+using ProfiConfig.WinForms.Properties;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;

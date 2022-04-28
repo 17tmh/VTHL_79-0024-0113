@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Properties;
-using ProfiConfig.View;
+﻿using ProfiConfig.View;
+using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Forms;

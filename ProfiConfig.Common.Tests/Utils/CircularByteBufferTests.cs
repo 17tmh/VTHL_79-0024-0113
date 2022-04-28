@@ -8,7 +8,7 @@ namespace ProfiConfig.Common.Utils
     public class CircularByteBufferTests
     {
         [AllowNull]
-        private ICircularByteBuffer circularByteBuffer;
+        private CircularByteBuffer circularByteBuffer;
 
         [SetUp]
         public void CreateInstance()
