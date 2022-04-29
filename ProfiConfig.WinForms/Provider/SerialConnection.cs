@@ -106,15 +106,17 @@ namespace ProfiConfig.Provider
                 while (true)
                 {
                     int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
-                    onDataReceived?.Invoke(buffer.SubArray(0, size));
+                    if(size > 0)
+                    {
+                        onDataReceived?.Invoke(buffer.SubArray(0, size));
+                    }
+                    
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException ex)
             {
-                if (!IsExpectedReadException(ex))
-                    throw;
-
-                PrintDebugInfo(ex);
+                _ = (ex as CanceledAwaitException)?.Task.ContinueWith(
+                    t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
             }
             finally
             {
@@ -126,34 +128,11 @@ namespace ProfiConfig.Provider
             }
         }
 
-        private static void PrintDebugInfo(Exception ex)
-        {
-            Debug.WriteLine("###### User Code Debug Start ######");
-            Debug.WriteLine("Exception thrown in SerialProvider.Read():");
-            switch (ex)
-            {
-                case TaskCanceledException:
-                    Debug.WriteLine("TaskCanceledException from ReadAsync().");
-                    break;
-                case CanceledAwaitException:
-                    Debug.WriteLine("CanceledAwaitException from CancelAwait().");
-                    break;
-                default:
-                    throw new UnreachableCodeException();
-            }
-            Debug.WriteLine("###### User Code Debug Stop ######");
-        }
-
-        private static bool IsExpectedReadException(Exception ex)
-        {
-            return ex is TaskCanceledException || ex is CanceledAwaitException;
-        }
-
         public async Task<bool> TryClose(int timeout)
         {
             try
             {
-                if (_serialPort.IsOpen)
+                if (IsOpen)
                 {
                     await Task.Run(() => _serialPort.Close()).CancelAwait(new CancellationTokenSource(timeout).Token);
                     return true;
@@ -163,9 +142,10 @@ namespace ProfiConfig.Provider
                     return false;
                 }
             }
-            catch (CanceledAwaitException)
+            catch (CanceledAwaitException ex)
             {
-                throw new TimeoutException($"Timeout when trying to close serial port {_serialPort.PortName}.\n\r" +
+                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
+                throw new TimeoutException($"Timeout when trying to close serial connection on port {_serialPort.PortName}.\n\r" +
                                            $"Probably a wrong port was selected in the first place.\n\r\n\r" +
                                            $"This indicates a serious error.\n\r" +
                                            $"The application will be closed!");
@@ -206,7 +186,7 @@ namespace ProfiConfig.Provider
             return true;
         }
 
-        public async Task WriteFile(string filePath, CancellationToken token, IProgress<int> onProgressInPercent)
+        public async Task WriteFile(string filePath, IProgress<int> next10Percent, CancellationToken token)
         {
             var lines = await File.ReadAllLinesAsync(filePath, token);
             int counter = 0;
@@ -217,7 +197,7 @@ namespace ProfiConfig.Provider
                 counter++;
                 if (100 * counter / lines.Length >= nextProgessReportThreshold)
                 {
-                    onProgressInPercent?.Report(nextProgessReportThreshold);
+                    next10Percent?.Report(nextProgessReportThreshold);
                     nextProgessReportThreshold += 10;
                 }
             }
@@ -226,7 +206,7 @@ namespace ProfiConfig.Provider
         public async Task WriteLine(string line, CancellationToken token)
         {
             await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2),
-                           CancellationToken.None).CancelAwait(token);
+                           token).CancelAwait(token);
         }
     }
 }

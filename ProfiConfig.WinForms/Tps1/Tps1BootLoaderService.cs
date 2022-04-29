@@ -49,7 +49,7 @@ namespace ProfiConfig.Tps1
             }
         }
 
-        public async Task DownloadFile(Tps1BootLoaderFile file, int timeout, CancellationToken token, IProgress<int> progressInPercent)
+        public async Task DownloadFile(Tps1BootLoaderFile file, int timeout, IProgress<int> next10Percent, CancellationToken token)
         {
             int progressTimeout = 2000;
 
@@ -59,7 +59,7 @@ namespace ProfiConfig.Tps1
 
             try
             {
-                var download = _serialProvider.WriteFile(GetPath(file), linkedCts.Token, progressInPercent);
+                var download = _serialProvider.WriteFile(GetPath(file), next10Percent, linkedCts.Token);
                 var progress = _tps1SerialParser.WaitTps1DownloadProgresses(progressTimeout, CancellationToken.None);
 
                 for (int i = 1; i <= 5; i++)

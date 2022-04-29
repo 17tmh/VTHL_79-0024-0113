@@ -163,7 +163,7 @@ namespace ProfiConfig.Services
             EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"Starter\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
             await Task.Delay(500, CancellationToken.None);
-            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, token, null);
+            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, null, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
             EventAggregator.Instance.Publish(new LogInfoEvent("Waiting until Tps1 is ready for configuration."));
@@ -175,7 +175,7 @@ namespace ProfiConfig.Services
             EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"EraseFlash\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
             await Task.Delay(500, CancellationToken.None);
-            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, token, null);
+            await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, null, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
             EventAggregator.Instance.Publish(new LogInfoEvent("Waiting to reenter bootloader."));
