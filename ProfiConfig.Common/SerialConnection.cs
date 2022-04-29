@@ -21,18 +21,21 @@ namespace ProfiConfig.Common
         private TaskCompletionSource _tcsOpen = new();
 
         private readonly object _readingLock = new();
-        private CancellationTokenSource _ctsReading = new();
-        private TaskCompletionSource _tcsReading = new();
+        private CancellationTokenSource _ctsRead = new();
+        private TaskCompletionSource _tcsRead = new();
+
 
         public bool IsOpen => _serialPort.IsOpen;
         public bool OpenIsOngoing => !_tcsOpen.Task.IsCompleted;
-        public bool ReadingIsOngoing => !_tcsReading.Task.IsCompleted;
+        public bool ReadIsOngoing => !_tcsRead.Task.IsCompleted;
+        public string[] AvailablePorts => SerialPort.GetPortNames();
+
         public SerialConnection()
         {
             _ctsOpen.Dispose();
-            _tcsOpen.TrySetResult();
-            _ctsReading.Dispose();
-            _tcsReading.TrySetResult();
+            _tcsOpen.SetResult();
+            _ctsRead.Dispose();
+            _tcsRead.SetResult();
         }
 
         public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
@@ -82,7 +85,7 @@ namespace ProfiConfig.Common
                 lock (_openLock)
                 {
                     _ctsOpen.Dispose();
-                    _tcsOpen.TrySetResult();
+                    _tcsOpen.SetResult();
                 }
             }
         }
@@ -91,8 +94,8 @@ namespace ProfiConfig.Common
         {
             lock (_readingLock)
             {
-                _ctsReading = new CancellationTokenSource();
-                _tcsReading = new TaskCompletionSource();
+                _ctsRead = new CancellationTokenSource();
+                _tcsRead = new TaskCompletionSource();
             }
 
             var buffer = new byte[ReadBufferSize];
@@ -101,12 +104,11 @@ namespace ProfiConfig.Common
             {
                 while (true)
                 {
-                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
+                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsRead.Token).CancelAwait(_ctsRead.Token);
                     if (size > 0)
                     {
                         onDataReceived?.Invoke(buffer.SubArray(0, size));
                     }
-
                 }
             }
             catch (OperationCanceledException ex)
@@ -118,8 +120,8 @@ namespace ProfiConfig.Common
             {
                 lock (_readingLock)
                 {
-                    _ctsReading.Dispose();
-                    _tcsReading.TrySetResult();
+                    _ctsRead.Dispose();
+                    _tcsRead.SetResult();
                 }
             }
         }
@@ -143,8 +145,7 @@ namespace ProfiConfig.Common
                 _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
                 throw new TimeoutException($"Timeout when trying to close serial connection on port {_serialPort.PortName}.\n\r" +
                                            $"Probably a wrong port was selected in the first place.\n\r\n\r" +
-                                           $"This indicates a serious error.\n\r" +
-                                           $"The application will be closed!");
+                                           $"This indicates a serious error.");
             }
         }
 
@@ -169,16 +170,16 @@ namespace ProfiConfig.Common
         {
             lock (_readingLock)
             {
-                if (ReadingIsOngoing)
+                if (ReadIsOngoing)
                 {
-                    _ctsReading.Cancel();
+                    _ctsRead.Cancel();
                 }
                 else
                 {
                     return false;
                 }
             }
-            await _tcsReading.Task;
+            await _tcsRead.Task;
             return true;
         }
 
