@@ -1,8 +1,4 @@
-﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
-
-namespace ProfiConfig.Provider
+﻿namespace ProfiConfig.Common
 {
     public interface ISerialConnection
     {

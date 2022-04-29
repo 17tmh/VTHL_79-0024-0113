@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.Events;
-using ProfiConfig.Provider;
+﻿using ProfiConfig.Common;
+using ProfiConfig.Common.Events;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;

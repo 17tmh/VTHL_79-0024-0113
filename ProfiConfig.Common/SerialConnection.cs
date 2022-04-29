@@ -1,14 +1,10 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Utils;
-using System;
 using System.Diagnostics;
-using System.IO;
 using System.IO.Ports;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 
-namespace ProfiConfig.Provider
+namespace ProfiConfig.Common
 {
     public class SerialConnection : ISerialConnection
     {
@@ -106,11 +102,11 @@ namespace ProfiConfig.Provider
                 while (true)
                 {
                     int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsReading.Token).CancelAwait(_ctsReading.Token);
-                    if(size > 0)
+                    if (size > 0)
                     {
                         onDataReceived?.Invoke(buffer.SubArray(0, size));
                     }
-                    
+
                 }
             }
             catch (OperationCanceledException ex)

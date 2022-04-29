@@ -1,8 +1,8 @@
 using ProfiConfig.Commands;
+using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.ViewModel;
 using ProfiConfig.Presenter;
-using ProfiConfig.Provider;
 using ProfiConfig.Services;
 using ProfiConfig.Tps1;
 using ProfiConfig.View;
