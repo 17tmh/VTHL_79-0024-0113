@@ -41,7 +41,7 @@ namespace ProfiConfig
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
 
-            var _serialProvider = new SerialProvider();
+            var _serialProvider = new SerialConnection();
             var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
 
             var _reportingService = new ReportingService();

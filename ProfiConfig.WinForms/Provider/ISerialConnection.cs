@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
 {
-    public interface ISerialProvider
+    public interface ISerialConnection
     {
         Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress);
 

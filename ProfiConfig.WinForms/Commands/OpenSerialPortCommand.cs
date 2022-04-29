@@ -11,9 +11,9 @@ namespace ProfiConfig.Commands
 {
     public class OpenSerialPortCommand : CommandBase
     {
-        private readonly ISerialProvider _serialProvider;
+        private readonly ISerialConnection _serialProvider;
 
-        public OpenSerialPortCommand(ISerialProvider serialProvider)
+        public OpenSerialPortCommand(ISerialConnection serialProvider)
         {
             _serialProvider = serialProvider;
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => IsEnabled = true);

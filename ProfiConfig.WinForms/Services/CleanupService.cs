@@ -9,7 +9,7 @@ namespace ProfiConfig.Services
 {
     public class CleanupService : ICleanupService
     {
-        private readonly ISerialProvider _serialProvider;
+        private readonly ISerialConnection _serialProvider;
         private readonly NewModuleService _newModuleService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
 
@@ -29,7 +29,7 @@ namespace ProfiConfig.Services
             }
         }
 
-        public CleanupService(ISerialProvider serialProvider,
+        public CleanupService(ISerialConnection serialProvider,
                               NewModuleService newModuleService,
                               IMessageBoxDisplayService messageBoxDisplayService)
         {

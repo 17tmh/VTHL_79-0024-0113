@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ProfiConfig.Provider
 {
-    public class SerialProvider : ISerialProvider
+    public class SerialConnection : ISerialConnection
     {
         private const int ReadBufferSize = 2048;
 
@@ -28,7 +28,7 @@ namespace ProfiConfig.Provider
         private CancellationTokenSource _ctsReading = new();
         private TaskCompletionSource _tcsReading = new();
 
-        public SerialProvider()
+        public SerialConnection()
         {
             _ctsOpen.Dispose();
             _tcsOpen.TrySetResult();
