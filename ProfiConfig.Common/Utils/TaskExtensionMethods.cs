@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Exceptions;
+using System.Diagnostics;
 
 namespace ProfiConfig.Common.Utils
 {
@@ -18,8 +19,9 @@ namespace ProfiConfig.Common.Utils
             using var reg = token.Register(s => (s as TaskCompletionSource)!.TrySetResult(), tcs);
             if (task != await Task.WhenAny(task, tcs.Task))
             {
-                throw new CanceledAwaitException("Stopped waiting for task to complete.", token);
+                throw new CanceledAwaitException(task, token);
             }
+            Debug.Assert(task.IsCompleted);
             return await task;
         }
 
@@ -29,9 +31,15 @@ namespace ProfiConfig.Common.Utils
             using var reg = token.Register(s => (s as TaskCompletionSource)!.TrySetResult(), tcs);
             if (task != await Task.WhenAny(task, tcs.Task))
             {
-                throw new CanceledAwaitException("Stopped waiting for task to complete.", token);
+                throw new CanceledAwaitException(task, token);
             }
+            Debug.Assert(task.IsCompleted);
             await task;
+        }
+
+        public static string GetFaultedMessage(this Task task)
+        {
+            return $"Task finally faulted with exception: {task.Exception}";
         }
     }
 }

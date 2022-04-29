@@ -18,7 +18,7 @@ namespace ProfiConfig.Provider
         /// Important background on SerialPort class.
         /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
         /// </summary>
-        private SerialPort _serialPort = new();
+        private readonly SerialPort _serialPort = new();
 
         private readonly object _openLock = new();
         private CancellationTokenSource _ctsOpen = new();
@@ -30,7 +30,6 @@ namespace ProfiConfig.Provider
 
         public SerialProvider()
         {
-            Debug.Assert(!_serialPort.IsOpen);
             _ctsOpen.Dispose();
             _tcsOpen.TrySetResult();
             _ctsReading.Dispose();
@@ -40,7 +39,7 @@ namespace ProfiConfig.Provider
         public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
         {
             if (_serialPort.IsOpen)
-                throw new InvalidOperationException("Calling open() is not possible if the SerialProvider object already has an open port.");
+                throw new InvalidOperationException("Calling open() is not allowed if the underlying port is already open.");
 
             lock (_openLock)
             {
@@ -48,14 +47,14 @@ namespace ProfiConfig.Provider
                 _tcsOpen = new TaskCompletionSource();
             }
 
-            _serialPort = new SerialPort(port, baudrate);
+            _serialPort.PortName = port;
+            _serialPort.BaudRate = baudrate;
 
             using var timeoutCts = new CancellationTokenSource(timeout);
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsOpen.Token, timeoutCts.Token);
 
             try
             {
-                linkedCts.Token.ThrowIfCancellationRequested();
                 var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(linkedCts.Token);
                 var progressTask = Task.Delay(progressInterval);
 
@@ -72,10 +71,11 @@ namespace ProfiConfig.Provider
             }
             catch (CanceledAwaitException ex)
             {
-                Debug.Assert(ex.Token == linkedCts.Token);
+                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
+
                 if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
-                else if (_ctsOpen.IsCancellationRequested)
+                else
                     throw;
             }
             finally

@@ -1,26 +1,13 @@
-﻿using System.Runtime.Serialization;
-
-namespace ProfiConfig.Common.Exceptions
+﻿namespace ProfiConfig.Common.Exceptions
 {
     [Serializable]
-    public class CanceledAwaitException : Exception
+    public class CanceledAwaitException : OperationCanceledException
     {
-        public CancellationToken Token { get; private set; }
+        public Task Task { get; }
 
-        public CanceledAwaitException() { }
-
-        public CanceledAwaitException(CancellationToken token)
+        public CanceledAwaitException(Task task, CancellationToken cancellationToken) : base(cancellationToken)
         {
-            Token = token;
+            Task = task;
         }
-
-        public CanceledAwaitException(string message, CancellationToken token) : base(message)
-        {
-            Token = token;
-        }
-
-        public CanceledAwaitException(string message) : base(message) { }
-        public CanceledAwaitException(string message, Exception innerException) : base(message, innerException) { }
-        protected CanceledAwaitException(SerializationInfo info, StreamingContext context) : base(info, context) { }
     }
 }
