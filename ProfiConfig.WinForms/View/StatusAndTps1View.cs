@@ -16,10 +16,10 @@ namespace ProfiConfig.View
         {
             InitializeComponent();
             _viewModel = viewModel;
-            _viewModel.PropertyChanged += _viewModel_PropertyChanged;
+            _viewModel.PropertyChanged += OnPropertyChanged;
         }
 
-        private void _viewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(_viewModel.StatusText))
             {

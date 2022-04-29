@@ -62,7 +62,7 @@ namespace ProfiConfig.Common
                     if (openTask.IsCompleted)
                         break;
 
-                    onProgress?.Report(null);
+                    onProgress?.Report(new());
                     progressTask = Task.Delay(progressInterval);
                 }
 
