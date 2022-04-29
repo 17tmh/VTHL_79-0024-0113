@@ -28,6 +28,9 @@ namespace ProfiConfig.Provider
         private CancellationTokenSource _ctsReading = new();
         private TaskCompletionSource _tcsReading = new();
 
+        public bool IsOpen => _serialPort.IsOpen;
+        public bool OpenIsOngoing => !_tcsOpen.Task.IsCompleted;
+        public bool ReadingIsOngoing => !_tcsReading.Task.IsCompleted;
         public SerialConnection()
         {
             _ctsOpen.Dispose();
@@ -38,7 +41,7 @@ namespace ProfiConfig.Provider
 
         public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
         {
-            if (_serialPort.IsOpen)
+            if (IsOpen)
                 throw new InvalidOperationException("Calling open() is not allowed if the underlying port is already open.");
 
             lock (_openLock)
@@ -173,13 +176,13 @@ namespace ProfiConfig.Provider
         {
             lock (_openLock)
             {
-                if (_tcsOpen.Task.IsCompleted)
+                if (OpenIsOngoing)
                 {
-                    return false;
+                    _ctsOpen.Cancel();
                 }
                 else
                 {
-                    _ctsOpen.Cancel();
+                    return false;
                 }
             }
             await _tcsOpen.Task;
@@ -190,13 +193,13 @@ namespace ProfiConfig.Provider
         {
             lock (_readingLock)
             {
-                if (_tcsReading.Task.IsCompleted)
+                if (ReadingIsOngoing)
                 {
-                    return false;
+                    _ctsReading.Cancel();
                 }
                 else
                 {
-                    _ctsReading.Cancel();
+                    return false;
                 }
             }
             await _tcsReading.Task;
@@ -222,9 +225,8 @@ namespace ProfiConfig.Provider
 
         public async Task WriteLine(string line, CancellationToken token)
         {
-            await Task.Run(() =>
-                    _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2),
-                    CancellationToken.None).CancelAwait(token);
+            await Task.Run(() => _serialPort.Write(Encoding.UTF8.GetBytes(line + "\r\n"), 0, line.Length + 2),
+                           CancellationToken.None).CancelAwait(token);
         }
     }
 }
