@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class ToolsView : UserControl, IToolsView
+    public partial class ToolsView : UserControl
     {
         private readonly string _serialPortComboBoxDefaultText;
         public ToolsView()

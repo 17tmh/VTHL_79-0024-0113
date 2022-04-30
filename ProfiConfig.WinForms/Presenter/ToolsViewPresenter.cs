@@ -9,7 +9,7 @@ namespace ProfiConfig.Presenter
 {
     public class ToolsViewPresenter
     {
-        public ToolsViewPresenter(IToolsView toolsView, Dictionary<Type, IToolsCommand> commands, ICleanupService cleanupService)
+        public ToolsViewPresenter(ToolsView toolsView, Dictionary<Type, IToolsCommand> commands, ICleanupService cleanupService)
         {
             toolsView.WireLights(cleanupService);
 

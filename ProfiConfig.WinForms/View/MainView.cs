@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class MainView : Form, IMainView
+    public partial class MainView : Form
     {
         public MainView(ToolsView toolsView, StatusAndTps1View statusAndTps1View)
         {

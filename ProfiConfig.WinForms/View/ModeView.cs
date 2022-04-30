@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {
-    public partial class ModeView : Form, IModeView
+    public partial class ModeView : Form
     {
         private NewModuleService.Mode _mode;
 

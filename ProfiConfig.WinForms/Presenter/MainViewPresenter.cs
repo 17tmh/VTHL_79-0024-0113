@@ -13,7 +13,7 @@ namespace ProfiConfig.Presenter
 {
     public class MainViewPresenter
     {
-        private readonly IMainView _mainView;
+        private readonly MainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly ISessionService _sessionService;
         private readonly Tps1BootLoaderService _tps1BootLoaderService;
@@ -24,7 +24,7 @@ namespace ProfiConfig.Presenter
 
         private bool _isHelping;
 
-        public MainViewPresenter(IMainView mainView,
+        public MainViewPresenter(MainView mainView,
                                  IMessageBoxDisplayService messageBoxDisplayService,
                                  ISessionService sessionService,
                                  Tps1BootLoaderService tps1BootLoaderService,
