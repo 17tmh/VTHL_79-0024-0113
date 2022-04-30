@@ -8,13 +8,10 @@ namespace ProfiConfig.Common
 {
     public class SerialConnection : ISerialConnection
     {
-        private const int ReadBufferSize = 2048;
-
-        /// <summary>
-        /// Important background on SerialPort class.
-        /// https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
-        /// </summary>
+        //Important background on the SerialPort class.
+        // https://www.sparxeng.com/blog/software/must-use-net-system-io-ports-serialport
         private readonly SerialPort _serialPort = new();
+        private const int ReadBufferSize = 2048;
 
         private readonly object _openLock = new();
         private CancellationTokenSource _ctsOpen = new();

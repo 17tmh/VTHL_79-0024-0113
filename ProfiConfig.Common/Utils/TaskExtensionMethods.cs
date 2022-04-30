@@ -1,6 +1,5 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using System.Diagnostics;
-using System.Text;
 
 namespace ProfiConfig.Common.Utils
 {
