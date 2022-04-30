@@ -41,6 +41,7 @@ namespace ProfiConfig.Tps1
 
         static Tps1SerialParser()
         {
+            // Tool noisy, belongs in unit test!
             Debug.Assert(BufferSize == _whenEnteredBootloader.Length);
             Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
             Debug.Assert(BufferSize == _whenExpectsConfiguration.Length);
