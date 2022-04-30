@@ -73,7 +73,7 @@ namespace ProfiConfig.Services
                 await _newModuleService.TryCancelRun();
             }
 
-            if (await _serialProvider.TryCancelReading())
+            if (await _serialProvider.TryCancelRead())
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent("Reading stopped..."));
             }

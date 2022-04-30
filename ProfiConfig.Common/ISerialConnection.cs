@@ -1,14 +1,17 @@
-﻿namespace ProfiConfig.Common
+﻿
+namespace ProfiConfig.Common
 {
     public interface ISerialConnection
     {
-        Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress);
+        string[] AvailablePorts { get; }
+        bool CanOpen { get; }
+        bool IsOpen { get; }
 
+        Task Open(string port, int baudrate, int progressInterval, IProgress<object> progress);
+        Task Read(Action<byte[]> dataReceived);
         Task<bool> TryCancelOpen();
-        Task<bool> TryCancelReading();
+        Task<bool> TryCancelRead();
         Task<bool> TryClose(int timeout);
-
-        Task Read(Action<byte[]> onDataReceived);
         Task WriteFile(string filePath, IProgress<int> next10Percent, CancellationToken token);
         Task WriteLine(string line, CancellationToken token);
     }

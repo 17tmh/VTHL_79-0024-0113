@@ -19,16 +19,16 @@ namespace ProfiConfig.Common
         private readonly object _openLock = new();
         private CancellationTokenSource _ctsOpen = new();
         private TaskCompletionSource _tcsOpen = new();
+        private bool OpenIsOngoing { get => !_tcsOpen.Task.IsCompleted; }
 
         private readonly object _readingLock = new();
         private CancellationTokenSource _ctsRead = new();
         private TaskCompletionSource _tcsRead = new();
+        private bool ReadIsOngoing { get => !_tcsRead.Task.IsCompleted; }
 
-
-        public bool IsOpen => _serialPort.IsOpen;
-        public bool OpenIsOngoing => !_tcsOpen.Task.IsCompleted;
-        public bool ReadIsOngoing => !_tcsRead.Task.IsCompleted;
-        public string[] AvailablePorts => SerialPort.GetPortNames();
+        public string[] AvailablePorts { get => SerialPort.GetPortNames(); }
+        public bool IsOpen { get => _serialPort.IsOpen; }
+        public bool CanOpen { get => !(IsOpen || OpenIsOngoing); }
 
         public SerialConnection()
         {
@@ -38,10 +38,10 @@ namespace ProfiConfig.Common
             _tcsRead.SetResult();
         }
 
-        public async Task Open(string port, int baudrate, int timeout, int progressInterval, IProgress<object> onProgress)
+        public async Task Open(string port, int baudrate, int progressInterval, IProgress<object> progress)
         {
-            if (IsOpen)
-                throw new InvalidOperationException("Calling open() is not allowed if the underlying port is already open.");
+            if (!CanOpen)
+                throw new InvalidOperationException();
 
             lock (_openLock)
             {
@@ -52,12 +52,9 @@ namespace ProfiConfig.Common
             _serialPort.PortName = port;
             _serialPort.BaudRate = baudrate;
 
-            using var timeoutCts = new CancellationTokenSource(timeout);
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(_ctsOpen.Token, timeoutCts.Token);
-
             try
             {
-                var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(linkedCts.Token);
+                var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(_ctsOpen.Token);
                 var progressTask = Task.Delay(progressInterval);
 
                 while (progressTask == await Task.WhenAny(openTask, progressTask))
@@ -65,7 +62,7 @@ namespace ProfiConfig.Common
                     if (openTask.IsCompleted)
                         break;
 
-                    onProgress?.Report(new());
+                    progress?.Report(new());
                     progressTask = Task.Delay(progressInterval);
                 }
 
@@ -74,11 +71,7 @@ namespace ProfiConfig.Common
             catch (CanceledAwaitException ex)
             {
                 _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetCompletedMessage()));
-
-                if (timeoutCts.IsCancellationRequested)
-                    throw new TimeoutException();
-                else
-                    throw;
+                throw;
             }
             finally
             {
@@ -90,8 +83,11 @@ namespace ProfiConfig.Common
             }
         }
 
-        public async Task Read(Action<byte[]> onDataReceived)
+        public async Task Read(Action<byte[]> dataReceived)
         {
+            if (!IsOpen || OpenIsOngoing || ReadIsOngoing)
+                throw new InvalidOperationException();
+
             lock (_readingLock)
             {
                 _ctsRead = new CancellationTokenSource();
@@ -107,7 +103,7 @@ namespace ProfiConfig.Common
                     int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, CancellationToken.None).CancelAwait(_ctsRead.Token);
                     if (size > 0)
                     {
-                        onDataReceived?.Invoke(buffer.SubArray(0, size));
+                        dataReceived?.Invoke(buffer.SubArray(0, size));
                     }
                 }
             }
@@ -133,64 +129,56 @@ namespace ProfiConfig.Common
 
         public async Task<bool> TryClose(int timeout)
         {
-            try
+            if (IsOpen)
             {
-                if (IsOpen)
+                try
                 {
-                    await Task.Run(() => _serialPort.Close()).CancelAwait(new CancellationTokenSource(timeout).Token);
+                    var ctsTimeout = new CancellationTokenSource(timeout);
+                    await Task.Run(() => _serialPort.Close()).CancelAwait(ctsTimeout.Token);
                     return true;
                 }
-                else
+                catch (CanceledAwaitException ex)
                 {
-                    return false;
+                    _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetCompletedMessage()));
+                    throw new TimeoutException($"Timeout when trying to close serial connection on port {_serialPort.PortName}.\n\r" +
+                                               $"Probably a wrong port was selected in the first place.\n\r\n\r" +
+                                               $"This indicates a serious error.");
                 }
             }
-            catch (CanceledAwaitException ex)
-            {
-                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetCompletedMessage()));
-                throw new TimeoutException($"Timeout when trying to close serial connection on port {_serialPort.PortName}.\n\r" +
-                                           $"Probably a wrong port was selected in the first place.\n\r\n\r" +
-                                           $"This indicates a serious error.");
-            }
+            return false;
         }
 
         public async Task<bool> TryCancelOpen()
         {
-            lock (_openLock)
+            if (OpenIsOngoing)
             {
-                if (OpenIsOngoing)
+                lock (_openLock)
                 {
                     _ctsOpen.Cancel();
                 }
-                else
-                {
-                    return false;
-                }
+                await _tcsOpen.Task;
+                return true;
             }
-            await _tcsOpen.Task;
-            return true;
+            return false;
         }
 
-        public async Task<bool> TryCancelReading()
+        public async Task<bool> TryCancelRead()
         {
-            lock (_readingLock)
+            if (ReadIsOngoing)
             {
-                if (ReadIsOngoing)
+                lock (_readingLock)
                 {
                     _ctsRead.Cancel();
                 }
-                else
-                {
-                    return false;
-                }
+                await _tcsRead.Task;
+                return true;
             }
-            await _tcsRead.Task;
-            return true;
+            return false;
         }
 
         public async Task WriteFile(string filePath, IProgress<int> next10Percent, CancellationToken token)
         {
-            var lines = await File.ReadAllLinesAsync(filePath, token);
+            var lines = await File.ReadAllLinesAsync(filePath, CancellationToken.None);
             int counter = 0;
             int nextProgessReportThreshold = 10;
             foreach (var line in lines)

@@ -24,10 +24,12 @@ namespace ProfiConfig.View
             if (e.PropertyName == nameof(_viewModel.StatusText))
             {
                 _statusTextBox.SetTextThreadSafe(_viewModel.StatusText, false);
+                _statusTextBox.ScrollToEndThreadSafe(false);
             }
             else if (e.PropertyName == nameof(_viewModel.Tps1UartText))
             {
                 _tps1UartTextBox.SetTextThreadSafe(_viewModel.Tps1UartText, false);
+                _tps1UartTextBox.ScrollToEndThreadSafe(false);
             }
         }
 
