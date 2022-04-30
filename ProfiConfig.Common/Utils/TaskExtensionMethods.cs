@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using System.Diagnostics;
+using System.Text;
 
 namespace ProfiConfig.Common.Utils
 {
@@ -37,9 +38,12 @@ namespace ProfiConfig.Common.Utils
             await task;
         }
 
-        public static string GetFaultedMessage(this Task task)
+        public static string GetCompletedMessage(this Task task)
         {
-            return $"Task finally faulted with exception: {task.Exception}";
+            return $"***********************\r\n" +
+                   $"Task finally completed!\r\n" +
+                   $"Status = {task.Status}\r\n" +
+                   $"***********************";
         }
     }
 }

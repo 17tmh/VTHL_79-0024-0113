@@ -73,7 +73,7 @@ namespace ProfiConfig.Common
             }
             catch (CanceledAwaitException ex)
             {
-                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
+                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetCompletedMessage()));
 
                 if (timeoutCts.IsCancellationRequested)
                     throw new TimeoutException();
@@ -104,17 +104,22 @@ namespace ProfiConfig.Common
             {
                 while (true)
                 {
-                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, _ctsRead.Token).CancelAwait(_ctsRead.Token);
+                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, CancellationToken.None).CancelAwait(_ctsRead.Token);
                     if (size > 0)
                     {
                         onDataReceived?.Invoke(buffer.SubArray(0, size));
                     }
                 }
             }
-            catch (OperationCanceledException ex)
+            catch (CanceledAwaitException ex)
             {
-                _ = (ex as CanceledAwaitException)?.Task.ContinueWith(
-                    t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
+                // The task from calling ReadAsync() (in ex.Task) will return when disposing
+                // the BaseStreamm, which appears to be equivalent to closing the serial port.
+                _ = ex.Task.ContinueWith(task =>
+                {
+                    Debug.WriteLine(task.GetCompletedMessage());
+                    Debug.Assert(task.IsCanceled);
+                });
             }
             finally
             {
@@ -142,7 +147,7 @@ namespace ProfiConfig.Common
             }
             catch (CanceledAwaitException ex)
             {
-                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetFaultedMessage()), TaskContinuationOptions.OnlyOnFaulted);
+                _ = ex.Task.ContinueWith(t => Debug.WriteLine(t.GetCompletedMessage()));
                 throw new TimeoutException($"Timeout when trying to close serial connection on port {_serialPort.PortName}.\n\r" +
                                            $"Probably a wrong port was selected in the first place.\n\r\n\r" +
                                            $"This indicates a serious error.");
