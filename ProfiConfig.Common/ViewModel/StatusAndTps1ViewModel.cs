@@ -9,8 +9,8 @@ namespace ProfiConfig.Common.ViewModel
         private readonly StringBuilder _statusText = new(string.Empty);
         private readonly StringBuilder _tps1UartText = new(string.Empty);
 
-        public string StatusText => _statusText.ToString();
-        public string Tps1UartText => _tps1UartText.ToString();
+        public string StatusText { get => _statusText.ToString(); }
+        public string Tps1UartText { get => _tps1UartText.ToString(); }
 
         public StatusAndTps1ViewModel()
         {

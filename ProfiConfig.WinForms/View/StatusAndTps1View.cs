@@ -9,9 +9,6 @@ namespace ProfiConfig.View
     {
         private readonly IStatusAndTps1ViewModel _viewModel;
 
-        public string StatusText { get => _statusTextBox.Text; }
-        public string Tps1UartText { get => _tps1UartTextBox.Text; }
-
         public StatusAndTps1View(IStatusAndTps1ViewModel viewModel)
         {
             InitializeComponent();
@@ -32,13 +29,5 @@ namespace ProfiConfig.View
                 _tps1UartTextBox.ScrollToEndThreadSafe(false);
             }
         }
-
-        public void StatusTextBoxAppendLine(string s) => _statusTextBox.AppendLineThreadSafe(s, false);
-        public void StatusTextBoxAppend(string s) => _statusTextBox.AppendThreadSafe(s, false);
-        public void StatusTextBoxClear() => _statusTextBox.ClearThreadSafe(false);
-
-        public void Tps1UartTextBoxAppendLine(string s) => _tps1UartTextBox.AppendLineThreadSafe(s, false);
-        public void Tps1UartTextBoxAppend(string s) => _tps1UartTextBox.AppendThreadSafe(s, false);
-        public void Tps1UartTextBoxClear() => _tps1UartTextBox.ClearThreadSafe(false);
     }
 }
