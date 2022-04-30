@@ -40,17 +40,17 @@ namespace ProfiConfig.Common
             if (!CanOpen)
                 throw new InvalidOperationException();
 
-            lock (_openLock)
-            {
-                _ctsOpen = new CancellationTokenSource();
-                _tcsOpen = new TaskCompletionSource();
-            }
-
-            _serialPort.PortName = port;
-            _serialPort.BaudRate = baudrate;
-
             try
             {
+                lock (_openLock)
+                {
+                    _ctsOpen = new CancellationTokenSource();
+                    _tcsOpen = new TaskCompletionSource();
+                }
+
+                _serialPort.PortName = port;
+                _serialPort.BaudRate = baudrate;
+
                 var openTask = Task.Run(() => _serialPort.Open()).CancelAwait(_ctsOpen.Token);
                 var progressTask = Task.Delay(progressInterval);
 
@@ -85,23 +85,22 @@ namespace ProfiConfig.Common
             if (!IsOpen || OpenIsOngoing || ReadIsOngoing)
                 throw new InvalidOperationException();
 
-            lock (_readingLock)
-            {
-                _ctsRead = new CancellationTokenSource();
-                _tcsRead = new TaskCompletionSource();
-            }
-
-            var buffer = new byte[ReadBufferSize];
-
             try
             {
+                lock (_readingLock)
+                {
+                    _ctsRead = new CancellationTokenSource();
+                    _tcsRead = new TaskCompletionSource();
+                }
+                var buffer = new byte[ReadBufferSize];
                 while (true)
                 {
-                    int size = await _serialPort.BaseStream.ReadAsync(buffer, 0, ReadBufferSize, CancellationToken.None).CancelAwait(_ctsRead.Token);
+                    int size = await _serialPort.BaseStream.ReadAsync(buffer,
+                                                                      0,
+                                                                      ReadBufferSize,
+                                                                      CancellationToken.None).CancelAwait(_ctsRead.Token);
                     if (size > 0)
-                    {
                         dataReceived?.Invoke(buffer.SubArray(0, size));
-                    }
                 }
             }
             catch (CanceledAwaitException ex)
