@@ -4,6 +4,10 @@
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<IsPackable>true</IsPackable>
+	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
+	<Copyright>Copyright (c) Voith 2022</Copyright>
+	<Version>0.0.0-notset</Version>
   </PropertyGroup>
 
   <ItemGroup>

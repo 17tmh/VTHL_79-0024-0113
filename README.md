@@ -19,10 +19,15 @@
 - Check the `Task List` in Visual Studio to find TODOs in the code
 
 ## New Release Instructions
-- Checkout new release branch
-- Use `dotnet publish` for building while setting the correct version (for  *all* assemblies!):
-- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true -p:Version=1.2.3-pre`
-- From https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish: The `dotnet publish` command accepts MSBuild options, such as `-p` for setting properties and `-l` to define a logger. For example, you can set an MSBuild property by using the format: `-p:<NAME>=<VALUE>`.
+- Checkout new release branch.
+- Use `dotnet publish` with options for settings the correct version (this sets the version for *both* ProfiConfig.Common and ProfiConfig.WinForms):
+- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true -p:Version=1.2.3-whatever`
+
+## Release V2.0.0 (not ready yet)
+- Splitting into two projects, with version numbers in sync (see "New Release Instructions") 
+  - ProfiConfig.Common
+  - ProfiCOnfig.WinForms
+- MVVM
 
 ## Release V1.0.0
 ### Run test

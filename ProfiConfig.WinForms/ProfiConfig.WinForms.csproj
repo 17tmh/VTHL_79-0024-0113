@@ -6,16 +6,13 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
+	<IsPackable>false</IsPackable>
+	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
+	<Copyright>Copyright (c) Voith 2022</Copyright>
+    <Version>0.0.0-notset</Version>
+	  
   </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <WarningLevel>5</WarningLevel>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <WarningLevel>5</WarningLevel>
-  </PropertyGroup>
-
+	
   <ItemGroup>
     <Compile Remove="Presenter\StatusAndTps1ViewPresenter.cs" />
   </ItemGroup>
