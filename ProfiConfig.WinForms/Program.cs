@@ -6,11 +6,7 @@ using ProfiConfig.Presenter;
 using ProfiConfig.Services;
 using ProfiConfig.Tps1;
 using ProfiConfig.View;
-using System;
-using System.Collections.Generic;
 using System.Reflection;
-using System.Threading;
-using System.Windows.Forms;
 
 namespace ProfiConfig
 {

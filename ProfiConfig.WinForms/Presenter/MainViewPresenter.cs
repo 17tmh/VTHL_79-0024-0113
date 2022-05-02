@@ -5,9 +5,6 @@ using ProfiConfig.Services;
 using ProfiConfig.Tps1;
 using ProfiConfig.View;
 using ProfiConfig.WinForms.Properties;
-using System;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ProfiConfig.Presenter
 {

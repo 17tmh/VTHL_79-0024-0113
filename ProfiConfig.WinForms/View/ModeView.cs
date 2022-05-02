@@ -1,6 +1,4 @@
 ﻿using ProfiConfig.Services;
-using System;
-using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {

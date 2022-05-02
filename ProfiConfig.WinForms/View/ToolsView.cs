@@ -1,10 +1,7 @@
 ﻿using ProfiConfig.Commands;
 using ProfiConfig.Services;
 using ProfiConfig.View.Utils;
-using System;
-using System.Collections.Generic;
 using System.IO.Ports;
-using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {

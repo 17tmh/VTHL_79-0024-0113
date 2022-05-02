@@ -1,9 +1,6 @@
 ﻿using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
-using System;
 using System.Diagnostics;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {

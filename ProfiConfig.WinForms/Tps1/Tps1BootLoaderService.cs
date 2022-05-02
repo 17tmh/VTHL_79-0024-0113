@@ -1,11 +1,7 @@
 ﻿using ProfiConfig.Common;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.WinForms.Properties;
-using System;
 using System.Diagnostics;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Tps1
 {

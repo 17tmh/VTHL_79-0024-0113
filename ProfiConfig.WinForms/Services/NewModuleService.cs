@@ -4,9 +4,6 @@ using ProfiConfig.Tps1;
 using ProfiConfig.View;
 using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {

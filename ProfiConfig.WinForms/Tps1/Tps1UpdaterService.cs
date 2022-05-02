@@ -2,9 +2,6 @@
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Utils;
 using ProfiConfig.WinForms.Properties;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Tps1
 {

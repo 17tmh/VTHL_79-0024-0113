@@ -1,6 +1,4 @@
 ﻿using ProfiConfig.Common.Exceptions;
-using System.Drawing;
-using System.Windows.Forms;
 
 namespace ProfiConfig.View
 {

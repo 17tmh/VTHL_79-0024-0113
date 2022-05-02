@@ -1,10 +1,7 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Utils;
-using System;
 using System.Diagnostics;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ProfiConfig.Tps1
 {

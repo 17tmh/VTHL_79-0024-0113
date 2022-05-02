@@ -2,7 +2,6 @@
 using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
 using System.Reflection;
-using System.Windows.Forms;
 
 namespace ProfiConfig.Services
 {

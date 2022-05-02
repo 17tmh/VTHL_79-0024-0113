@@ -2,9 +2,7 @@
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.WinForms.Properties;
-using System;
 using System.Diagnostics;
-using System.IO;
 using System.Text;
 
 namespace ProfiConfig.Commands

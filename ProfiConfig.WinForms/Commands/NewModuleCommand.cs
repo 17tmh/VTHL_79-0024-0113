@@ -1,7 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Services;
 using ProfiConfig.Tps1;
-using System;
 using System.Diagnostics;
 
 namespace ProfiConfig.Commands

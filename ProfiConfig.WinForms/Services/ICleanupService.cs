@@ -1,7 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
-
-namespace ProfiConfig.Services
+﻿namespace ProfiConfig.Services
 {
     public interface ICleanupService
     {

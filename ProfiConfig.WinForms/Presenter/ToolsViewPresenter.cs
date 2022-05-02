@@ -2,8 +2,6 @@
 using ProfiConfig.Common.Events;
 using ProfiConfig.Services;
 using ProfiConfig.View;
-using System;
-using System.Collections.Generic;
 
 namespace ProfiConfig.Presenter
 {

@@ -1,7 +1,4 @@
-﻿using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace ProfiConfig.View
+﻿namespace ProfiConfig.View
 {
     public partial class LauncherView : Form
     {

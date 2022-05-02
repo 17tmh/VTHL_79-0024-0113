@@ -1,7 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-
-namespace ProfiConfig.View.Utils
+﻿namespace ProfiConfig.View.Utils
 {
     public static class TextBoxExtensionMethods
     {
