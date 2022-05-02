@@ -19,9 +19,10 @@
 - Check the `Task List` in Visual Studio to find TODOs in the code
 
 ## New Release Instructions
-- Create release branch
-- Change the version from `V0.0.0` to the the new version
-- Publish (see below)
+- Checkout new release branch
+- Use `dotnet publish` for building while setting the correct version (for  *all* assemblies!):
+- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true -p:Version=1.2.3-pre`
+- From https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish: The `dotnet publish` command accepts MSBuild options, such as `-p` for setting properties and `-l` to define a logger. For example, you can set an MSBuild property by using the format: `-p:<NAME>=<VALUE>`.
 
 ## Release V1.0.0
 ### Run test
