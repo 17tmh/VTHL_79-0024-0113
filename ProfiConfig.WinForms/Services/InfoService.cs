@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.View;
 using System.Diagnostics;
+using System.Reflection;
 
 namespace ProfiConfig.Services
 {
@@ -9,8 +10,10 @@ namespace ProfiConfig.Services
         {
             var infoView = new InfoView();
 
+            var iVersion = typeof(InfoService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
+
             infoView.Product = "Product";
-            infoView.Version = "Version";
+            infoView.Version = $"{iVersion}";
             infoView.HlelNumber = "HlelNumber";
             infoView.SupportEmail = "SupportEmail";
             infoView.Company = "Company";
