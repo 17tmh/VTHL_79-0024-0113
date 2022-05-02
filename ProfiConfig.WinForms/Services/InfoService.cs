@@ -1,7 +1,5 @@
 ﻿using ProfiConfig.View;
-using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
-using System.Reflection;
 
 namespace ProfiConfig.Services
 {
