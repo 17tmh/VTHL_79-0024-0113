@@ -12,12 +12,12 @@ namespace ProfiConfig.Services
 
             var iVersion = typeof(InfoService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
 
-            infoView.Product = "Product";
-            infoView.Version = $"{iVersion}";
-            infoView.HlelNumber = "HlelNumber";
-            infoView.SupportEmail = "SupportEmail";
-            infoView.Company = "Company";
-            infoView.Copyright = "Copyright";
+            //infoView.Product = "Product";
+            //infoView.Version = $"{iVersion}";
+            //infoView.HlelNumber = "HlelNumber";
+            //infoView.SupportEmail = "SupportEmail";
+            //infoView.Company = "Company";
+            //infoView.Copyright = "Copyright";
 
             //{
             //    Product = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product,
