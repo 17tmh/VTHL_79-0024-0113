@@ -4,6 +4,11 @@
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Authors>VTHL Automation</Authors>
+	<Company>J.M. Voith SE &amp; Co. KG | VTHL</Company>
+	<Product>ProfiConfig</Product>
+	<Copyright>© Voith 2022</Copyright>
+	<Version>0.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

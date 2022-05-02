@@ -4,16 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net6.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <Authors>VTHL Automation</Authors>
-    <Company>J.M. Voith SE &amp; Co. KG | VTHL</Company>
-    <Product>ProfiConfig</Product>
-    <Copyright>© Voith 2022</Copyright>
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
-    <Win32Resource />
-    <Version>0.0.0</Version>
-	<PublishSingleFile>true</PublishSingleFile>
-	<NeutralLanguage>en</NeutralLanguage>
-	<RootNamespace>$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
