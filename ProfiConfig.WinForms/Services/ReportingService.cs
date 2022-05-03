@@ -1,10 +1,9 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
-using ProfiConfig.WinForms.Properties;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public class ReportingService
     {

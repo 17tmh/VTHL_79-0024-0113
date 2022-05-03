@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Handlers;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class SessionView : Form
     {

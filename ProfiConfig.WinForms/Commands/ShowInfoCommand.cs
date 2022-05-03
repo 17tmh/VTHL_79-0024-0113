@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Services;
+﻿using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
-namespace ProfiConfig.Commands
+namespace ProfiConfig.WinForms.Commands
 {
     public class ShowInfoCommand : CommandBase
     {

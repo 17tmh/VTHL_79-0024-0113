@@ -1,5 +1,5 @@
 ﻿
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     partial class LauncherView
     {

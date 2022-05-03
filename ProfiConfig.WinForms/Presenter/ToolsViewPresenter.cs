@@ -1,9 +1,9 @@
-﻿using ProfiConfig.Commands;
-using ProfiConfig.Common.Events;
-using ProfiConfig.Services;
-using ProfiConfig.View;
+﻿using ProfiConfig.Common.Events;
+using ProfiConfig.WinForms.Commands;
+using ProfiConfig.WinForms.Services;
+using ProfiConfig.WinForms.View;
 
-namespace ProfiConfig.Presenter
+namespace ProfiConfig.WinForms.Presenter
 {
     public class ToolsViewPresenter
     {

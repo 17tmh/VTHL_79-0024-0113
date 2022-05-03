@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Model;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public interface ISessionService
     {

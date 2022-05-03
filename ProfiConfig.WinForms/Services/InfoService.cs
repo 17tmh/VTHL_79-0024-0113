@@ -1,8 +1,7 @@
-﻿using ProfiConfig.View;
+﻿using ProfiConfig.WinForms.View;
 using System.Diagnostics;
-using System.Reflection;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public class InfoService : IInfoService
     {

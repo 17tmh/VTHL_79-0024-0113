@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Services;
+﻿using ProfiConfig.WinForms.Services;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class ModeView : Form
     {

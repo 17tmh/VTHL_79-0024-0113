@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public class MessageBoxDisplayService : IMessageBoxDisplayService
     {

@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class InfoView : Form
     {

@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.View.Utils
+﻿namespace ProfiConfig.WinForms.View.Utils
 {
     public static class TextBoxExtensionMethods
     {

@@ -1,9 +1,9 @@
-﻿using ProfiConfig.Commands;
-using ProfiConfig.Services;
-using ProfiConfig.View.Utils;
+﻿using ProfiConfig.WinForms.Commands;
+using ProfiConfig.WinForms.Services;
+using ProfiConfig.WinForms.View.Utils;
 using System.IO.Ports;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class ToolsView : UserControl
     {

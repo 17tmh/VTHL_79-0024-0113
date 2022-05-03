@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace ProfiConfig.Commands
+namespace ProfiConfig.WinForms.Commands
 {
     public interface IToolsCommand : INotifyPropertyChanged
     {

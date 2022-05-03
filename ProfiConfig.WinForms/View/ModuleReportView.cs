@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.View
+﻿namespace ProfiConfig.WinForms.View
 {
     public partial class ModuleReportView : Form
     {

@@ -1,5 +1,5 @@
 ﻿
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     partial class ToolsView
     {
@@ -34,7 +34,7 @@ namespace ProfiConfig.View
             this._closeClearButton = new System.Windows.Forms.Button();
             this._infoButton = new System.Windows.Forms.Button();
             this._saveLogsButton = new System.Windows.Forms.Button();
-            this.lights1 = new ProfiConfig.View.Lights();
+            this.lights1 = new Lights();
             this.SuspendLayout();
             // 
             // _serialPortComboBox

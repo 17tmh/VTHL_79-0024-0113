@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.WinForms.Properties;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class MainView : Form
     {

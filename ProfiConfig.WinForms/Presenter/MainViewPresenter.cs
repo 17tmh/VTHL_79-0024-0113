@@ -1,12 +1,11 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Services;
-using ProfiConfig.Tps1;
-using ProfiConfig.View;
-using ProfiConfig.WinForms.Properties;
+using ProfiConfig.WinForms.Services;
+using ProfiConfig.WinForms.Tps1;
+using ProfiConfig.WinForms.View;
 
-namespace ProfiConfig.Presenter
+namespace ProfiConfig.WinForms.Presenter
 {
     public class MainViewPresenter
     {

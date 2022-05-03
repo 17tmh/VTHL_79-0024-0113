@@ -1,9 +1,8 @@
 ﻿using ProfiConfig.Common;
 using ProfiConfig.Common.Exceptions;
-using ProfiConfig.WinForms.Properties;
 using System.Diagnostics;
 
-namespace ProfiConfig.Tps1
+namespace ProfiConfig.WinForms.Tps1
 {
     public enum Tps1BootLoaderFile
     {

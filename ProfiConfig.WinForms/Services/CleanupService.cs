@@ -2,7 +2,7 @@
 using ProfiConfig.Common.Events;
 using System.Diagnostics;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public class CleanupService : ICleanupService
     {

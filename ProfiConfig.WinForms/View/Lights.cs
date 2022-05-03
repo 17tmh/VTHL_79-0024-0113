@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Exceptions;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class Lights : UserControl
     {

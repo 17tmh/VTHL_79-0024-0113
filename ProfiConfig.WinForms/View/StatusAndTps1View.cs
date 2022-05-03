@@ -1,8 +1,8 @@
 ﻿using ProfiConfig.Common.ViewModel;
-using ProfiConfig.View.Utils;
+using ProfiConfig.WinForms.View.Utils;
 using System.ComponentModel;
 
-namespace ProfiConfig.View
+namespace ProfiConfig.WinForms.View
 {
     public partial class StatusAndTps1View : UserControl
     {

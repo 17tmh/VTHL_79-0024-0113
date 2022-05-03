@@ -1,8 +1,8 @@
 ﻿using ProfiConfig.Common.Events;
-using ProfiConfig.Services;
+using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
-namespace ProfiConfig.Commands
+namespace ProfiConfig.WinForms.Commands
 {
     public class ResetCommand : CommandBase
     {

@@ -1,11 +1,10 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Tps1;
-using ProfiConfig.View;
-using ProfiConfig.WinForms.Properties;
+using ProfiConfig.WinForms.Tps1;
+using ProfiConfig.WinForms.View;
 using System.Diagnostics;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public class NewModuleService
     {

@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Services
+﻿namespace ProfiConfig.WinForms.Services
 {
     public interface IInfoService
     {

@@ -1,14 +1,14 @@
-using ProfiConfig.Commands;
 using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.ViewModel;
-using ProfiConfig.Presenter;
-using ProfiConfig.Services;
-using ProfiConfig.Tps1;
-using ProfiConfig.View;
+using ProfiConfig.WinForms.Commands;
+using ProfiConfig.WinForms.Presenter;
+using ProfiConfig.WinForms.Services;
+using ProfiConfig.WinForms.Tps1;
+using ProfiConfig.WinForms.View;
 using System.Reflection;
 
-namespace ProfiConfig
+namespace ProfiConfig.WinForms
 {
     static class Program
     {

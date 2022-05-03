@@ -1,7 +1,7 @@
 ﻿using ProfiConfig.Common.Model;
-using ProfiConfig.View;
+using ProfiConfig.WinForms.View;
 
-namespace ProfiConfig.Services
+namespace ProfiConfig.WinForms.Services
 {
     public enum SessionDialogResult
     {

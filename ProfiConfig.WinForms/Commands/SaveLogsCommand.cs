@@ -1,9 +1,8 @@
 ﻿using ProfiConfig.Common.ViewModel;
-using ProfiConfig.Services;
-using ProfiConfig.WinForms.Properties;
+using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
-namespace ProfiConfig.Commands
+namespace ProfiConfig.WinForms.Commands
 {
     public class SaveLogsCommand : CommandBase
     {
