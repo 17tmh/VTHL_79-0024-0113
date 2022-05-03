@@ -21,6 +21,10 @@
 - Change the version from `V0.0.0` to the the new version
 - Publish (see below)
 
+## Release V1.0.1
+- Fixed ToString() of ProfinetDeviceInfo class which is used in the session view
+- Cleaned up csproj file
+
 ## Release V1.0.0
 ### Run test
 - Open shell in directory `ProfiConfig.Tests/`

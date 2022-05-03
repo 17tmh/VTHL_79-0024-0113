@@ -4,22 +4,14 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net6.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <Authors>VTHL Automation</Authors>
-    <Company>J.M. Voith SE &amp; Co. KG | VTHL</Company>
-    <Product>ProfiConfig</Product>
-    <Copyright>© Voith 2022</Copyright>
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
-    <Win32Resource />
-    <Version>1.0.0</Version>
+
+	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
+	<Copyright>Copyright (c) Voith 2022</Copyright>
+    
+    <Version>1.0.1</Version>
+	  
 	<PublishSingleFile>true</PublishSingleFile>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <WarningLevel>5</WarningLevel>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <WarningLevel>5</WarningLevel>
   </PropertyGroup>
 
   <ItemGroup>
