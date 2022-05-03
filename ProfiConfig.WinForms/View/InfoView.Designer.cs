@@ -79,11 +79,11 @@ namespace ProfiConfig.View
             // 
             this._infoTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
             this._infoTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this._infoTextBox.Location = new System.Drawing.Point(3, 63);
+            this._infoTextBox.Location = new System.Drawing.Point(33, 63);
             this._infoTextBox.Multiline = true;
             this._infoTextBox.Name = "_infoTextBox";
             this._infoTextBox.ReadOnly = true;
-            this._infoTextBox.Size = new System.Drawing.Size(274, 246);
+            this._infoTextBox.Size = new System.Drawing.Size(213, 246);
             this._infoTextBox.TabIndex = 8;
             // 
             // InfoView
