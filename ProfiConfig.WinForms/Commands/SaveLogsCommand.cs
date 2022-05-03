@@ -24,15 +24,15 @@ namespace ProfiConfig.Commands
         {
             Debug.Assert(IsEnabled);
 
-            if (!Directory.Exists(Resources.SavedLogsDirectory))
-                Directory.CreateDirectory(Resources.SavedLogsDirectory);
+            if (!Directory.Exists(Common.Properties.Resources.SavedLogsDirectory))
+                Directory.CreateDirectory(Common.Properties.Resources.SavedLogsDirectory);
 
             var timestampLocal = DateTimeOffset.Now.ToString("yyyy-MM-dd_HHmmss");
 
-            var statusLogFilePath = Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
+            var statusLogFilePath = Common.Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
             File.WriteAllText(statusLogFilePath, statusAndTps1ViewModel.StatusText);
 
-            var tps1UartLogFilePath = Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
+            var tps1UartLogFilePath = Common.Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
             File.WriteAllText(tps1UartLogFilePath, statusAndTps1ViewModel.Tps1UartText);
 
             _messageBoxDisplayService.ShowInformation($"Saved log files:\r\n\r\n" +

@@ -1,7 +1,6 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Utils;
-using ProfiConfig.WinForms.Properties;
 
 namespace ProfiConfig.Tps1
 {
@@ -21,9 +20,9 @@ namespace ProfiConfig.Tps1
 
         public void ConsumeSelectedDevice()
         {
-            _tps1UpdaterControlFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
-            _updaterImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
-            _targetImageFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
+            _tps1UpdaterControlFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
+            _updaterImageFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
+            _targetImageFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
 
             if (File.Exists(_tps1UpdaterControlFilePath))
             {

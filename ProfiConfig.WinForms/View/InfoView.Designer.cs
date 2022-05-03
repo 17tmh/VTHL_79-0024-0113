@@ -98,6 +98,7 @@ namespace ProfiConfig.View
             this._infoTextBox.ReadOnly = true;
             this._infoTextBox.Size = new System.Drawing.Size(281, 261);
             this._infoTextBox.TabIndex = 9;
+            this._infoTextBox.Text = "{{info text}}";
             // 
             // InfoView
             // 

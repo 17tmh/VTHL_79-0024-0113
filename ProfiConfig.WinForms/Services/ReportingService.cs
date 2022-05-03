@@ -16,8 +16,8 @@ namespace ProfiConfig.Services
 
         public ReportingService()
         {
-            if (!Directory.Exists(Resources.ReportsDirectory))
-                Directory.CreateDirectory(Resources.ReportsDirectory);
+            if (!Directory.Exists(Common.Properties.Resources.ReportsDirectory))
+                Directory.CreateDirectory(Common.Properties.Resources.ReportsDirectory);
         }
 
         public void SetCurrentOrderId(int orderId) => CurrentOrderId = orderId;
@@ -85,7 +85,7 @@ namespace ProfiConfig.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            CurrentOrderReportFilePath = Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
+            CurrentOrderReportFilePath = Common.Properties.Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()}" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId, new());
@@ -100,7 +100,7 @@ namespace ProfiConfig.Services
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
                                 $@"_{CurrentOrderId}.json";
 
-            var allFiles = Directory.GetFiles(Resources.ReportsDirectory);
+            var allFiles = Directory.GetFiles(Common.Properties.Resources.ReportsDirectory);
             return allFiles.Where(filepath => Regex.IsMatch(Path.GetFileName(filepath), orderRegex)).ToArray();
         }
 
@@ -112,7 +112,7 @@ namespace ProfiConfig.Services
 
         public void WriteModuleReport()
         {
-            var filePath = Resources.ReportsDirectory +
+            var filePath = Common.Properties.Resources.ReportsDirectory +
                            $"{CurrentModuleReport.TimestampInit:yyyy-MM-dd}" +
                            $"_{CurrentModuleReport.HardwareSapNumber}" +
                            $"_{CurrentModuleReport.SerialNumber}.json";

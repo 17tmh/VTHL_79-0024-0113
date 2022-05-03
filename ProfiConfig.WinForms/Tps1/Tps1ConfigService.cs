@@ -19,13 +19,13 @@ namespace ProfiConfig.Tps1
         {
             _reportingService = reportingService;
 
-            _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorDestinationIp);
-            _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
+            _destinationIp = IPAddress.Parse(Common.Properties.Resources.Tps1ConfiguratorDestinationIp);
+            _sourceIp = IPAddress.Parse(Common.Properties.Resources.Tps1ConfiguratorSourceIp);
         }
 
         public void ProcessSelectedDevice()
         {
-            _configXmlFilePath = Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile;
+            _configXmlFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile;
         }
 
         public void ValidateFiles()

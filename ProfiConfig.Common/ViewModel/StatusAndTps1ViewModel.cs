@@ -67,7 +67,7 @@ namespace ProfiConfig.Common.ViewModel
         {
             return $"###################################\r\n" +
                    $"\r\n" +
-                   $"Welcome to {Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>().Product}.\r\n" +
+                   $"Welcome to {Properties.Resources.ProductName}.\r\n" +
                    $"Click button \"Info\" to get further information.\r\n" +
                    $"\r\n" +
                    $"###################################";

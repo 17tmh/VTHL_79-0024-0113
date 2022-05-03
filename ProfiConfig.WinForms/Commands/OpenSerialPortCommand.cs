@@ -25,7 +25,7 @@ namespace ProfiConfig.Commands
             try
             {
                 IsEnabled = false;
-                var baudrate = int.Parse(Resources.Tps1UartBaudrate);
+                var baudrate = int.Parse(Common.Properties.Resources.Tps1UartBaudrate);
                 var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
                 var onDataReceived = new Action<byte[]>(
                 array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));

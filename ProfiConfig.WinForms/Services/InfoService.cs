@@ -10,7 +10,7 @@ namespace ProfiConfig.Services
         {
             var infoView = new InfoView();
 
-            var iVersion = typeof(InfoService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
+            //var iVersion = typeof(InfoService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
 
             //infoView.Product = "Product";
             //infoView.Version = $"{iVersion}";

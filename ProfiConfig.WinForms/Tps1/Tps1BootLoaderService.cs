@@ -24,8 +24,8 @@ namespace ProfiConfig.Tps1
             _serialProvider = serialProvider;
             _tps1SerialParser = tps1SerialParser;
 
-            _tps1EraseFlashFilePath = Resources.ConfigDataDirectory + Resources.Tps1EraseFlashFile;
-            _tps1StarterFilePath = Resources.ConfigDataDirectory + Resources.Tps1StarterFile;
+            _tps1EraseFlashFilePath = Common.Properties.Resources.ConfigDataDirectory + Common.Properties.Resources.Tps1EraseFlashFile;
+            _tps1StarterFilePath = Common.Properties.Resources.ConfigDataDirectory + Common.Properties.Resources.Tps1StarterFile;
         }
 
         public void ValidateFiles()
