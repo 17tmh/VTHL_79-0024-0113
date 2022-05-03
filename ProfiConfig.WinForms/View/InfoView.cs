@@ -66,11 +66,6 @@ namespace ProfiConfig.View
                                 $"{CommonAuthors}\r\n" +
                                 $"{CommonCopyright}";
 
-            // Make sure that both assemblies are in sync.
-            Debug.Assert(UiInformationalVersion == CommonInformationalVersion);
-            Debug.Assert(UiAuthors == CommonAuthors);
-            Debug.Assert(UiCopyright == CommonCopyright);
-
             // Handle the HelpRequested event, stop it from bubbling up.
             HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
         }

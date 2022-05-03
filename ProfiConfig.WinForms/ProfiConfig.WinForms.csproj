@@ -7,10 +7,15 @@
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
 	<IsPackable>false</IsPackable>
+	
 	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
 	<Copyright>Copyright (c) Voith 2022</Copyright>
-    <Version>0.0.0-notset</Version>
+    <Description>WinForms UI project for ProfiConfig.</Description>
 	  
+    <BuildTimestamp>$([System.DateTime]::Now.ToString("yyyyMMdd.HHmmss"))</BuildTimestamp>
+    <VersionPrefix>2.0.0</VersionPrefix>
+	<!--Remove or comment out VersionSuffix for release.-->
+    <VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix> 
   </PropertyGroup>
 	
   <ItemGroup>
@@ -62,7 +67,7 @@
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="echo &quot;Post-build start&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(OutDir)configdata&quot;&#xD;&#xA;mkdir &quot;$(OutDir)gateway&quot;&#xD;&#xA;mkdir &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(OutDir)&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot; &quot;$(OutDir)configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(OutDir)gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot;   &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot;               &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot;   &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Post-build end&quot;" />
+    <Exec Command="echo &quot;Post-build start&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(OutDir)configdata&quot;&#xD;&#xA;mkdir &quot;$(OutDir)gateway&quot;&#xD;&#xA;mkdir &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(OutDir)&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot; &quot;$(OutDir)configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(OutDir)gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot;   &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot;               &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot;   &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Timestamp = $(Timestamp)&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Post-build end&quot;" />
   </Target>
 
 </Project>
