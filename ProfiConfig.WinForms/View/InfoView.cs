@@ -16,6 +16,8 @@ namespace ProfiConfig.View
         public InfoView()
         {
             InitializeComponent();
+
+            _copyButton.Click += (_, _) => Clipboard.SetText(_infoTextBox.Text);
             _closeButton.Click += (_, _) => DialogResult = DialogResult.OK;
 
             Assembly UiAssembly = typeof(ProfiConfig.WinForms.AssemblyRef).Assembly;
@@ -35,7 +37,7 @@ namespace ProfiConfig.View
 
             _infoTextBox.Text = $"{ProductName} / {HlelNumber}\r\n" +
                                 $"\r\n" +
-                                $"User interface:\r\n" +
+                                $"User Interface:\r\n" +
                                 $"===============\r\n" +
                                 $"{UiName}\r\n" +
                                 $"{UiInformationalVersion}\r\n" +
