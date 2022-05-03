@@ -17,10 +17,6 @@
 	<!--Remove or comment out VersionSuffix for release.-->
     <VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix> 
   </PropertyGroup>
-	
-  <ItemGroup>
-    <Compile Remove="Presenter\StatusAndTps1ViewPresenter.cs" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="System.IO.Ports" Version="6.0.0" />
