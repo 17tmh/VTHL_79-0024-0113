@@ -6,9 +6,9 @@ namespace ProfiConfig.WinForms.Commands
 {
     public class ResetCommand : CommandBase
     {
-        private readonly ICleanupService _cleanupService;
+        private readonly CleanupService _cleanupService;
 
-        public ResetCommand(ICleanupService cleanupService)
+        public ResetCommand(CleanupService cleanupService)
         {
             _cleanupService = cleanupService;
 

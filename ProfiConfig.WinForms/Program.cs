@@ -26,6 +26,8 @@ namespace ProfiConfig.WinForms
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var _appService = new AppService();
+
             var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
             var _statusAndTps1View = new StatusAndTps1View(_statusAndTps1ViewModel);
 
@@ -56,9 +58,10 @@ namespace ProfiConfig.WinForms
                                              _messageBoxDisplayService,
                                              _getNewModuleModeService,
                                              _moduleReportVisualizerService,
-                                             _launcherService);
+                                             _launcherService,
+                                             _appService);
 
-            var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService);
+            var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService, _appService);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _resetCommand = new ResetCommand(_cleanupService);

@@ -16,7 +16,7 @@ namespace ProfiConfig.WinForms.Presenter
         private readonly Tps1ConfigService _tps1ConfigService;
         private readonly Tps1UpdaterService _tps1UpdaterService;
         private readonly ReportingService _reportingService;
-        private readonly ICleanupService _cleanupService;
+        private readonly CleanupService _cleanupService;
 
         private bool _isHelping;
 
@@ -27,7 +27,7 @@ namespace ProfiConfig.WinForms.Presenter
                                  Tps1ConfigService tps1ConfigService,
                                  Tps1UpdaterService tps1UpdaterService,
                                  ReportingService reportingService,
-                                 ICleanupService cleanupService)
+                                 CleanupService cleanupService)
         {
             _mainView = mainView;
             _messageBoxDisplayService = messageBoxDisplayService;

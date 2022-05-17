@@ -16,6 +16,7 @@ namespace ProfiConfig.WinForms.Services
         private readonly IGetNewModuleModeService _getNewModuleModeService;
         private readonly IModuleReportVisualizer _moduleReportVisualizer;
         private readonly ILauncher _launcherService;
+        private readonly IApp _app;
 
         private readonly object _runLock = new();
         private CancellationTokenSource _ctsRun = new();
@@ -29,7 +30,8 @@ namespace ProfiConfig.WinForms.Services
                                 IMessageBoxDisplayService messageBoxDisplayService,
                                 IGetNewModuleModeService getNewModuleModeService,
                                 IModuleReportVisualizer moduleReportVisualizer,
-                                ILauncher launcherService)
+                                ILauncher launcherService,
+                                IApp app)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
@@ -40,6 +42,7 @@ namespace ProfiConfig.WinForms.Services
             _getNewModuleModeService = getNewModuleModeService;
             _moduleReportVisualizer = moduleReportVisualizer;
             _launcherService = launcherService;
+            _app = app;
 
             _ctsRun.Dispose();
             _tcsRun.TrySetResult();
@@ -67,7 +70,8 @@ namespace ProfiConfig.WinForms.Services
                 }
 
                 await _launcherService.Launch(_ctsRun.Token);
-                Application.UseWaitCursor = true;
+                //Application.UseWaitCursor = true;
+                _app.UseWaitCurser(true);
                 await EraseFlash(_ctsRun.Token);
 
                 if (mode == NewModuleMode.EraseFlash)
@@ -94,7 +98,8 @@ namespace ProfiConfig.WinForms.Services
                     _ctsRun.Dispose();
                     _tcsRun.TrySetResult();
                 }
-                Application.UseWaitCursor = false;
+                //Application.UseWaitCursor = false;
+                _app.UseWaitCurser(false);
             }
 
         }

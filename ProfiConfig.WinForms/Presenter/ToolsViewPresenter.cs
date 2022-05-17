@@ -7,7 +7,7 @@ namespace ProfiConfig.WinForms.Presenter
 {
     public class ToolsViewPresenter
     {
-        public ToolsViewPresenter(ToolsView toolsView, Dictionary<Type, IToolsCommand> commands, ICleanupService cleanupService)
+        public ToolsViewPresenter(ToolsView toolsView, Dictionary<Type, IToolsCommand> commands, CleanupService cleanupService)
         {
             toolsView.WireLights(cleanupService);
 

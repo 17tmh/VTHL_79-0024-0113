@@ -21,7 +21,7 @@ namespace ProfiConfig.WinForms.View
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
         }
 
-        public void WireLights(ICleanupService cleanupService)
+        public void WireLights(CleanupService cleanupService)
         {
             cleanupService.ErrorStateChanged += (_, _) =>
             {

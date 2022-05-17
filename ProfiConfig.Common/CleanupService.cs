@@ -4,11 +4,12 @@ using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Services
 {
-    public class CleanupService : ICleanupService
+    public class CleanupService
     {
         private readonly ISerialConnection _serialProvider;
         private readonly NewModuleService _newModuleService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
+        private readonly IApp _app;
 
         private bool _errorDetected;
         public event EventHandler ErrorStateChanged;
@@ -28,11 +29,13 @@ namespace ProfiConfig.WinForms.Services
 
         public CleanupService(ISerialConnection serialProvider,
                               NewModuleService newModuleService,
-                              IMessageBoxDisplayService messageBoxDisplayService)
+                              IMessageBoxDisplayService messageBoxDisplayService,
+                              IApp app)
         {
             _serialProvider = serialProvider;
             _newModuleService = newModuleService;
             _messageBoxDisplayService = messageBoxDisplayService;
+            _app = app;
 
             EventAggregator.Instance.Subscribe<LogErrorEvent>(_ => ErrorDetected = true);
         }
@@ -46,7 +49,8 @@ namespace ProfiConfig.WinForms.Services
             catch (TimeoutException ex)
             {
                 _messageBoxDisplayService.ShowError(ex.Message);
-                Application.Exit();
+                //Application.Exit();
+                _app.Exit();
             }
         }
 
