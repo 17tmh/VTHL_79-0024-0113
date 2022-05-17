@@ -30,8 +30,8 @@ namespace ProfiConfig.WinForms.View
         private void InitializeComponent()
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.toolsView1 = new ProfiConfig.WinForms.View.ToolsView();
-            this.statusAndTps1View1 = new ProfiConfig.WinForms.View.StatusAndTps1View();
+            this.ToolsView = new ProfiConfig.WinForms.View.ToolsView();
+            this.StatusAndTps1View1 = new ProfiConfig.WinForms.View.StatusAndTps1View();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -39,8 +39,8 @@ namespace ProfiConfig.WinForms.View
             // 
             this.tableLayoutPanel1.ColumnCount = 1;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.toolsView1, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.statusAndTps1View1, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.ToolsView, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.StatusAndTps1View1, 0, 1);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -50,23 +50,23 @@ namespace ProfiConfig.WinForms.View
             this.tableLayoutPanel1.Size = new System.Drawing.Size(984, 579);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
-            // toolsView1
+            // ToolsView
             // 
-            this.toolsView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.toolsView1.Location = new System.Drawing.Point(3, 3);
-            this.toolsView1.Name = "toolsView1";
-            this.toolsView1.Padding = new System.Windows.Forms.Padding(10);
-            this.toolsView1.Size = new System.Drawing.Size(978, 75);
-            this.toolsView1.TabIndex = 0;
+            this.ToolsView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ToolsView.Location = new System.Drawing.Point(3, 3);
+            this.ToolsView.Name = "ToolsView";
+            this.ToolsView.Padding = new System.Windows.Forms.Padding(10);
+            this.ToolsView.Size = new System.Drawing.Size(978, 75);
+            this.ToolsView.TabIndex = 0;
             // 
-            // statusAndTps1View1
+            // StatusAndTps1View1
             // 
-            this.statusAndTps1View1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.statusAndTps1View1.Location = new System.Drawing.Point(3, 84);
-            this.statusAndTps1View1.Name = "statusAndTps1View1";
-            this.statusAndTps1View1.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.statusAndTps1View1.Size = new System.Drawing.Size(978, 492);
-            this.statusAndTps1View1.TabIndex = 1;
+            this.StatusAndTps1View1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.StatusAndTps1View1.Location = new System.Drawing.Point(3, 84);
+            this.StatusAndTps1View1.Name = "StatusAndTps1View1";
+            this.StatusAndTps1View1.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
+            this.StatusAndTps1View1.Size = new System.Drawing.Size(978, 492);
+            this.StatusAndTps1View1.TabIndex = 1;
             // 
             // MainView
             // 
@@ -88,7 +88,7 @@ namespace ProfiConfig.WinForms.View
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        public ToolsView toolsView1;
-        public StatusAndTps1View statusAndTps1View1;
+        public ToolsView ToolsView;
+        public StatusAndTps1View StatusAndTps1View1;
     }
 }

@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Serialization;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Common.Tps1
 {
     [Serializable]
     public class Tps1Exception : ApplicationException

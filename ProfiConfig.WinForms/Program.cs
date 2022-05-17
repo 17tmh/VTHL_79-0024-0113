@@ -1,6 +1,7 @@
 using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.TempCommand;
+using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
 using ProfiConfig.WinForms.Presenter;
 using ProfiConfig.WinForms.Services;
@@ -31,12 +32,8 @@ namespace ProfiConfig.WinForms
             var _mainView = new MainView();
 
             var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
-            //var _statusAndTps1View = new StatusAndTps1View();
-            var _statusAndTps1View = _mainView.statusAndTps1View1;
-            _statusAndTps1View.HookUp(_statusAndTps1ViewModel);
+            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
 
-            //var _toolsView = new ToolsView();
-            var _toolsView = _mainView.toolsView1;
 
 
 
@@ -84,7 +81,7 @@ namespace ProfiConfig.WinForms
                 { _saveLogsCommand.GetType(), _saveLogsCommand }
             };
 
-            var _toolsViewPresenter = new ToolsViewPresenter(_toolsView, _toolsCommands, _cleanupService);
+            var _toolsViewPresenter = new ToolsViewPresenter(_mainView.ToolsView, _toolsCommands, _cleanupService);
             //var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,

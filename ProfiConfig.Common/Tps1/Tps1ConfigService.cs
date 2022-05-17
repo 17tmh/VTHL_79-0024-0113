@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Common.Tps1
 {
     public class Tps1ConfigService
     {

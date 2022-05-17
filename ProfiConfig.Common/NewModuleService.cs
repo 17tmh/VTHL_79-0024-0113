@@ -1,6 +1,7 @@
 ﻿using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Tps1;
 
 namespace ProfiConfig.WinForms.Services
 {

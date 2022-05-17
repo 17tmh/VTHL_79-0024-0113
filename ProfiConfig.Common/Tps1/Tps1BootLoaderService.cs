@@ -1,7 +1,7 @@
 ﻿using ProfiConfig.Common.Exceptions;
 using System.Diagnostics;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Common.Tps1
 {
     public enum Tps1BootLoaderFile
     {
