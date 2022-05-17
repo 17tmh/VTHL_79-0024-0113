@@ -3,7 +3,7 @@ using System.Text;
 
 namespace ProfiConfig.Common.ViewModel
 {
-    public class StatusAndTps1ViewModel : ViewModelBase, IStatusAndTps1ViewModel
+    public class StatusAndTps1ViewModel : ViewModelBase
     {
         private readonly StringBuilder _statusText = new(string.Empty);
         private readonly StringBuilder _tps1UartText = new(string.Empty);

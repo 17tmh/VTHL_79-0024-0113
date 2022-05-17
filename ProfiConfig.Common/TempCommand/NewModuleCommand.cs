@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
-using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
 namespace ProfiConfig.Common.TempCommand

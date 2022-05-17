@@ -1,11 +1,10 @@
-using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Services;
 using ProfiConfig.Common.TempCommand;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
 using ProfiConfig.Utils.Serial;
 using ProfiConfig.WinForms.Presenter;
-using ProfiConfig.WinForms.Services;
 using ProfiConfig.WinForms.UiServices;
 using ProfiConfig.WinForms.View;
 using System.Reflection;
@@ -29,44 +28,37 @@ namespace ProfiConfig.WinForms
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            var _serialProvider = new SerialConnection();
+            var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
+
+
             var _appService = new AppService();
-
-            var _mainView = new MainView();
-
-            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
-            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
-
-
-
-
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
             var _getNewModuleModeService = new GetNewModuleModeService();
             var _moduleReportVisualizerService = new ModuleReportVisualizerService();
-
-            var _serialProvider = new SerialConnection();
-            var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
-
             var _launcherService = new LauncherService(_tps1SerialParser);
 
             var _reportingService = new ReportingService();
             var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);
             var _tps1ConfigService = new Tps1ConfigService(_reportingService);
             var _tps1UpdaterService = new Tps1UpdaterService();
-
             var _newModuleService = new NewModuleService(_tps1SerialParser,
-                                             _tps1BootLoaderService,
-                                             _tps1ConfigService,
-                                             _tps1UpdaterService,
-                                             _reportingService,
-                                             _messageBoxDisplayService,
-                                             _getNewModuleModeService,
-                                             _moduleReportVisualizerService,
-                                             _launcherService,
-                                             _appService);
-
+                                                         _tps1BootLoaderService,
+                                                         _tps1ConfigService,
+                                                         _tps1UpdaterService,
+                                                         _reportingService,
+                                                         _messageBoxDisplayService,
+                                                         _getNewModuleModeService,
+                                                         _moduleReportVisualizerService,
+                                                         _launcherService,
+                                                         _appService);
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService, _appService);
+
+            var _mainView = new MainView();
+            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
 
             var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
             var _resetCommand = new ResetCommand(_cleanupService);
@@ -84,7 +76,6 @@ namespace ProfiConfig.WinForms
             };
 
             var _toolsViewPresenter = new ToolsViewPresenter(_mainView.ToolsView, _toolsCommands, _cleanupService);
-            //var _statusAndTps1ViewPresenter = new StatusAndTps1ViewPresenter(_statusAndTps1View);
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,
                                                            _sessionService,

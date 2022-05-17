@@ -3,7 +3,7 @@ using ProfiConfig.Common.Model;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Common.Services
 {
     public class ReportingService
     {

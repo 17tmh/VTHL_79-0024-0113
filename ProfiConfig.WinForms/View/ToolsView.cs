@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.TempCommand;
-using ProfiConfig.WinForms.Services;
+﻿using ProfiConfig.Common.Services;
+using ProfiConfig.Common.TempCommand;
 using ProfiConfig.WinForms.View.Utils;
 using System.IO.Ports;
 

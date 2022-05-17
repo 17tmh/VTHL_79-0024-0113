@@ -3,7 +3,7 @@ using ProfiConfig.Common.UiServices;
 using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Services
+namespace ProfiConfig.Common.Services
 {
     public class CleanupService
     {

@@ -5,7 +5,6 @@ namespace ProfiConfig.WinForms.UiServices
 {
     public class ModuleReportVisualizerService : IModuleReportVisualizer
     {
-
         public bool ShowModuleReport(string report)
         {
             var moduleReportDialog = new ModuleReportView();

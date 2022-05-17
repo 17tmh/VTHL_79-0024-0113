@@ -32,10 +32,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Utils\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\ProfiConfig.Utils\ProfiConfig.Utils.csproj" />
   </ItemGroup>
 
