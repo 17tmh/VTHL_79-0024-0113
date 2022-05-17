@@ -1,9 +1,9 @@
 ﻿using System.Runtime.Serialization;
 
-namespace ProfiConfig.WinForms.Tps1
+namespace ProfiConfig.Common
 {
     [Serializable]
-    internal class Tps1Exception : ApplicationException
+    public class Tps1Exception : ApplicationException
     {
         public Tps1Exception()
         {

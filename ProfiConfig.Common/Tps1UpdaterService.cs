@@ -2,7 +2,7 @@
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Utils;
 
-namespace ProfiConfig.WinForms.Tps1
+namespace ProfiConfig.Common
 {
     public enum Tps1UpdaterSelector
     {

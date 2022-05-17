@@ -1,10 +1,9 @@
 ﻿using ProfiConfig.Common.Handlers;
-using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 
-namespace ProfiConfig.WinForms.Tps1
+namespace ProfiConfig.Common
 {
     public class Tps1ConfigService
     {
