@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Common;
+﻿using ProfiConfig.Common.UiServices;
 
-namespace ProfiConfig.WinForms.Services
+namespace ProfiConfig.WinForms.UiServices
 {
     internal class AppService : IApp
     {

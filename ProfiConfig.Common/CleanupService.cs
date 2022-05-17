@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
+using ProfiConfig.Common.UiServices;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Services

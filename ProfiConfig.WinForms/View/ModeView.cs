@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Common;
+﻿using ProfiConfig.Common.UiServices;
 
 namespace ProfiConfig.WinForms.View
 {

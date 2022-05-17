@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Model;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Common.UiServices
 {
     public enum SessionDialogResult
     {

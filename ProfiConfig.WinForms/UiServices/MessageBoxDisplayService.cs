@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Common;
+﻿using ProfiConfig.Common.UiServices;
 using System.Reflection;
 
-namespace ProfiConfig.WinForms.Services
+namespace ProfiConfig.WinForms.UiServices
 {
     public class MessageBoxDisplayService : IMessageBoxDisplayService
     {

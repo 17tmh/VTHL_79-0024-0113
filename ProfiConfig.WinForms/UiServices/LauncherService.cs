@@ -3,7 +3,7 @@ using ProfiConfig.Common.Tps1;
 using ProfiConfig.WinForms.View;
 using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Services
+namespace ProfiConfig.WinForms.UiServices
 {
     internal class LauncherService : ILauncher
     {

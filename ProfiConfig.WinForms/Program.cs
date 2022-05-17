@@ -5,6 +5,7 @@ using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
 using ProfiConfig.WinForms.Presenter;
 using ProfiConfig.WinForms.Services;
+using ProfiConfig.WinForms.UiServices;
 using ProfiConfig.WinForms.View;
 using System.Reflection;
 

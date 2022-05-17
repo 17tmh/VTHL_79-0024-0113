@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using ProfiConfig.Common.UiServices;
+using System.Diagnostics;
 
 namespace ProfiConfig.Common.TempCommand
 {

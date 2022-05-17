@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Common.ViewModel;
+﻿using ProfiConfig.Common.UiServices;
+using ProfiConfig.Common.ViewModel;
 using System.Diagnostics;
 
 namespace ProfiConfig.Common.TempCommand
