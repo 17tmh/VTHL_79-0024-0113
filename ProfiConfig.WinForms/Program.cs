@@ -28,11 +28,17 @@ namespace ProfiConfig.WinForms
 
             var _appService = new AppService();
 
-            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
-            var _statusAndTps1View = new StatusAndTps1View(_statusAndTps1ViewModel);
+            var _mainView = new MainView();
 
-            var _toolsView = new ToolsView();
-            var _mainView = new MainView(_toolsView, _statusAndTps1View);
+            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+            //var _statusAndTps1View = new StatusAndTps1View();
+            var _statusAndTps1View = _mainView.statusAndTps1View1;
+            _statusAndTps1View.HookUp(_statusAndTps1ViewModel);
+
+            //var _toolsView = new ToolsView();
+            var _toolsView = _mainView.toolsView1;
+
+
 
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();

@@ -6,13 +6,17 @@ namespace ProfiConfig.WinForms.View
 {
     public partial class StatusAndTps1View : UserControl
     {
-        private readonly IStatusAndTps1ViewModel _viewModel;
+        private IStatusAndTps1ViewModel _viewModel;
 
-        public StatusAndTps1View(IStatusAndTps1ViewModel viewModel)
+        public StatusAndTps1View()
         {
             InitializeComponent();
+        }
+
+        public void HookUp(IStatusAndTps1ViewModel viewModel)
+        {
             _viewModel = viewModel;
-            _viewModel.PropertyChanged += OnPropertyChanged;
+            viewModel.PropertyChanged += OnPropertyChanged;
         }
 
         private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
