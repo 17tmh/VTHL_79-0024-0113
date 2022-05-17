@@ -52,7 +52,7 @@ namespace ProfiConfig.WinForms.Presenter
                 _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
                                                           "Goodbye!");
             }
-            else
+            else // Usually CloseReason.UserClosing
             {
                 e.Cancel = true;
                 await _cleanupService.Exit();
