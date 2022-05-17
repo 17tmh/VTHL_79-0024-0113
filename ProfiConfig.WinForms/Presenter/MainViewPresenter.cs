@@ -3,7 +3,6 @@ using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.WinForms.Services;
-using ProfiConfig.WinForms.Tps1;
 using ProfiConfig.WinForms.View;
 
 namespace ProfiConfig.WinForms.Presenter

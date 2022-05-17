@@ -62,6 +62,10 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Tps1\" />
+  </ItemGroup>
+
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="echo &quot;Post-build start&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(OutDir)configdata&quot;&#xD;&#xA;mkdir &quot;$(OutDir)gateway&quot;&#xD;&#xA;mkdir &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot; &quot;$(OutDir)&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot; &quot;$(OutDir)configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(OutDir)gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot; &quot;$(OutDir)testing&quot;&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;mkdir &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\ProfiConfigSettings.json&quot;   &quot;$(ProjectDir)bin\publish&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\configdata\*&quot;               &quot;$(ProjectDir)bin\publish\configdata&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\Hs4A10_Tps1UartGateway.hex&quot; &quot;$(ProjectDir)bin\publish\gateway&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)ToCopy\IPPNIO_smart_control.xml&quot;   &quot;$(ProjectDir)bin\publish\testing&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Timestamp = $(Timestamp)&quot;&#xD;&#xA;&#xD;&#xA;echo &quot;Post-build end&quot;" />
   </Target>

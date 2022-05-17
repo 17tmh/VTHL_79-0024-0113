@@ -3,7 +3,7 @@ using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Utils;
 using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Tps1
+namespace ProfiConfig.Common
 {
     public class Tps1SerialParser
     {
