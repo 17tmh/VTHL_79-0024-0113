@@ -2,8 +2,6 @@
 using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.WinForms.Tps1;
-using ProfiConfig.WinForms.View;
-using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Services
 {
@@ -18,6 +16,7 @@ namespace ProfiConfig.WinForms.Services
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly IGetNewModuleModeService _getNewModuleModeService;
         private readonly IModuleReportVisualizer _moduleReportVisualizer;
+        private readonly ILauncher _launcherService;
 
         private readonly object _runLock = new();
         private CancellationTokenSource _ctsRun = new();
@@ -30,7 +29,8 @@ namespace ProfiConfig.WinForms.Services
                                 ReportingService reportingService,
                                 IMessageBoxDisplayService messageBoxDisplayService,
                                 IGetNewModuleModeService getNewModuleModeService,
-                                IModuleReportVisualizer moduleReportVisualizer)
+                                IModuleReportVisualizer moduleReportVisualizer,
+                                ILauncher launcherService)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
@@ -40,6 +40,7 @@ namespace ProfiConfig.WinForms.Services
             _messageBoxDisplayService = messageBoxDisplayService;
             _getNewModuleModeService = getNewModuleModeService;
             _moduleReportVisualizer = moduleReportVisualizer;
+            _launcherService = launcherService;
 
             _ctsRun.Dispose();
             _tcsRun.TrySetResult();
@@ -66,7 +67,7 @@ namespace ProfiConfig.WinForms.Services
                         return;
                 }
 
-                await Launch(_ctsRun.Token);
+                await _launcherService.Launch(_ctsRun.Token);
                 Application.UseWaitCursor = true;
                 await EraseFlash(_ctsRun.Token);
 
@@ -177,32 +178,6 @@ namespace ProfiConfig.WinForms.Services
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
             EventAggregator.Instance.Publish(new LogInfoEvent("Waiting to reenter bootloader."));
             await _tps1SerialParser.WaitTps1EnteredBootloader(15000, token);
-        }
-
-        private async Task Launch(CancellationToken token)
-        {
-            var launcher = new LauncherView();
-            var forceStart = launcher.StartByForce();
-            var automatic = _tps1SerialParser.WaitTps1EnteredBootloader(-1, token);
-
-            if (automatic == await Task.WhenAny(forceStart, automatic))
-            {
-                launcher.Abort();
-                bool forceStartResult = await forceStart;
-                bool automaticResult = await automatic;
-
-                Debug.Assert(forceStartResult == false);
-                Debug.Assert(automaticResult == true);
-            }
-            else
-            {
-                _tps1SerialParser.StopWaitTps1EnteredBootloader();
-                bool forceStartResult = await forceStart;
-                bool automaticResult = await automatic;
-
-                Debug.Assert(forceStartResult == true);
-                Debug.Assert(automaticResult == false);
-            }
         }
     }
 }

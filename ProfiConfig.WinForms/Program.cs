@@ -42,6 +42,8 @@ namespace ProfiConfig.WinForms
             var _serialProvider = new SerialConnection();
             var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
 
+            var _launcherService = new LauncherService(_tps1SerialParser);
+
             var _reportingService = new ReportingService();
             var _tps1BootLoaderService = new Tps1BootLoaderService(_serialProvider, _tps1SerialParser);
             var _tps1ConfigService = new Tps1ConfigService(_reportingService);
@@ -54,7 +56,8 @@ namespace ProfiConfig.WinForms
                                              _reportingService,
                                              _messageBoxDisplayService,
                                              _getNewModuleModeService,
-                                             _moduleReportVisualizerService);
+                                             _moduleReportVisualizerService,
+                                             _launcherService);
 
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService);
 
