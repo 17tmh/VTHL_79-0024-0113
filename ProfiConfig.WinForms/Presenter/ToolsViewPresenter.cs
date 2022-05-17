@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Common.Events;
-using ProfiConfig.WinForms.Commands;
+using ProfiConfig.Common.TempCommand;
 using ProfiConfig.WinForms.Services;
 using ProfiConfig.WinForms.View;
 

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace ProfiConfig.WinForms.Commands
+namespace ProfiConfig.Common.TempCommand
 {
     public abstract class CommandBase : IToolsCommand
     {

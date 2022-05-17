@@ -2,7 +2,7 @@
 using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Commands
+namespace ProfiConfig.Common.TempCommand
 {
     public class ResetCommand : CommandBase
     {

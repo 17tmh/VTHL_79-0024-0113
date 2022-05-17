@@ -1,7 +1,7 @@
 using ProfiConfig.Common;
 using ProfiConfig.Common.Events;
+using ProfiConfig.Common.TempCommand;
 using ProfiConfig.Common.ViewModel;
-using ProfiConfig.WinForms.Commands;
 using ProfiConfig.WinForms.Presenter;
 using ProfiConfig.WinForms.Services;
 using ProfiConfig.WinForms.View;

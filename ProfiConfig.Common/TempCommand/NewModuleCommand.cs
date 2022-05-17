@@ -1,9 +1,8 @@
-﻿using ProfiConfig.Common;
-using ProfiConfig.Common.Events;
+﻿using ProfiConfig.Common.Events;
 using ProfiConfig.WinForms.Services;
 using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Commands
+namespace ProfiConfig.Common.TempCommand
 {
     public class NewModuleCommand : CommandBase
     {

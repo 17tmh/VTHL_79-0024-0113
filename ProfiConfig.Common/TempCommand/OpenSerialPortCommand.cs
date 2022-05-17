@@ -1,10 +1,9 @@
-﻿using ProfiConfig.Common;
-using ProfiConfig.Common.Events;
+﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using System.Diagnostics;
 using System.Text;
 
-namespace ProfiConfig.WinForms.Commands
+namespace ProfiConfig.Common.TempCommand
 {
     public class OpenSerialPortCommand : CommandBase
     {

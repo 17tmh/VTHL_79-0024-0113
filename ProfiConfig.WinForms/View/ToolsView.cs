@@ -1,4 +1,4 @@
-﻿using ProfiConfig.WinForms.Commands;
+﻿using ProfiConfig.Common.TempCommand;
 using ProfiConfig.WinForms.Services;
 using ProfiConfig.WinForms.View.Utils;
 using System.IO.Ports;

@@ -1,7 +1,6 @@
-﻿using ProfiConfig.Common;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
-namespace ProfiConfig.WinForms.Commands
+namespace ProfiConfig.Common.TempCommand
 {
     public class ShowInfoCommand : CommandBase
     {

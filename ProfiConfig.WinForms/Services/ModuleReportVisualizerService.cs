@@ -10,7 +10,7 @@ namespace ProfiConfig.WinForms.Services
         {
             var moduleReportDialog = new ModuleReportView();
             moduleReportDialog.ShowModuleReport(report);
-            
+
             if (moduleReportDialog.ShowDialog() == DialogResult.OK)
             {
                 return true;
