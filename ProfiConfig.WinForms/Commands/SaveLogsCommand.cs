@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.ViewModel;
-using ProfiConfig.WinForms.Services;
+﻿using ProfiConfig.Common;
+using ProfiConfig.Common.ViewModel;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Commands

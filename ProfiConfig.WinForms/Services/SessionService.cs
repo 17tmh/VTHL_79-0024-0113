@@ -1,15 +1,9 @@
-﻿using ProfiConfig.Common.Model;
+﻿using ProfiConfig.Common;
+using ProfiConfig.Common.Model;
 using ProfiConfig.WinForms.View;
 
 namespace ProfiConfig.WinForms.Services
 {
-    public enum SessionDialogResult
-    {
-        Valid,
-        Invalid,
-        Quit,
-    }
-
     public class SessionService : ISessionService
     {
         public int OrderId { get; private set; }

@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Common.Events;
+﻿using ProfiConfig.Common;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Exceptions;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.WinForms.Services;

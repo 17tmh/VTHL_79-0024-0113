@@ -1,4 +1,5 @@
-﻿using ProfiConfig.WinForms.View;
+﻿using ProfiConfig.Common;
+using ProfiConfig.WinForms.View;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Services

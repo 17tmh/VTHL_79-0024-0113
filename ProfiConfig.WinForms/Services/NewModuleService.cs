@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Common.Events;
+﻿using ProfiConfig.Common;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.WinForms.Tps1;
 using ProfiConfig.WinForms.View;

@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.WinForms.Services
+﻿namespace ProfiConfig.Common
 {
     public interface IMessageBoxDisplayService
     {

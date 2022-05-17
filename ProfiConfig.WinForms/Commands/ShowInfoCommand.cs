@@ -1,4 +1,4 @@
-﻿using ProfiConfig.WinForms.Services;
+﻿using ProfiConfig.Common;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Commands
