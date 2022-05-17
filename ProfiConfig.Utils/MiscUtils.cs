@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Common.Utils
+﻿namespace ProfiConfig.Utils
 {
     public static class MiscUtils
     {

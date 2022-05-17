@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Serialization;
 
-namespace ProfiConfig.Common.Exceptions
+namespace ProfiConfig.Utils.Exceptions
 {
     [Serializable]
     public class UnreachableCodeException : Exception

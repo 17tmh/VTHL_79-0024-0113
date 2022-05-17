@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Common.Exceptions
+﻿namespace ProfiConfig.Utils.Exceptions
 {
     [Serializable]
     public class CanceledAwaitException : OperationCanceledException

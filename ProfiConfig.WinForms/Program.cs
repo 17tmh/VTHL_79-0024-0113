@@ -3,6 +3,7 @@ using ProfiConfig.Common.Events;
 using ProfiConfig.Common.TempCommand;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
+using ProfiConfig.Utils.Serial;
 using ProfiConfig.WinForms.Presenter;
 using ProfiConfig.WinForms.Services;
 using ProfiConfig.WinForms.UiServices;

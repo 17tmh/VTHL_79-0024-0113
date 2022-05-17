@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Common.Exceptions;
+﻿using ProfiConfig.Utils.Exceptions;
+using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
 
 namespace ProfiConfig.Common.Tps1

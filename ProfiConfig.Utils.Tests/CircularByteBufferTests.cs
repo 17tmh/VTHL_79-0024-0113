@@ -1,8 +1,7 @@
 ﻿using NUnit.Framework;
-using System;
 using System.Diagnostics.CodeAnalysis;
 
-namespace ProfiConfig.Common.Utils
+namespace ProfiConfig.Utils
 {
     [TestFixture]
     public class CircularByteBufferTests

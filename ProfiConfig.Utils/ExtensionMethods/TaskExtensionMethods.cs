@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Common.Exceptions;
+﻿using ProfiConfig.Utils.Exceptions;
 using System.Diagnostics;
 
-namespace ProfiConfig.Common.Utils
+namespace ProfiConfig.Utils.ExtensionMethods
 {
     public static class TaskExtensionMethods
     {

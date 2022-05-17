@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Common;
-using ProfiConfig.Common.Events;
+﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.Services

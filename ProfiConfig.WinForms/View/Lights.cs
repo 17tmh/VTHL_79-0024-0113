@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Common.Exceptions;
+﻿using ProfiConfig.Utils.Exceptions;
 
 namespace ProfiConfig.WinForms.View
 {

@@ -1,10 +1,10 @@
-﻿using ProfiConfig.Common.Exceptions;
-using ProfiConfig.Common.Utils;
+﻿using ProfiConfig.Utils.Exceptions;
+using ProfiConfig.Utils.ExtensionMethods;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
 
-namespace ProfiConfig.Common
+namespace ProfiConfig.Utils.Serial
 {
     public class SerialConnection : ISerialConnection
     {

@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Common.Utils
+﻿namespace ProfiConfig.Utils.ExtensionMethods
 {
     public static class BoolExtensionMethods
     {

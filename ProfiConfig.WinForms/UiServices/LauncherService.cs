@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common;
-using ProfiConfig.Common.Tps1;
+﻿using ProfiConfig.Common.Tps1;
+using ProfiConfig.Common.UiServices;
 using ProfiConfig.WinForms.View;
 using System.Diagnostics;
 

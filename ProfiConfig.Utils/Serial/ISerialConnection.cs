@@ -1,5 +1,4 @@
-﻿
-namespace ProfiConfig.Common
+﻿namespace ProfiConfig.Utils.Serial
 {
     public interface ISerialConnection
     {

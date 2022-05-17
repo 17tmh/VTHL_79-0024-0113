@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
-using ProfiConfig.Common.Exceptions;
-using ProfiConfig.Common.Utils;
+using ProfiConfig.Utils;
+using ProfiConfig.Utils.Exceptions;
 using System.Diagnostics;
 
 namespace ProfiConfig.Common.Tps1

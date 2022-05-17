@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace ProfiConfig.Common.Utils
+namespace ProfiConfig.Utils
 {
     public class CircularByteBuffer
     {
