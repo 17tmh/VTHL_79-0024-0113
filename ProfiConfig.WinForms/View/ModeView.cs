@@ -1,10 +1,10 @@
-﻿using ProfiConfig.WinForms.Services;
+﻿using ProfiConfig.Common;
 
 namespace ProfiConfig.WinForms.View
 {
     public partial class ModeView : Form
     {
-        private NewModuleService.Mode _mode;
+        private NewModuleMode _mode;
 
         public ModeView()
         {
@@ -14,7 +14,7 @@ namespace ProfiConfig.WinForms.View
             _fullInitButton.Click += OnFullInitButtonClick;
         }
 
-        public NewModuleService.Mode GetMode()
+        public NewModuleMode GetMode()
         {
             ShowDialog();
             return _mode;
@@ -22,13 +22,13 @@ namespace ProfiConfig.WinForms.View
 
         private void OnEraseFlashButtonClick(object sender, EventArgs e)
         {
-            _mode = NewModuleService.Mode.EraseFlash;
+            _mode = NewModuleMode.EraseFlash;
             DialogResult = DialogResult.OK;
         }
 
         private void OnFullInitButtonClick(object sender, EventArgs e)
         {
-            _mode = NewModuleService.Mode.FullInit;
+            _mode = NewModuleMode.FullInit;
             DialogResult = DialogResult.OK;
         }
 

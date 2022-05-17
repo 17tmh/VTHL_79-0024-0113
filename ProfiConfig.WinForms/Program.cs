@@ -36,6 +36,7 @@ namespace ProfiConfig.WinForms
             var _messageBoxDisplayService = new MessageBoxDisplayService();
             var _sessionService = new SessionService();
             var _infoViewService = new InfoService();
+            var _getNewModuleModeService = new GetNewModuleModeService();
 
             var _serialProvider = new SerialConnection();
             var _tps1SerialParser = new Tps1SerialParser(EventAggregator.Instance);
@@ -50,7 +51,8 @@ namespace ProfiConfig.WinForms
                                              _tps1ConfigService,
                                              _tps1UpdaterService,
                                              _reportingService,
-                                             _messageBoxDisplayService);
+                                             _messageBoxDisplayService,
+                                             _getNewModuleModeService);
 
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService);
 

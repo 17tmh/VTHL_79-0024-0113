@@ -9,11 +9,6 @@ namespace ProfiConfig.WinForms.Services
 {
     public class NewModuleService
     {
-        public enum Mode
-        {
-            EraseFlash,
-            FullInit,
-        }
 
         private readonly Tps1SerialParser _tps1SerialParser;
         private readonly Tps1BootLoaderService _tps1BootLoaderService;
@@ -21,6 +16,7 @@ namespace ProfiConfig.WinForms.Services
         private readonly Tps1UpdaterService _tps1UpdaterService;
         private readonly ReportingService _reportingService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
+        private readonly IGetNewModuleModeService _getNewModuleModeService;
 
         private readonly object _runLock = new();
         private CancellationTokenSource _ctsRun = new();
@@ -31,7 +27,8 @@ namespace ProfiConfig.WinForms.Services
                                 Tps1ConfigService tps1ConfigService,
                                 Tps1UpdaterService tps1UpdaterService,
                                 ReportingService reportingService,
-                                IMessageBoxDisplayService messageBoxDisplayService)
+                                IMessageBoxDisplayService messageBoxDisplayService,
+                                IGetNewModuleModeService getNewModuleModeService)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
@@ -39,6 +36,7 @@ namespace ProfiConfig.WinForms.Services
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
             _messageBoxDisplayService = messageBoxDisplayService;
+            _getNewModuleModeService = getNewModuleModeService;
 
             _ctsRun.Dispose();
             _tcsRun.TrySetResult();
@@ -54,9 +52,9 @@ namespace ProfiConfig.WinForms.Services
 
             try
             {
-                Mode mode = new ModeView().GetMode();
+                NewModuleMode mode = _getNewModuleModeService.GetMode();
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
-                if (mode == Mode.FullInit)
+                if (mode == NewModuleMode.FullInit)
                 {
                     CurrentSettingsHandler.ValidateSerialLeft();
                     _reportingService.GenerateCurrentModuleReport();
@@ -70,7 +68,7 @@ namespace ProfiConfig.WinForms.Services
                 Application.UseWaitCursor = true;
                 await EraseFlash(_ctsRun.Token);
 
-                if (mode == Mode.EraseFlash)
+                if (mode == NewModuleMode.EraseFlash)
                 {
                     _messageBoxDisplayService.ShowInformation("Erase Flash successfully completed!");
                     return;
