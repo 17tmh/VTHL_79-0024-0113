@@ -17,6 +17,7 @@ namespace ProfiConfig.WinForms.Services
         private readonly ReportingService _reportingService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly IGetNewModuleModeService _getNewModuleModeService;
+        private readonly IModuleReportVisualizer _moduleReportVisualizer;
 
         private readonly object _runLock = new();
         private CancellationTokenSource _ctsRun = new();
@@ -28,7 +29,8 @@ namespace ProfiConfig.WinForms.Services
                                 Tps1UpdaterService tps1UpdaterService,
                                 ReportingService reportingService,
                                 IMessageBoxDisplayService messageBoxDisplayService,
-                                IGetNewModuleModeService getNewModuleModeService)
+                                IGetNewModuleModeService getNewModuleModeService,
+                                IModuleReportVisualizer moduleReportVisualizer)
         {
             _tps1SerialParser = tps1SerialParser;
             _tps1BootLoaderService = tps1BootLoaderService;
@@ -37,6 +39,7 @@ namespace ProfiConfig.WinForms.Services
             _reportingService = reportingService;
             _messageBoxDisplayService = messageBoxDisplayService;
             _getNewModuleModeService = getNewModuleModeService;
+            _moduleReportVisualizer = moduleReportVisualizer;
 
             _ctsRun.Dispose();
             _tcsRun.TrySetResult();
@@ -58,9 +61,8 @@ namespace ProfiConfig.WinForms.Services
                 {
                     CurrentSettingsHandler.ValidateSerialLeft();
                     _reportingService.GenerateCurrentModuleReport();
-                    var moduleReportDialog = new ModuleReportView();
-                    moduleReportDialog.ShowModuleReport(_reportingService.CurrentModuleReport.ToJson());
-                    if (moduleReportDialog.ShowDialog() == DialogResult.Abort)
+
+                    if (!_moduleReportVisualizer.ShowModuleReport(_reportingService.CurrentModuleReport.ToJson()))
                         return;
                 }
 
