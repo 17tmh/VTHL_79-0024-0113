@@ -31,16 +31,19 @@ namespace ProfiConfig.WinForms.View
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.ToolsView = new ProfiConfig.WinForms.View.ToolsView();
-            this.StatusAndTps1View1 = new ProfiConfig.WinForms.View.StatusAndTps1View();
+            this.StatusLoggerView = new ProfiConfig.WinForms.View.LoggerView();
+            this.Tps1UartLoggerView = new ProfiConfig.WinForms.View.LoggerView();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.ColumnCount = 1;
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.Controls.Add(this.ToolsView, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.StatusAndTps1View1, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.StatusLoggerView, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.Tps1UartLoggerView, 1, 1);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -52,6 +55,7 @@ namespace ProfiConfig.WinForms.View
             // 
             // ToolsView
             // 
+            this.tableLayoutPanel1.SetColumnSpan(this.ToolsView, 2);
             this.ToolsView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ToolsView.Location = new System.Drawing.Point(3, 3);
             this.ToolsView.Name = "ToolsView";
@@ -59,14 +63,21 @@ namespace ProfiConfig.WinForms.View
             this.ToolsView.Size = new System.Drawing.Size(978, 75);
             this.ToolsView.TabIndex = 0;
             // 
-            // StatusAndTps1View1
+            // StatusLoggerView
             // 
-            this.StatusAndTps1View1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.StatusAndTps1View1.Location = new System.Drawing.Point(3, 84);
-            this.StatusAndTps1View1.Name = "StatusAndTps1View1";
-            this.StatusAndTps1View1.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.StatusAndTps1View1.Size = new System.Drawing.Size(978, 492);
-            this.StatusAndTps1View1.TabIndex = 1;
+            this.StatusLoggerView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.StatusLoggerView.Location = new System.Drawing.Point(3, 84);
+            this.StatusLoggerView.Name = "StatusLoggerView";
+            this.StatusLoggerView.Size = new System.Drawing.Size(486, 492);
+            this.StatusLoggerView.TabIndex = 1;
+            // 
+            // Tps1UartLoggerView
+            // 
+            this.Tps1UartLoggerView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Tps1UartLoggerView.Location = new System.Drawing.Point(495, 84);
+            this.Tps1UartLoggerView.Name = "Tps1UartLoggerView";
+            this.Tps1UartLoggerView.Size = new System.Drawing.Size(486, 492);
+            this.Tps1UartLoggerView.TabIndex = 2;
             // 
             // MainView
             // 
@@ -89,6 +100,7 @@ namespace ProfiConfig.WinForms.View
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         public ToolsView ToolsView;
-        public StatusAndTps1View StatusAndTps1View1;
+        public LoggerView StatusLoggerView;
+        public LoggerView Tps1UartLoggerView;
     }
 }

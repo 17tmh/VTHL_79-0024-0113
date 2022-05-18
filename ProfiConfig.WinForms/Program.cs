@@ -56,15 +56,22 @@ namespace ProfiConfig.WinForms
             var _startupService = new StartupService(_messageBoxDisplayService, _sessionService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService, _reportingService, _cleanupService, _appService);
 
             var _mainView = new MainView(_messageBoxDisplayService, _cleanupService, _startupService);
-            var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+            //var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
+            var _statusLoggerViewModel =  new StatusLoggerViewModel();
+            var _tps1UartLoggerViewModel = new Tps1UartLoggerViewModel();
+
             var _toolsViewModel = new ToolsViewModel(_serialProvider,
                                                      _infoViewService,
                                                      _cleanupService,
                                                      _newModuleService,
                                                      _messageBoxDisplayService,
-                                                     _statusAndTps1ViewModel);
+                                                     _statusLoggerViewModel,
+                                                     _tps1UartLoggerViewModel);
 
-            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
+            _mainView.StatusLoggerView.HookUp(_statusLoggerViewModel);
+            _mainView.Tps1UartLoggerView.HookUp(_tps1UartLoggerViewModel);
+
+            //_mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
             _mainView.ToolsView.HookUp(_toolsViewModel);
 
             Application.Run(_mainView);

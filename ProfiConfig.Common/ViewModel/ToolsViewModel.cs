@@ -16,21 +16,24 @@ namespace ProfiConfig.Common.ViewModel
         private readonly CleanupService _cleanupService;
         private readonly NewModuleService _newModuleService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
-        private readonly StatusAndTps1ViewModel _statusAndTps1ViewModel;
+        private readonly StatusLoggerViewModel _statusLoggerViewModel;
+        private readonly Tps1UartLoggerViewModel _tps1UartLoggerViewModel;
 
         public ToolsViewModel(ISerialConnection serialConnection,
                               IInfoService infoViewService,
                               CleanupService cleanupService,
                               NewModuleService newModuleService,
                               IMessageBoxDisplayService messageBoxDisplayService,
-                              StatusAndTps1ViewModel statusAndTps1ViewModel)
+                              StatusLoggerViewModel statusLoggerViewModel,
+                              Tps1UartLoggerViewModel tps1UartLoggerViewModel)
         {
             _serialConnection = serialConnection;
             _infoViewService = infoViewService;
             _cleanupService = cleanupService;
             _newModuleService = newModuleService;
             _messageBoxDisplayService = messageBoxDisplayService;
-            _statusAndTps1ViewModel = statusAndTps1ViewModel;
+            _statusLoggerViewModel = statusLoggerViewModel;
+            _tps1UartLoggerViewModel = tps1UartLoggerViewModel;
 
             EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => CanOpenSerialPort = true);
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanNewModule = true);
@@ -211,10 +214,10 @@ namespace ProfiConfig.Common.ViewModel
             var timestampLocal = DateTimeOffset.Now.ToString("yyyy-MM-dd_HHmmss");
 
             var statusLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
-            File.WriteAllText(statusLogFilePath, _statusAndTps1ViewModel.StatusText);
+            File.WriteAllText(statusLogFilePath, _statusLoggerViewModel.Text);
 
             var tps1UartLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
-            File.WriteAllText(tps1UartLogFilePath, _statusAndTps1ViewModel.Tps1UartText);
+            File.WriteAllText(tps1UartLogFilePath, _tps1UartLoggerViewModel.Text);
 
             _messageBoxDisplayService.ShowInformation($"Saved log files:\r\n\r\n" +
                                                       $"{statusLogFilePath}\r\n" +
