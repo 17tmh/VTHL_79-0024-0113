@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Common.ViewModel;
-using ProfiConfig.WinForms.View.Utils;
+using ProfiConfig.WinForms.UiUtils;
 using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.View
