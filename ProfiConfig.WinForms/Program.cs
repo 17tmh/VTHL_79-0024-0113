@@ -75,7 +75,17 @@ namespace ProfiConfig.WinForms
                 { _saveLogsCommand.GetType(), _saveLogsCommand }
             };
 
-            var _toolsViewPresenter = new ToolsViewPresenter(_mainView.ToolsView, _toolsCommands, _cleanupService);
+            var _toolsViewModel = new ToolsViewModel(_serialProvider,
+                                                     _infoViewService,
+                                                     _cleanupService,
+                                                     _newModuleService,
+                                                     _messageBoxDisplayService,
+                                                     _statusAndTps1ViewModel);
+            _mainView.ToolsView.HookUp(_toolsViewModel);
+            //var _toolsViewPresenter = new ToolsViewPresenter(_mainView.ToolsView, _toolsCommands, _cleanupService);
+
+
+
             var _mainViewPresenter = new MainViewPresenter(_mainView,
                                                            _messageBoxDisplayService,
                                                            _sessionService,

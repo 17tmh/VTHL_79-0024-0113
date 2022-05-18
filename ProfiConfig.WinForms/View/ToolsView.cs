@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Services;
 using ProfiConfig.Common.TempCommand;
+using ProfiConfig.Common.ViewModel;
 using ProfiConfig.WinForms.View.Utils;
 using System.IO.Ports;
 
@@ -73,5 +74,16 @@ namespace ProfiConfig.WinForms.View
         {
             _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
         }
+
+        internal void HookUp(ToolsViewModel toolsViewModel)
+        {
+            _serialPortComboBox.SelectedValueChanged += (_, _) => toolsViewModel.OpenSerialPort(_serialPortComboBox.SelectedItem);
+            _closeClearButton.Click += (_, _) => toolsViewModel.Reset();
+            _newModuleButton.Click += (_, _) => toolsViewModel.NewModule();
+            _infoButton.Click += (_, _) => toolsViewModel.ShowInfo();
+            _saveLogsButton.Click += (_, _) => toolsViewModel.SaveLogs();
+        }
     }
 }
+
+

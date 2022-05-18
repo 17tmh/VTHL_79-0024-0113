@@ -1,0 +1,153 @@
+﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Services;
+using ProfiConfig.Common.Tps1;
+using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Exceptions;
+using ProfiConfig.Utils.Serial;
+using System.Diagnostics;
+using System.Text;
+
+namespace ProfiConfig.Common.ViewModel
+{
+    public class ToolsViewModel : ViewModelBase
+    {
+        private readonly ISerialConnection _serialProvider;
+        private readonly IInfoService _infoViewService;
+        private readonly CleanupService _cleanupService;
+        private readonly NewModuleService _newModuleService;
+        private readonly IMessageBoxDisplayService _messageBoxDisplayService;
+        private readonly StatusAndTps1ViewModel _statusAndTps1ViewModel;
+
+        public ToolsViewModel(ISerialConnection serialProvider,
+                              IInfoService infoViewService,
+                              CleanupService cleanupService,
+                              NewModuleService newModuleService,
+                              IMessageBoxDisplayService messageBoxDisplayService,
+                              StatusAndTps1ViewModel statusAndTps1ViewModel)
+        {
+            _serialProvider = serialProvider;
+            _infoViewService = infoViewService;
+            _cleanupService = cleanupService;
+            _newModuleService = newModuleService;
+            _messageBoxDisplayService = messageBoxDisplayService;
+            _statusAndTps1ViewModel = statusAndTps1ViewModel;
+        }
+
+        public async void OpenSerialPort(object? argument)
+        {
+            //Debug.Assert(IsEnabled);
+            string port = (string)argument;
+
+            try
+            {
+                //IsEnabled = false;
+                var baudrate = int.Parse(Common.Properties.Resources.Tps1UartBaudrate);
+                var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
+                var onDataReceived = new Action<byte[]>(
+                array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));
+
+                EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
+                await _serialProvider.Open(port, baudrate, 300, onProgress);
+                EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
+
+                await _serialProvider.Read(onDataReceived);
+            }
+            catch (Exception ex)
+            {
+                if (!IsExpectedException(ex))
+                    throw;
+
+                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex, port)));
+            }
+            finally
+            {
+                //IsEnabled = true;
+            }
+        }
+
+        private static bool IsExpectedException(Exception ex)
+        {
+            return ex is TimeoutException ||
+                   ex is CanceledAwaitException ||
+                   ex is UnauthorizedAccessException ||
+                   ex is IOException;
+        }
+
+        private static string GetExceptionMessage(Exception ex, string port)
+        {
+            switch (ex)
+            {
+                case TimeoutException:
+                    return ex.Message;
+                case CanceledAwaitException:
+                    return $"The attempt to open the port {port} was cancelled.";
+                case UnauthorizedAccessException:
+                    return $"Could not open port {port}. It is is opened by another application.";
+                case IOException:
+                    return $"IOException. Something is wrong with the selected serial port {port}.";
+                default:
+                    throw new UnreachableCodeException();
+            }
+        }
+
+        public async void Reset()
+        {
+            //Debug.Assert(IsEnabled);
+
+            //IsEnabled = false;
+            await _cleanupService.Reset();
+        }
+        public async void NewModule()
+        {
+            //Debug.Assert(IsEnabled);
+
+            try
+            {
+                //IsEnabled = false;
+                EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
+                await _newModuleService.Run();
+                //IsEnabled = true;
+            }
+            catch (OperationCanceledException ex)
+            {
+                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
+                //IsEnabled = true;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException ||
+                                       ex is TimeoutException ||
+                                       ex is Tps1Exception)
+            {
+                EventAggregator.Instance.Publish(new LogErrorEvent(ex.Message));
+            }
+            finally
+            {
+                EventAggregator.Instance.Publish(new LogInfoEvent("### New module: Finished. ###"));
+            }
+        }
+        public void ShowInfo()
+        {
+            //Debug.Assert(IsEnabled);
+            _infoViewService.ShowInfo();
+        }
+        public void SaveLogs()
+        {
+            //Debug.Assert(IsEnabled);
+
+            if (!Directory.Exists(Properties.Resources.SavedLogsDirectory))
+                Directory.CreateDirectory(Properties.Resources.SavedLogsDirectory);
+
+            var timestampLocal = DateTimeOffset.Now.ToString("yyyy-MM-dd_HHmmss");
+
+            var statusLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
+            File.WriteAllText(statusLogFilePath, _statusAndTps1ViewModel.StatusText);
+
+            var tps1UartLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
+            File.WriteAllText(tps1UartLogFilePath, _statusAndTps1ViewModel.Tps1UartText);
+
+            _messageBoxDisplayService.ShowInformation($"Saved log files:\r\n\r\n" +
+                                                      $"{statusLogFilePath}\r\n" +
+                                                      $"{tps1UartLogFilePath}\r\n");
+        }
+
+    }
+}
