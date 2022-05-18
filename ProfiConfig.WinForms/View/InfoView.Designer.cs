@@ -102,7 +102,7 @@ namespace ProfiConfig.WinForms.View
             // 
             // InfoView
             // 
-            this.AcceptButton = this._copyButton;
+            this.AcceptButton = this._closeButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(330, 424);

@@ -60,20 +60,20 @@ namespace ProfiConfig.WinForms
             var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
             _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
 
-            var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
-            var _resetCommand = new ResetCommand(_cleanupService);
-            var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
-            var _selectModeCommand = new NewModuleCommand(_newModuleService);
-            var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1ViewModel, _messageBoxDisplayService, _openSerialPortCommand);
+            //var _openSerialPortCommand = new OpenSerialPortCommand(_serialProvider);
+            //var _resetCommand = new ResetCommand(_cleanupService);
+            //var _showInfoViewCommand = new ShowInfoCommand(_infoViewService, _openSerialPortCommand);
+            //var _selectModeCommand = new NewModuleCommand(_newModuleService);
+            //var _saveLogsCommand = new SaveLogsCommand(_statusAndTps1ViewModel, _messageBoxDisplayService, _openSerialPortCommand);
 
-            var _toolsCommands = new Dictionary<Type, IToolsCommand>
-            {
-                { _openSerialPortCommand.GetType(), _openSerialPortCommand },
-                { _resetCommand.GetType(), _resetCommand },
-                { _showInfoViewCommand.GetType(), _showInfoViewCommand },
-                { _selectModeCommand.GetType(), _selectModeCommand },
-                { _saveLogsCommand.GetType(), _saveLogsCommand }
-            };
+            //var _toolsCommands = new Dictionary<Type, IToolsCommand>
+            //{
+            //    { _openSerialPortCommand.GetType(), _openSerialPortCommand },
+            //    { _resetCommand.GetType(), _resetCommand },
+            //    { _showInfoViewCommand.GetType(), _showInfoViewCommand },
+            //    { _selectModeCommand.GetType(), _selectModeCommand },
+            //    { _saveLogsCommand.GetType(), _saveLogsCommand }
+            //};
 
             var _toolsViewModel = new ToolsViewModel(_serialProvider,
                                                      _infoViewService,

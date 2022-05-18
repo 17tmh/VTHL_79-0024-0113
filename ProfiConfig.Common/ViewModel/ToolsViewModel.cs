@@ -31,16 +31,70 @@ namespace ProfiConfig.Common.ViewModel
             _newModuleService = newModuleService;
             _messageBoxDisplayService = messageBoxDisplayService;
             _statusAndTps1ViewModel = statusAndTps1ViewModel;
+
+            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => CanOpenSerialPort = true);
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanNewModule = true);
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanReset = true);
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => CanNewModule = false);
         }
+
+        private bool _canOpenSerialPort;
+        private bool _canReset;
+        private bool _canNewModule;
+
+
+        public bool CanOpenSerialPort
+        {
+            get { return _canOpenSerialPort; }
+            protected set
+            {
+                if (_canOpenSerialPort != value)
+                {
+                    _canOpenSerialPort = value;
+                    RaisePropertyChanged();
+                    RaisePropertyChanged("CanSaveLogs");
+                    RaisePropertyChanged("CanShowInfo");
+                }
+            }
+        }
+
+        public bool CanReset
+        {
+            get { return _canReset; }
+            protected set
+            {
+                if (_canReset != value)
+                {
+                    _canReset = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        public bool CanNewModule
+        {
+            get { return _canNewModule; }
+            protected set
+            {
+                if (_canNewModule != value)
+                {
+                    _canNewModule = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        public bool CanSaveLogs { get { return CanOpenSerialPort; } }
+        public bool CanShowInfo { get { return CanOpenSerialPort; } }
 
         public async void OpenSerialPort(object? argument)
         {
-            //Debug.Assert(IsEnabled);
+            Debug.Assert(CanOpenSerialPort);
             string port = (string)argument;
 
             try
             {
-                //IsEnabled = false;
+                CanOpenSerialPort = false;
                 var baudrate = int.Parse(Common.Properties.Resources.Tps1UartBaudrate);
                 var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
                 var onDataReceived = new Action<byte[]>(
@@ -61,7 +115,7 @@ namespace ProfiConfig.Common.ViewModel
             }
             finally
             {
-                //IsEnabled = true;
+                CanOpenSerialPort = true;
             }
         }
 
@@ -92,26 +146,27 @@ namespace ProfiConfig.Common.ViewModel
 
         public async void Reset()
         {
-            //Debug.Assert(IsEnabled);
-
-            //IsEnabled = false;
+            Debug.Assert(CanReset);
+            CanReset = false;
             await _cleanupService.Reset();
         }
+
+
         public async void NewModule()
         {
-            //Debug.Assert(IsEnabled);
+            Debug.Assert(CanNewModule);
 
             try
             {
-                //IsEnabled = false;
+                CanNewModule = false;
                 EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
-                //IsEnabled = true;
+                CanNewModule = false;
             }
             catch (OperationCanceledException ex)
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
-                //IsEnabled = true;
+                CanNewModule = true;
             }
             catch (Exception ex) when (ex is InvalidOperationException ||
                                        ex is TimeoutException ||
@@ -126,12 +181,13 @@ namespace ProfiConfig.Common.ViewModel
         }
         public void ShowInfo()
         {
-            //Debug.Assert(IsEnabled);
+            Debug.Assert(CanShowInfo);
             _infoViewService.ShowInfo();
         }
+
         public void SaveLogs()
         {
-            //Debug.Assert(IsEnabled);
+            Debug.Assert(CanSaveLogs);
 
             if (!Directory.Exists(Properties.Resources.SavedLogsDirectory))
                 Directory.CreateDirectory(Properties.Resources.SavedLogsDirectory);
