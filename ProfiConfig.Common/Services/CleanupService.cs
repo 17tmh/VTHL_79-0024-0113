@@ -7,7 +7,7 @@ namespace ProfiConfig.Common.Services
 {
     public class CleanupService
     {
-        private readonly ISerialConnection _serialProvider;
+        private readonly ISerialConnection _serialConnection;
         private readonly NewModuleService _newModuleService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly IApp _app;
@@ -28,12 +28,12 @@ namespace ProfiConfig.Common.Services
             }
         }
 
-        public CleanupService(ISerialConnection serialProvider,
+        public CleanupService(ISerialConnection serialConnection,
                               NewModuleService newModuleService,
                               IMessageBoxDisplayService messageBoxDisplayService,
                               IApp app)
         {
-            _serialProvider = serialProvider;
+            _serialConnection = serialConnection;
             _newModuleService = newModuleService;
             _messageBoxDisplayService = messageBoxDisplayService;
             _app = app;
@@ -50,7 +50,6 @@ namespace ProfiConfig.Common.Services
             catch (TimeoutException ex)
             {
                 _messageBoxDisplayService.ShowError(ex.Message);
-                //Application.Exit();
                 _app.Exit();
             }
         }
@@ -71,16 +70,16 @@ namespace ProfiConfig.Common.Services
         {
             if (!ErrorDetected)
             {
-                await _serialProvider.TryCancelOpen();
+                await _serialConnection.TryCancelOpen();
                 await _newModuleService.TryCancelRun();
             }
 
-            if (await _serialProvider.TryCancelRead())
+            if (await _serialConnection.TryCancelRead())
             {
                 EventAggregator.Instance.Publish(new LogInfoEvent("Reading stopped..."));
             }
 
-            if (await _serialProvider.TryClose(500))
+            if (await _serialConnection.TryClose(500))
             {
                 EventAggregator.Instance.Publish(new SerialClosedEvent());
             }

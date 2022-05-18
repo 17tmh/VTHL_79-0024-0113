@@ -3,7 +3,6 @@ using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
 using ProfiConfig.Utils.Serial;
-using ProfiConfig.WinForms.Presenter;
 using ProfiConfig.WinForms.UiServices;
 using ProfiConfig.WinForms.View;
 using System.Reflection;
@@ -54,27 +53,19 @@ namespace ProfiConfig.WinForms
                                                          _launcherService,
                                                          _appService);
             var _cleanupService = new CleanupService(_serialProvider, _newModuleService, _messageBoxDisplayService, _appService);
+            var _startupService = new StartupService(_messageBoxDisplayService, _sessionService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService, _reportingService, _cleanupService, _appService);
 
-            var _mainView = new MainView();
+            var _mainView = new MainView(_messageBoxDisplayService, _cleanupService, _startupService);
             var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
-            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
-
             var _toolsViewModel = new ToolsViewModel(_serialProvider,
                                                      _infoViewService,
                                                      _cleanupService,
                                                      _newModuleService,
                                                      _messageBoxDisplayService,
                                                      _statusAndTps1ViewModel);
-            _mainView.ToolsView.HookUp(_toolsViewModel);
 
-            var _mainViewPresenter = new MainViewPresenter(_mainView,
-                                                           _messageBoxDisplayService,
-                                                           _sessionService,
-                                                           _tps1BootLoaderService,
-                                                           _tps1ConfigService,
-                                                           _tps1UpdaterService,
-                                                           _reportingService,
-                                                           _cleanupService);
+            _mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
+            _mainView.ToolsView.HookUp(_toolsViewModel);
 
             Application.Run(_mainView);
         }

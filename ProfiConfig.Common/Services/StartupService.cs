@@ -1,16 +1,14 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
-using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
 using ProfiConfig.Utils.Exceptions;
-using ProfiConfig.WinForms.View;
 
-namespace ProfiConfig.WinForms.Presenter
+namespace ProfiConfig.Common.Services
 {
-    public class MainViewPresenter
+    public class StartupService
     {
-        private readonly MainView _mainView;
+        //private readonly MainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly ISessionService _sessionService;
         private readonly Tps1BootLoaderService _tps1BootLoaderService;
@@ -18,17 +16,17 @@ namespace ProfiConfig.WinForms.Presenter
         private readonly Tps1UpdaterService _tps1UpdaterService;
         private readonly ReportingService _reportingService;
         private readonly CleanupService _cleanupService;
+        private readonly IApp _app;
 
-        public MainViewPresenter(MainView mainView,
-                                 IMessageBoxDisplayService messageBoxDisplayService,
-                                 ISessionService sessionService,
-                                 Tps1BootLoaderService tps1BootLoaderService,
-                                 Tps1ConfigService tps1ConfigService,
-                                 Tps1UpdaterService tps1UpdaterService,
-                                 ReportingService reportingService,
-                                 CleanupService cleanupService)
+        public StartupService(IMessageBoxDisplayService messageBoxDisplayService,
+                              ISessionService sessionService,
+                              Tps1BootLoaderService tps1BootLoaderService,
+                              Tps1ConfigService tps1ConfigService,
+                              Tps1UpdaterService tps1UpdaterService,
+                              ReportingService reportingService,
+                              CleanupService cleanupService,
+                              IApp app)
         {
-            _mainView = mainView;
             _messageBoxDisplayService = messageBoxDisplayService;
             _sessionService = sessionService;
             _tps1BootLoaderService = tps1BootLoaderService;
@@ -36,33 +34,13 @@ namespace ProfiConfig.WinForms.Presenter
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
             _cleanupService = cleanupService;
-
-            _mainView.Shown += MainViewOnShown;
-            _mainView.FormClosing += MainViewOnFormClosingAsync;
+            _app = app;
         }
 
-        private async void MainViewOnFormClosingAsync(object sender, FormClosingEventArgs e)
-        {
-            if (e.CloseReason == CloseReason.ApplicationExitCall)
-            {
-                _messageBoxDisplayService.ShowInformation("ProfiConfig will be closed.\r\n\r\n" +
-                                                          "Goodbye!");
-            }
-            else // Usually CloseReason.UserClosing
-            {
-                e.Cancel = true;
-                await _cleanupService.Exit();
-                await Task.Delay(100); // Short break to make logging possible.
-                Application.Exit();
-            }
-        }
-
-        private void MainViewOnShown(object sender, EventArgs e)
+        public void Startup()
         {
             try
             {
-                _mainView.Enabled = false;
-
                 // TODO: Make sure that NextFreeMacAddress and NextFreeSerialNumber are within their Min-Max range.
                 // TODO: Make sure that TimestampLastModified is later (or equal) than TimestampCreated.
 
@@ -79,13 +57,12 @@ namespace ProfiConfig.WinForms.Presenter
                 SetUpOrderReport();
                 InitTps1Services();
                 EventAggregator.Instance.Publish(new InitializationCompletedEvent());
-                _mainView.Enabled = true;
             }
             catch (Exception ex)
             {
                 EventAggregator.Instance.Publish(new LogErrorEvent());
                 _messageBoxDisplayService.ShowError(ex.Message);
-                Application.Exit();
+                _app.Exit();
             }
         }
 
@@ -109,7 +86,7 @@ namespace ProfiConfig.WinForms.Presenter
                 case SessionDialogResult.Invalid:
                     throw new Exception("Invalid session information!");
                 case SessionDialogResult.Quit:
-                    Application.Exit();
+                    _app.Exit();
                     throw new UnreachableCodeException();
                 default:
                     throw new UnreachableCodeException();

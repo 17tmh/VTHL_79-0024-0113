@@ -15,8 +15,8 @@ namespace ProfiConfig.Common.Services
 
         public ReportingService()
         {
-            if (!Directory.Exists(Common.Properties.Resources.ReportsDirectory))
-                Directory.CreateDirectory(Common.Properties.Resources.ReportsDirectory);
+            if (!Directory.Exists(Properties.Resources.ReportsDirectory))
+                Directory.CreateDirectory(Properties.Resources.ReportsDirectory);
         }
 
         public void SetCurrentOrderId(int orderId) => CurrentOrderId = orderId;
