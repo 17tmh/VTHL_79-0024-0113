@@ -11,24 +11,21 @@ namespace ProfiConfig.Common.ViewModel
 {
     public class ToolsViewModel : ViewModelBase
     {
-
-        //EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => toolsView.ResetSerialPortComboBoxText());
-
-        private readonly ISerialConnection _serialProvider;
+        private readonly ISerialConnection _serialConnection;
         private readonly IInfoService _infoViewService;
         private readonly CleanupService _cleanupService;
         private readonly NewModuleService _newModuleService;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly StatusAndTps1ViewModel _statusAndTps1ViewModel;
 
-        public ToolsViewModel(ISerialConnection serialProvider,
+        public ToolsViewModel(ISerialConnection serialConnection,
                               IInfoService infoViewService,
                               CleanupService cleanupService,
                               NewModuleService newModuleService,
                               IMessageBoxDisplayService messageBoxDisplayService,
                               StatusAndTps1ViewModel statusAndTps1ViewModel)
         {
-            _serialProvider = serialProvider;
+            _serialConnection = serialConnection;
             _infoViewService = infoViewService;
             _cleanupService = cleanupService;
             _newModuleService = newModuleService;
@@ -40,9 +37,11 @@ namespace ProfiConfig.Common.ViewModel
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanReset = true);
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => CanNewModule = false);
 
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => ResetSerialPortDropDown?.Invoke(this, EventArgs.Empty));
+
             _cleanupService.ErrorStateChanged += (_, _) =>
             {
-                if(cleanupService.ErrorDetected != ErrorDetected)
+                if (cleanupService.ErrorDetected != ErrorDetected)
                 {
                     ErrorDetected = cleanupService.ErrorDetected;
                     RaisePropertyChanged("ErrorDetected");
@@ -50,14 +49,14 @@ namespace ProfiConfig.Common.ViewModel
             };
         }
 
+        public string[] AvailablePorts { get { return _serialConnection.AvailablePorts; } }
+        public event EventHandler? ResetSerialPortDropDown;
 
         public bool ErrorDetected { get; private set; }
-
 
         private bool _canOpenSerialPort;
         private bool _canReset;
         private bool _canNewModule;
-
 
         public bool CanOpenSerialPort
         {
@@ -103,7 +102,7 @@ namespace ProfiConfig.Common.ViewModel
         public bool CanSaveLogs { get { return CanOpenSerialPort; } }
         public bool CanShowInfo { get { return CanOpenSerialPort; } }
 
-        public async void OpenSerialPort(object? argument)
+        public async void OpenSerialPort(object argument)
         {
             Debug.Assert(CanOpenSerialPort);
             string port = (string)argument;
@@ -111,16 +110,16 @@ namespace ProfiConfig.Common.ViewModel
             try
             {
                 CanOpenSerialPort = false;
-                var baudrate = int.Parse(Common.Properties.Resources.Tps1UartBaudrate);
+                var baudrate = int.Parse(Properties.Resources.Tps1UartBaudrate);
                 var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
                 var onDataReceived = new Action<byte[]>(
                 array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));
 
                 EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
-                await _serialProvider.Open(port, baudrate, 300, onProgress);
+                await _serialConnection.Open(port, baudrate, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
 
-                await _serialProvider.Read(onDataReceived);
+                await _serialConnection.Read(onDataReceived);
             }
             catch (Exception ex)
             {
@@ -131,6 +130,7 @@ namespace ProfiConfig.Common.ViewModel
             }
             finally
             {
+                ResetSerialPortDropDown?.Invoke(this, EventArgs.Empty);
                 CanOpenSerialPort = true;
             }
         }
@@ -220,9 +220,5 @@ namespace ProfiConfig.Common.ViewModel
                                                       $"{statusLogFilePath}\r\n" +
                                                       $"{tps1UartLogFilePath}\r\n");
         }
-
-
-
-
     }
 }
