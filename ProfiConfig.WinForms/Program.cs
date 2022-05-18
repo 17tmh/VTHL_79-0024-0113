@@ -56,7 +56,6 @@ namespace ProfiConfig.WinForms
             var _startupService = new StartupService(_messageBoxDisplayService, _sessionService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService, _reportingService, _cleanupService, _appService);
 
             var _mainView = new MainView(_messageBoxDisplayService, _cleanupService, _startupService);
-            //var _statusAndTps1ViewModel = new StatusAndTps1ViewModel();
             var _statusLoggerViewModel =  new StatusLoggerViewModel();
             var _tps1UartLoggerViewModel = new Tps1UartLoggerViewModel();
 
@@ -68,11 +67,9 @@ namespace ProfiConfig.WinForms
                                                      _statusLoggerViewModel,
                                                      _tps1UartLoggerViewModel);
 
-            _mainView.StatusLoggerView.HookUp(_statusLoggerViewModel);
-            _mainView.Tps1UartLoggerView.HookUp(_tps1UartLoggerViewModel);
-
-            //_mainView.StatusAndTps1View1.HookUp(_statusAndTps1ViewModel);
-            _mainView.ToolsView.HookUp(_toolsViewModel);
+            _mainView.GetStatusLoggerView().HookUp(_statusLoggerViewModel);
+            _mainView.GetTps1UartLoggerView().HookUp(_tps1UartLoggerViewModel);
+            _mainView.GetToolsView().HookUp(_toolsViewModel);
 
             Application.Run(_mainView);
         }

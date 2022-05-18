@@ -23,6 +23,10 @@ namespace ProfiConfig.WinForms.View
             FormClosing += MainView_FormClosing;
         }
 
+        public ToolsView GetToolsView() => _toolsView;
+        public  LoggerView GetStatusLoggerView() => _statusLoggerView;
+        public LoggerView GetTps1UartLoggerView() => _tps1UartLoggerView;
+
         private void MainView_Shown(object sender, EventArgs e)
         {
             Enabled = false;

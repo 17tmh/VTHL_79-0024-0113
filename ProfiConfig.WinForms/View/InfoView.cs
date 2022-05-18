@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using ProfiConfig.Common.Services;
+using System.Reflection;
 
 namespace ProfiConfig.WinForms.View
 {
@@ -11,17 +12,22 @@ namespace ProfiConfig.WinForms.View
             _copyButton.Click += (_, _) => Clipboard.SetText(_infoTextBox.Text);
             _closeButton.Click += (_, _) => DialogResult = DialogResult.OK;
 
+            GenerateInfoText();
+        }
+
+        private void GenerateInfoText()
+        {
             string ProductName = Common.Properties.Resources.ProductName;
             string HlelNumber = Common.Properties.Resources.ProductHlelNumber;
             string SupportInfo = Common.Properties.Resources.ProductSupportInfo;
 
-            Assembly UiAssembly = typeof(WinForms.AssemblyRef).Assembly;
+            Assembly UiAssembly = typeof(MainView).Assembly;
             string UiName = UiAssembly.GetName().Name;
             string UiInformationalVersion = UiAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
             string UiAuthors = UiAssembly.GetCustomAttribute<AssemblyCompanyAttribute>().Company;
             string UiCopyright = UiAssembly.GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
 
-            Assembly CommonAssembly = typeof(Common.AssemblyRef).Assembly;
+            Assembly CommonAssembly = typeof(NewModuleService).Assembly;
             string CommonName = CommonAssembly.GetName().Name;
             string CommonInformationalVersion = CommonAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
             string CommonAuthors = CommonAssembly.GetCustomAttribute<AssemblyCompanyAttribute>().Company;
