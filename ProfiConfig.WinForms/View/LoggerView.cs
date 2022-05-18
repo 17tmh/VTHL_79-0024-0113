@@ -14,6 +14,7 @@ namespace ProfiConfig.WinForms.View
         internal void HookUp(LoggerViewModel loggerViewModel)
         {
             _header.Text = loggerViewModel.Header;
+            _text.Text = loggerViewModel.Text;
 
             loggerViewModel.PropertyChanged += (_, ea) =>
             {

@@ -47,10 +47,12 @@
             this._text.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this._text.BackColor = System.Drawing.SystemColors.Window;
             this._text.Location = new System.Drawing.Point(5, 30);
             this._text.Margin = new System.Windows.Forms.Padding(5);
             this._text.Multiline = true;
             this._text.Name = "_text";
+            this._text.ReadOnly = true;
             this._text.Size = new System.Drawing.Size(252, 237);
             this._text.TabIndex = 1;
             this._text.Text = "{{Text}}";

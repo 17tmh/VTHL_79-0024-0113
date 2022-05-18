@@ -16,6 +16,12 @@ namespace ProfiConfig.WinForms.View
 
         internal void HookUp(ToolsViewModel toolsViewModel)
         {
+            _serialPortComboBox.SetEnablePropertyThreadSafe(toolsViewModel.CanOpenSerialPort, false);
+            _closeClearButton.SetEnablePropertyThreadSafe(toolsViewModel.CanReset, false);
+            _newModuleButton.SetEnablePropertyThreadSafe(toolsViewModel.CanNewModule, false);
+            _infoButton.SetEnablePropertyThreadSafe(toolsViewModel.CanShowInfo, false);
+            _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
+
             toolsViewModel.ResetSerialPortDropDown += (_, _) => _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
 
             _serialPortComboBox.DropDown += (_, _) =>
@@ -39,22 +45,22 @@ namespace ProfiConfig.WinForms.View
             {
                 switch (ea.PropertyName)
                 {
-                    case "CanOpenSerialPort":
+                    case nameof(toolsViewModel.CanOpenSerialPort):
                         _serialPortComboBox.SetEnablePropertyThreadSafe(toolsViewModel.CanOpenSerialPort, false);
                         break;
-                    case "CanReset":
+                    case nameof(toolsViewModel.CanReset):
                         _closeClearButton.SetEnablePropertyThreadSafe(toolsViewModel.CanReset, false);
                         break;
-                    case "CanNewModule":
+                    case nameof(toolsViewModel.CanNewModule):
                         _newModuleButton.SetEnablePropertyThreadSafe(toolsViewModel.CanNewModule, false);
                         break;
-                    case "CanShowInfo":
+                    case nameof(toolsViewModel.CanShowInfo):
                         _infoButton.SetEnablePropertyThreadSafe(toolsViewModel.CanShowInfo, false);
                         break;
-                    case "CanSaveLogs":
+                    case nameof(toolsViewModel.CanSaveLogs):
                         _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
                         break;
-                    case "ErrorDetected":
+                    case nameof(toolsViewModel.ErrorDetected):
                         if (toolsViewModel.ErrorDetected)
                         {
                             lights1.SetCurrentColor(Lights.LightsColor.Red);
@@ -69,17 +75,6 @@ namespace ProfiConfig.WinForms.View
                         break;
                 }
             };
-
-            Init(toolsViewModel);
-        }
-
-        internal void Init(ToolsViewModel toolsViewModel)
-        {
-            _serialPortComboBox.SetEnablePropertyThreadSafe(toolsViewModel.CanOpenSerialPort, false);
-            _closeClearButton.SetEnablePropertyThreadSafe(toolsViewModel.CanReset, false);
-            _newModuleButton.SetEnablePropertyThreadSafe(toolsViewModel.CanNewModule, false);
-            _infoButton.SetEnablePropertyThreadSafe(toolsViewModel.CanShowInfo, false);
-            _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
         }
     }
 }
