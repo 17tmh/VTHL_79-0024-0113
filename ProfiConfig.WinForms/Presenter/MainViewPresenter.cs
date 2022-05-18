@@ -19,8 +19,6 @@ namespace ProfiConfig.WinForms.Presenter
         private readonly ReportingService _reportingService;
         private readonly CleanupService _cleanupService;
 
-        private bool _isHelping;
-
         public MainViewPresenter(MainView mainView,
                                  IMessageBoxDisplayService messageBoxDisplayService,
                                  ISessionService sessionService,
@@ -39,11 +37,8 @@ namespace ProfiConfig.WinForms.Presenter
             _reportingService = reportingService;
             _cleanupService = cleanupService;
 
-            _isHelping = false;
-
             _mainView.Shown += MainViewOnShown;
             _mainView.FormClosing += MainViewOnFormClosingAsync;
-            _mainView.HelpRequested += MainViewOnHelpRequested;
         }
 
         private async void MainViewOnFormClosingAsync(object sender, FormClosingEventArgs e)
@@ -60,17 +55,6 @@ namespace ProfiConfig.WinForms.Presenter
                 await Task.Delay(100); // Short break to make logging possible.
                 Application.Exit();
             }
-        }
-
-        private void MainViewOnHelpRequested(object sender, HelpEventArgs helpevent)
-        {
-            if (_isHelping == false)
-            {
-                _isHelping = true;
-                _messageBoxDisplayService.ShowInformation($"Click the info button to get help.");
-                _isHelping = false;
-            }
-            helpevent.Handled = true;
         }
 
         private void MainViewOnShown(object sender, EventArgs e)

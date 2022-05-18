@@ -74,7 +74,7 @@ namespace ProfiConfig.WinForms.View
             this._copyButton.Location = new System.Drawing.Point(3, 347);
             this._copyButton.Name = "_copyButton";
             this._copyButton.Size = new System.Drawing.Size(304, 24);
-            this._copyButton.TabIndex = 7;
+            this._copyButton.TabIndex = 2;
             this._copyButton.Text = "Copy to Clipboard";
             this._copyButton.UseVisualStyleBackColor = true;
             // 
@@ -84,7 +84,7 @@ namespace ProfiConfig.WinForms.View
             this._closeButton.Location = new System.Drawing.Point(3, 377);
             this._closeButton.Name = "_closeButton";
             this._closeButton.Size = new System.Drawing.Size(304, 24);
-            this._closeButton.TabIndex = 8;
+            this._closeButton.TabIndex = 1;
             this._closeButton.Text = "Close";
             this._closeButton.UseVisualStyleBackColor = true;
             // 
@@ -98,6 +98,7 @@ namespace ProfiConfig.WinForms.View
             this._infoTextBox.ReadOnly = true;
             this._infoTextBox.Size = new System.Drawing.Size(281, 261);
             this._infoTextBox.TabIndex = 9;
+            this._infoTextBox.TabStop = false;
             this._infoTextBox.Text = "{{info text}}";
             // 
             // InfoView

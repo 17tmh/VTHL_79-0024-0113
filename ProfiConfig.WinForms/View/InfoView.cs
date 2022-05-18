@@ -44,9 +44,6 @@ namespace ProfiConfig.WinForms.View
                                 $"{CommonInformationalVersion}\r\n" +
                                 $"{CommonAuthors}\r\n" +
                                 $"{CommonCopyright}";
-
-            // Handle the HelpRequested event, stop it from bubbling up.
-            HelpRequested += (_, hlpevent) => hlpevent.Handled = true;
         }
     }
 }

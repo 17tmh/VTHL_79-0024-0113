@@ -1,6 +1,4 @@
-﻿using ProfiConfig.Common.Services;
-using ProfiConfig.Common.TempCommand;
-using ProfiConfig.Common.ViewModel;
+﻿using ProfiConfig.Common.ViewModel;
 using ProfiConfig.WinForms.View.Utils;
 using System.Diagnostics;
 using System.IO.Ports;
@@ -23,81 +21,13 @@ namespace ProfiConfig.WinForms.View
             _serialPortComboBox.Items.AddRange(SerialPort.GetPortNames());
         }
 
-        public void WireLights(CleanupService cleanupService)
-        {
-            cleanupService.ErrorStateChanged += (_, _) =>
-            {
-                if (cleanupService.ErrorDetected)
-                {
-                    lights1.SetCurrentColor(Lights.LightsColor.Red);
-                }
-                else
-                {
-                    lights1.SetCurrentColor(Lights.LightsColor.Green);
-                }
-            };
-        }
-
-        public void WireControlsWithCommands(Dictionary<Type, IToolsCommand> commands)
-        {
-            WireComboBoxToCommand(_serialPortComboBox, commands[typeof(OpenSerialPortCommand)]);
-            WireButtonToCommand(_infoButton, commands[typeof(ShowInfoCommand)], null);
-            WireButtonToCommand(_closeClearButton, commands[typeof(ResetCommand)], null);
-            WireButtonToCommand(_newModuleButton, commands[typeof(NewModuleCommand)], null);
-            WireButtonToCommand(_saveLogsButton, commands[typeof(SaveLogsCommand)], null);
-        }
-
-        private static void WireComboBoxToCommand(ComboBox comboBox, IToolsCommand command)
-        {
-            command.PropertyChanged += (_, ea) =>
-            {
-                if (ea.PropertyName == "IsEnabled")
-                {
-                    comboBox.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-                }
-            };
-
-            comboBox.SelectedValueChanged += (_, _) => command.Execute(comboBox.SelectedItem);
-        }
-
-        private static void WireButtonToCommand(Button button, IToolsCommand command, object arg)
-        {
-            command.PropertyChanged += (_, ea) =>
-            {
-                if (ea.PropertyName == "IsEnabled")
-                {
-                    button.SetEnablePropertyThreadSafe(command.IsEnabled, false);
-                }
-            };
-
-            button.Click += (_, _) => command.Execute(arg);
-        }
-
-        //private static void WireIsEnabledSymmetric(IToolsCommand master, Control slave)
+        //// TODO: Make sure that this function is also called when opening the port fails.
+        //public void ResetSerialPortComboBoxText()
         //{
-        //    master.PropertyChanged += (_, ea) =>
-        //    {
-        //        if (ea.PropertyName == "IsEnabled")
-        //        {
-        //            slave.SetEnablePropertyThreadSafe(master.IsEnabled, false);
-        //        }
-        //    };
+        //    _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
         //}
 
-        // TODO: Make sure that this function is also called when opening the port fails.
-        public void ResetSerialPortComboBoxText()
-        {
-            _serialPortComboBox.Text = _serialPortComboBoxDefaultText;
-        }
 
-        internal void Init(ToolsViewModel toolsViewModel)
-        {
-            _serialPortComboBox.SetEnablePropertyThreadSafe(toolsViewModel.CanOpenSerialPort, false);
-            _closeClearButton.SetEnablePropertyThreadSafe(toolsViewModel.CanReset, false);
-            _newModuleButton.SetEnablePropertyThreadSafe(toolsViewModel.CanNewModule, false);
-            _infoButton.SetEnablePropertyThreadSafe(toolsViewModel.CanShowInfo, false);
-            _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
-        }
 
         internal void HookUp(ToolsViewModel toolsViewModel)
         {
@@ -126,6 +56,12 @@ namespace ProfiConfig.WinForms.View
                     case "CanSaveLogs":
                         _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
                         break;
+                    case "ErrorDetected":
+                        if (toolsViewModel.ErrorDetected)
+                            lights1.SetCurrentColor(Lights.LightsColor.Red);
+                        else
+                            lights1.SetCurrentColor(Lights.LightsColor.Green);
+                        break;
                     default:
                         Debug.Assert(false);
                         break;
@@ -133,6 +69,15 @@ namespace ProfiConfig.WinForms.View
             };
 
             Init(toolsViewModel);
+        }
+
+        internal void Init(ToolsViewModel toolsViewModel)
+        {
+            _serialPortComboBox.SetEnablePropertyThreadSafe(toolsViewModel.CanOpenSerialPort, false);
+            _closeClearButton.SetEnablePropertyThreadSafe(toolsViewModel.CanReset, false);
+            _newModuleButton.SetEnablePropertyThreadSafe(toolsViewModel.CanNewModule, false);
+            _infoButton.SetEnablePropertyThreadSafe(toolsViewModel.CanShowInfo, false);
+            _saveLogsButton.SetEnablePropertyThreadSafe(toolsViewModel.CanSaveLogs, false);
         }
     }
 }

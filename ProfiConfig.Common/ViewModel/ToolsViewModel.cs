@@ -11,6 +11,9 @@ namespace ProfiConfig.Common.ViewModel
 {
     public class ToolsViewModel : ViewModelBase
     {
+
+        //EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => toolsView.ResetSerialPortComboBoxText());
+
         private readonly ISerialConnection _serialProvider;
         private readonly IInfoService _infoViewService;
         private readonly CleanupService _cleanupService;
@@ -36,7 +39,20 @@ namespace ProfiConfig.Common.ViewModel
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanNewModule = true);
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanReset = true);
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => CanNewModule = false);
+
+            _cleanupService.ErrorStateChanged += (_, _) =>
+            {
+                if(cleanupService.ErrorDetected != ErrorDetected)
+                {
+                    ErrorDetected = cleanupService.ErrorDetected;
+                    RaisePropertyChanged("ErrorDetected");
+                }
+            };
         }
+
+
+        public bool ErrorDetected { get; private set; }
+
 
         private bool _canOpenSerialPort;
         private bool _canReset;
@@ -204,6 +220,9 @@ namespace ProfiConfig.Common.ViewModel
                                                       $"{statusLogFilePath}\r\n" +
                                                       $"{tps1UartLogFilePath}\r\n");
         }
+
+
+
 
     }
 }
