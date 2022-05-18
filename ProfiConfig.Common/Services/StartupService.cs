@@ -8,14 +8,12 @@ namespace ProfiConfig.Common.Services
 {
     public class StartupService
     {
-        //private readonly MainView _mainView;
         private readonly IMessageBoxDisplayService _messageBoxDisplayService;
         private readonly ISessionService _sessionService;
         private readonly Tps1BootLoaderService _tps1BootLoaderService;
         private readonly Tps1ConfigService _tps1ConfigService;
         private readonly Tps1UpdaterService _tps1UpdaterService;
         private readonly ReportingService _reportingService;
-        private readonly CleanupService _cleanupService;
         private readonly IApp _app;
 
         public StartupService(IMessageBoxDisplayService messageBoxDisplayService,
@@ -33,7 +31,6 @@ namespace ProfiConfig.Common.Services
             _tps1ConfigService = tps1ConfigService;
             _tps1UpdaterService = tps1UpdaterService;
             _reportingService = reportingService;
-            _cleanupService = cleanupService;
             _app = app;
         }
 
