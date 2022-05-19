@@ -11,7 +11,7 @@
         Task<bool> TryCancelOpen();
         Task<bool> TryCancelRead();
         Task<bool> TryClose(int timeout);
-        Task WriteFile(string filePath, IProgress<int> next10Percent, CancellationToken token);
+        Task WriteFile(string filePath, IProgress<int>? next10Percent, CancellationToken token);
         Task WriteLine(string line, CancellationToken token);
     }
 }

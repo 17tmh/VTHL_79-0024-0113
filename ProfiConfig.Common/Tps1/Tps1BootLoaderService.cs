@@ -44,7 +44,7 @@ namespace ProfiConfig.Common.Tps1
             }
         }
 
-        public async Task DownloadFile(Tps1BootLoaderFile file, int timeout, IProgress<int> next10Percent, CancellationToken token)
+        public async Task DownloadFile(Tps1BootLoaderFile file, int timeout, IProgress<int>? next10Percent, CancellationToken token)
         {
             int progressTimeout = 2000;
 

@@ -172,7 +172,7 @@ namespace ProfiConfig.Utils.Serial
             return false;
         }
 
-        public async Task WriteFile(string filePath, IProgress<int> next10Percent, CancellationToken token)
+        public async Task WriteFile(string filePath, IProgress<int>? next10Percent, CancellationToken token)
         {
             var lines = await File.ReadAllLinesAsync(filePath, CancellationToken.None);
             int counter = 0;
