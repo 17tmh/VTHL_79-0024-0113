@@ -14,14 +14,15 @@
 ## Todo
 - Maybe include an Installer project
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
-- Reconsider a (small) state machine for handling errors (and the traffic lights!) in the application in a more concise way.
-- Implement proper MVVM
 - Check the `Task List` in Visual Studio to find TODOs in the code
 
 ## New Release Instructions
 - Checkout new release branch.
-- Use `dotnet publish` with options for settings the correct version (this sets the version for *both* ProfiConfig.Common and ProfiConfig.WinForms):
-- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true -p:Version=1.2.3-whatever`
+- Update the Version tags in the csproj-files for all projects.
+- In particular remove the VersionSuffix for a relase!
+- Use `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
+- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
+- Ignore warning NETSDK117 (https://github.com/dotnet/sdk/issues/24269)
 
 ## Release V2.0.0 (not ready yet)
 - Splitting into two projects, with version numbers in sync (see "New Release Instructions") 
