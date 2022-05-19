@@ -11,7 +11,7 @@ namespace ProfiConfig.Utils.Events
 
         public void Publish<T>(T message) where T : IApplicationEvent
         {
-            if (subscriptions.TryGetValue(typeof(T), out List<object> subscribers))
+            if (subscriptions.TryGetValue(typeof(T), out List<object>? subscribers))
             {
                 // To Array creates a copy in case someone unsubscribes in their own handler
                 foreach (var subscriber in subscribers.ToArray())
@@ -32,7 +32,7 @@ namespace ProfiConfig.Utils.Events
 
         public void Unsubscribe<T>(Action<T> action) where T : IApplicationEvent
         {
-            if (subscriptions.TryGetValue(typeof(T), out List<object> subscribers))
+            if (subscriptions.TryGetValue(typeof(T), out List<object>? subscribers))
             {
                 lock (subscribers)
                 {
