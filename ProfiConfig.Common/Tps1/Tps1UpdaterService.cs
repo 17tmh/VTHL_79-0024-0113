@@ -12,17 +12,17 @@ namespace ProfiConfig.Common.Tps1
 
     public class Tps1UpdaterService
     {
-        private string _tps1UpdaterControlFilePath;
-        private string _updaterImageFilePath;
-        private string _targetImageFilePath;
-        private string _controlFileContentUpdater;
-        private string _controlFileContentTarget;
+        private string _tps1UpdaterControlFilePath = string.Empty;
+        private string _updaterImageFilePath = string.Empty;
+        private string _targetImageFilePath = string.Empty;
+        private string _controlFileContentUpdater = string.Empty;
+        private string _controlFileContentTarget = string.Empty;
 
         public void ConsumeSelectedDevice()
         {
-            _tps1UpdaterControlFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
-            _updaterImageFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
-            _targetImageFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
+            _tps1UpdaterControlFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
+            _updaterImageFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
+            _targetImageFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
 
             if (File.Exists(_tps1UpdaterControlFilePath))
             {

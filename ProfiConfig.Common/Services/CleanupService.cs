@@ -14,7 +14,7 @@ namespace ProfiConfig.Common.Services
         private readonly IApp _app;
 
         private bool _errorDetected;
-        public event EventHandler ErrorStateChanged;
+        public event EventHandler? ErrorStateChanged;
 
         public bool ErrorDetected
         {

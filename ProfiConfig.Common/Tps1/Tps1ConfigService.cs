@@ -10,7 +10,7 @@ namespace ProfiConfig.Common.Tps1
     {
         private readonly IPAddress _destinationIp;
         private readonly IPAddress _sourceIp;
-        private string _configXmlFilePath;
+        private string _configXmlFilePath = string.Empty;
 
         private readonly ReportingService _reportingService;
 
@@ -18,13 +18,13 @@ namespace ProfiConfig.Common.Tps1
         {
             _reportingService = reportingService;
 
-            _destinationIp = IPAddress.Parse(Common.Properties.Resources.Tps1ConfiguratorDestinationIp);
-            _sourceIp = IPAddress.Parse(Common.Properties.Resources.Tps1ConfiguratorSourceIp);
+            _destinationIp = IPAddress.Parse(Properties.Resources.Tps1ConfiguratorDestinationIp);
+            _sourceIp = IPAddress.Parse(Properties.Resources.Tps1ConfiguratorSourceIp);
         }
 
         public void ProcessSelectedDevice()
         {
-            _configXmlFilePath = Common.Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile;
+            _configXmlFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile;
         }
 
         public void ValidateFiles()
@@ -47,10 +47,12 @@ namespace ProfiConfig.Common.Tps1
 
             try
             {
-                using Process process = Process.Start(info);
+                using Process? process = Process.Start(info);
+                if (process == null)
+                    throw new Tps1Exception("Could not start FsProg.exe.");
                 await process.WaitForExitAsync(linkedCts.Token);
                 if (process.ExitCode != 0)
-                    throw new Tps1Exception($"FsProg ended with error: {process.ExitCode}");
+                    throw new Tps1Exception($"FsProg.exe ended with error: {process.ExitCode}");
             }
             catch (Exception)
             {

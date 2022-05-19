@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -8,9 +9,12 @@ namespace ProfiConfig.Common.Services
     public class ReportingService
     {
         public int CurrentOrderId { get; private set; }
+        [AllowNull]
         public string CurrentOrderReportFilePath { get; private set; }
+        [AllowNull]
         public OrderReport CurrentOrderReport { get; private set; }
         public bool IsNewReport { get; private set; }
+        [AllowNull]
         public ModuleReport CurrentModuleReport { get; private set; }
 
         public ReportingService()

@@ -23,7 +23,6 @@ namespace ProfiConfig.Common.Services
                               Tps1ConfigService tps1ConfigService,
                               Tps1UpdaterService tps1UpdaterService,
                               ReportingService reportingService,
-                              CleanupService cleanupService,
                               IApp app)
         {
             _messageBoxDisplayService = messageBoxDisplayService;

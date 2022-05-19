@@ -1,12 +1,14 @@
 ﻿using NUnit.Framework;
 using ProfiConfig.Common.Handlers;
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Common.Model
 {
     [TestFixture]
     public class OrderReportTests
     {
+        [AllowNull]
         private OrderReport _orderReport;
 
         [SetUp]
