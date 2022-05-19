@@ -13,7 +13,7 @@
 	<BuildTimestamp>$([System.DateTime]::Now.ToString("yyyyMMdd.HHmmss"))</BuildTimestamp>
 	<VersionPrefix>2.0.0</VersionPrefix>
 	<!--Remove or comment out VersionSuffix for release.-->
-	<VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix>
+	<!--<VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix>-->
   </PropertyGroup>
 
   <ItemGroup>
