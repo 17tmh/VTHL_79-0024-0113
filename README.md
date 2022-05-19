@@ -22,13 +22,14 @@
 - In particular remove the VersionSuffix for a relase!
 - Use `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
 - `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
-- Ignore warning NETSDK117 (https://github.com/dotnet/sdk/issues/24269)
+- Note: Ignore warning NETSDK117 (https://github.com/dotnet/sdk/issues/24269)
 
 ## Release V2.0.0 (not ready yet)
-- Splitting into two projects, with version numbers in sync (see "New Release Instructions") 
-  - ProfiConfig.Common
-  - ProfiCOnfig.WinForms
-- MVVM
+- Splitting solution into three projects, with version numbers in sync
+  - ProfiConfig.WinForms (WinForms UI)
+  - ProfiConfig.Common (Business logic)
+  - ProfiConfig.Utils (Code that is ProfiConfig-unrelated)
+- MVVM architecture (ready for WPF UI)
 
 ## Release V1.0.0
 ### Run test
