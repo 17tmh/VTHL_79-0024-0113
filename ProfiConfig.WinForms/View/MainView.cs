@@ -24,7 +24,7 @@ namespace ProfiConfig.WinForms.View
         }
 
         public ToolsView GetToolsView() => _toolsView;
-        public  LoggerView GetStatusLoggerView() => _statusLoggerView;
+        public LoggerView GetStatusLoggerView() => _statusLoggerView;
         public LoggerView GetTps1UartLoggerView() => _tps1UartLoggerView;
 
         private void MainView_Shown(object sender, EventArgs e)

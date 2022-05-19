@@ -56,7 +56,7 @@ namespace ProfiConfig.WinForms
             var _startupService = new StartupService(_messageBoxDisplayService, _sessionService, _tps1BootLoaderService, _tps1ConfigService, _tps1UpdaterService, _reportingService, _cleanupService, _appService);
 
             var _mainView = new MainView(_messageBoxDisplayService, _cleanupService, _startupService);
-            var _statusLoggerViewModel =  new StatusLoggerViewModel();
+            var _statusLoggerViewModel = new StatusLoggerViewModel();
             var _tps1UartLoggerViewModel = new Tps1UartLoggerViewModel();
 
             var _toolsViewModel = new ToolsViewModel(_serialProvider,

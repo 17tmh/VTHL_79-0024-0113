@@ -18,7 +18,7 @@ namespace ProfiConfig.Common.ViewModel
 
         protected void TextAppendLine(string s)
         {
-            if(!string.IsNullOrEmpty(s))
+            if (!string.IsNullOrEmpty(s))
             {
                 _text.AppendLine(s);
                 RaisePropertyChanged(nameof(Text));
