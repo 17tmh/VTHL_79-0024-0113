@@ -2,7 +2,7 @@
 
 namespace ProfiConfig.Common.ViewModel
 {
-    public abstract class LoggerViewModel : ViewModelBase
+    public abstract class LoggerViewModelBase : ViewModelBase
     {
 
         private readonly StringBuilder _text = new(string.Empty);
@@ -11,7 +11,7 @@ namespace ProfiConfig.Common.ViewModel
 
         public string Header { get; }
 
-        public LoggerViewModel(string header)
+        public LoggerViewModelBase(string header)
         {
             Header = header;
         }

@@ -11,7 +11,7 @@ namespace ProfiConfig.WinForms.View
             InitializeComponent();
         }
 
-        internal void HookUp(LoggerViewModel loggerViewModel)
+        internal void HookUp(LoggerViewModelBase loggerViewModel)
         {
             _header.Text = loggerViewModel.Header;
             _text.Text = loggerViewModel.Text;

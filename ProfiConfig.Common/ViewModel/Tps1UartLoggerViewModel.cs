@@ -2,7 +2,7 @@
 
 namespace ProfiConfig.Common.ViewModel
 {
-    public class Tps1UartLoggerViewModel : LoggerViewModel
+    public class Tps1UartLoggerViewModel : LoggerViewModelBase
     {
         public Tps1UartLoggerViewModel() : base("TPS1 UART Log")
         {

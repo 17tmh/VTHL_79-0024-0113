@@ -2,7 +2,7 @@
 
 namespace ProfiConfig.Common.ViewModel
 {
-    public class StatusLoggerViewModel : LoggerViewModel
+    public class StatusLoggerViewModel : LoggerViewModelBase
     {
         public StatusLoggerViewModel() : base("ProfiConfig Status Log")
         {
