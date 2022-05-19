@@ -2,6 +2,6 @@
 {
     public static class UInt16Extensions
     {
-        public static string ToFourDigitHex(this ushort value) => value.ToString("X4");
+        public static string ToFourDigitHex(this UInt16 value) => value.ToString("X4");
     }
 }
