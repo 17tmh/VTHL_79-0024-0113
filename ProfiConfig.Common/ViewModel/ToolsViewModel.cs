@@ -181,7 +181,7 @@ namespace ProfiConfig.Common.ViewModel
                 CanNewModule = false;
                 EventAggregator.Instance.Publish(new StatusEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
-                CanNewModule = false;
+                CanNewModule = true;
             }
             catch (OperationCanceledException ex)
             {
