@@ -1,6 +1,6 @@
-﻿namespace ProfiConfig.Utils.ExtensionMethods
+﻿namespace ProfiConfig.Utils.Extensions
 {
-    public static class ByteExtensionMethods
+    public static class ByteExtensions
     {
         public static string ToHex(this byte value) => value.ToString("X2");
     }

@@ -1,6 +1,6 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Utils.Exceptions;
-using ProfiConfig.Utils.ExtensionMethods;
+using ProfiConfig.Utils.Extensions;
 
 namespace ProfiConfig.Common.Tps1
 {

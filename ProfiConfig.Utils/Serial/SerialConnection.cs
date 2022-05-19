@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Utils.Exceptions;
-using ProfiConfig.Utils.ExtensionMethods;
+using ProfiConfig.Utils.Extensions;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;

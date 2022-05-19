@@ -1,9 +1,9 @@
 ﻿using ProfiConfig.Utils.Exceptions;
 using System.Diagnostics;
 
-namespace ProfiConfig.Utils.ExtensionMethods
+namespace ProfiConfig.Utils.Extensions
 {
-    public static class TaskExtensionMethods
+    public static class TaskExtensions
     {
         /// <summary>
         /// Source with important explanations:

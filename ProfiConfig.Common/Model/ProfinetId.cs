@@ -1,4 +1,4 @@
-﻿using ProfiConfig.Utils.ExtensionMethods;
+﻿using ProfiConfig.Utils.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;

@@ -1,6 +1,6 @@
-﻿namespace ProfiConfig.Utils.ExtensionMethods
+﻿namespace ProfiConfig.Utils.Extensions
 {
-    public static class ArrayExtensionMethods
+    public static class ArrayExtensions
     {
         public static T[] SubArray<T>(this T[] sourceArray, int offset, int length)
         {

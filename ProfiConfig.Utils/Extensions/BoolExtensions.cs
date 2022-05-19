@@ -1,6 +1,6 @@
-﻿namespace ProfiConfig.Utils.ExtensionMethods
+﻿namespace ProfiConfig.Utils.Extensions
 {
-    public static class BoolExtensionMethods
+    public static class BoolExtensions
     {
         public static int ToInt(this bool value) => value ? 1 : 0;
 
