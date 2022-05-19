@@ -9,6 +9,9 @@ namespace ProfiConfig.Common.ViewModel
 
         public string Text { get { return _text.ToString(); } }
 
+        // Helper property for WinForm
+        public string LatelyAppended { get; private set; } = string.Empty;
+
         public string Header { get; }
 
         public LoggerViewModelBase(string header)
@@ -21,6 +24,7 @@ namespace ProfiConfig.Common.ViewModel
             if (!string.IsNullOrEmpty(s))
             {
                 _text.AppendLine(s);
+                LatelyAppended = s + "\r\n";
                 RaisePropertyChanged(nameof(Text));
             }
         }
@@ -30,6 +34,7 @@ namespace ProfiConfig.Common.ViewModel
             if (!string.IsNullOrEmpty(s))
             {
                 _text.Append(s);
+                LatelyAppended = s;
                 RaisePropertyChanged(nameof(Text));
             }
         }

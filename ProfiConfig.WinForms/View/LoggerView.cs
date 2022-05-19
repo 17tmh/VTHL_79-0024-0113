@@ -21,8 +21,9 @@ namespace ProfiConfig.WinForms.View
                 switch (ea.PropertyName)
                 {
                     case nameof(loggerViewModel.Text):
-                        _text.SetTextThreadSafe(loggerViewModel.Text, false);
-                        _text.ScrollToEndThreadSafe(false);
+                        //_text.SetTextThreadSafe(loggerViewModel.Text, false);
+                        //_text.ScrollToEndThreadSafe(false);
+                        _text.AppendText(loggerViewModel.LatelyAppended);
                         break;
                     default:
                         Debug.Assert(false);
