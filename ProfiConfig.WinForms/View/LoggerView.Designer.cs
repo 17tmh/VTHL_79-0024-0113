@@ -53,6 +53,7 @@
             this._text.Multiline = true;
             this._text.Name = "_text";
             this._text.ReadOnly = true;
+            this._text.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._text.Size = new System.Drawing.Size(252, 237);
             this._text.TabIndex = 1;
             this._text.Text = "{{Text}}";
