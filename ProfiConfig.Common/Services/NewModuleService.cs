@@ -2,6 +2,7 @@
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Events;
 
 namespace ProfiConfig.Common.Services
 {
@@ -60,7 +61,7 @@ namespace ProfiConfig.Common.Services
             try
             {
                 NewModuleMode mode = _getNewModuleModeService.GetMode();
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Selected Mode: {mode}"));
+                EventAggregator.Instance.Publish(new StatusEvent($"Selected Mode: {mode}"));
                 if (mode == NewModuleMode.FullInit)
                 {
                     CurrentSettingsHandler.ValidateSerialLeft();
@@ -130,21 +131,21 @@ namespace ProfiConfig.Common.Services
 
         private void WriteReports()
         {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Success! Writing reports and updating settings."));
+            EventAggregator.Instance.Publish(new StatusEvent("Success! Writing reports and updating settings."));
             _reportingService.UpdateOrderReport();
             _reportingService.WriteModuleReport();
         }
 
         private async Task SendTarget(CancellationToken token)
         {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Create file for target."));
+            EventAggregator.Instance.Publish(new StatusEvent("Create file for target."));
             await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Target, token);
             await _tps1SerialParser.WaitTps1SuccessfulConfiguration(20000, token);
         }
 
         private async Task SendUpdater(CancellationToken token)
         {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Create file for updater."));
+            EventAggregator.Instance.Publish(new StatusEvent("Create file for updater."));
             await _tps1UpdaterService.WriteControlFileAsync(Tps1UpdaterSelector.Updater, token);
             await _tps1SerialParser.WaitTps1ExpectsTargetImage(20000, token);
         }
@@ -152,36 +153,36 @@ namespace ProfiConfig.Common.Services
         private async Task Config(CancellationToken token)
         {
             if (await _tps1ConfigService.CanPingTps1Async(token))
-                EventAggregator.Instance.Publish(new LogInfoEvent("Can ping Tps1! Sending configuration now."));
+                EventAggregator.Instance.Publish(new StatusEvent("Can ping Tps1! Sending configuration now."));
             else
                 throw new Tps1Exception("Cannot ping Tps1!");
 
             await _tps1ConfigService.SendConfigAsync(20000, token);
             await _tps1SerialParser.WaitTps1ExpectsUpdaterImage(20000, token);
-            EventAggregator.Instance.Publish(new LogInfoEvent("Configuration success!"));
+            EventAggregator.Instance.Publish(new StatusEvent("Configuration success!"));
         }
 
         private async Task Starter(CancellationToken token)
         {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"Starter\"."));
+            EventAggregator.Instance.Publish(new StatusEvent("Download and execute \"Starter\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.Starter, 30000, null, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
-            EventAggregator.Instance.Publish(new LogInfoEvent("Waiting until Tps1 is ready for configuration."));
+            EventAggregator.Instance.Publish(new StatusEvent("Waiting until Tps1 is ready for configuration."));
             await _tps1SerialParser.WaitTps1ExpectsConfiguration(15000, token);
         }
 
         private async Task EraseFlash(CancellationToken token)
         {
-            EventAggregator.Instance.Publish(new LogInfoEvent("Download and execute \"EraseFlash\"."));
+            EventAggregator.Instance.Publish(new StatusEvent("Download and execute \"EraseFlash\"."));
             await _tps1BootLoaderService.PerformMotorolaSrecFileDownload(100, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.DownloadFile(Tps1BootLoaderFile.EraseFlash, 30000, null, token);
             await Task.Delay(500, CancellationToken.None);
             await _tps1BootLoaderService.StartDownloadedProgram(100, token);
-            EventAggregator.Instance.Publish(new LogInfoEvent("Waiting to reenter bootloader."));
+            EventAggregator.Instance.Publish(new StatusEvent("Waiting to reenter bootloader."));
             await _tps1SerialParser.WaitTps1EnteredBootloader(15000, token);
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace ProfiConfig.Common.Events
+﻿using ProfiConfig.Utils.Events;
+
+namespace ProfiConfig.Common.Events
 {
     public class SerialOpenedEvent : IApplicationEvent
     {

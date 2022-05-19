@@ -1,6 +1,6 @@
 ﻿using System.Collections.Concurrent;
 
-namespace ProfiConfig.Common.Events
+namespace ProfiConfig.Utils.Events
 {
     public class EventAggregator : IEventAggregator
     {

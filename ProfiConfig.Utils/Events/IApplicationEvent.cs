@@ -1,4 +1,4 @@
-﻿namespace ProfiConfig.Common.Events
+﻿namespace ProfiConfig.Utils.Events
 {
     public interface IApplicationEvent
     {

@@ -2,6 +2,7 @@
 using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
@@ -35,7 +36,7 @@ namespace ProfiConfig.Common.ViewModel
             _statusLoggerViewModel = statusLoggerViewModel;
             _tps1UartLoggerViewModel = tps1UartLoggerViewModel;
 
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(_ => CanOpenSerialPort = true);
+            EventAggregator.Instance.Subscribe<InitCompleteEvent>(_ => CanOpenSerialPort = true);
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanNewModule = true);
             EventAggregator.Instance.Subscribe<SerialOpenedEvent>(_ => CanReset = true);
             EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => CanNewModule = false);
@@ -114,11 +115,11 @@ namespace ProfiConfig.Common.ViewModel
             {
                 CanOpenSerialPort = false;
                 var baudrate = int.Parse(Properties.Resources.Tps1UartBaudrate);
-                var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new LogInfoEvent("Please wait...")));
+                var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new StatusEvent("Please wait...")));
                 var onDataReceived = new Action<byte[]>(
                 array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));
 
-                EventAggregator.Instance.Publish(new LogInfoEvent($"Try to open serial port {port}"));
+                EventAggregator.Instance.Publish(new StatusEvent($"Try to open serial port {port}"));
                 await _serialConnection.Open(port, baudrate, 300, onProgress);
                 EventAggregator.Instance.Publish(new SerialOpenedEvent(port));
 
@@ -129,7 +130,7 @@ namespace ProfiConfig.Common.ViewModel
                 if (!IsExpectedException(ex))
                     throw;
 
-                EventAggregator.Instance.Publish(new LogInfoEvent(GetExceptionMessage(ex, port)));
+                EventAggregator.Instance.Publish(new StatusEvent(GetExceptionMessage(ex, port)));
             }
             finally
             {
@@ -178,24 +179,24 @@ namespace ProfiConfig.Common.ViewModel
             try
             {
                 CanNewModule = false;
-                EventAggregator.Instance.Publish(new LogInfoEvent("\r\n### New module: Start. ###"));
+                EventAggregator.Instance.Publish(new StatusEvent("\r\n### New module: Start. ###"));
                 await _newModuleService.Run();
                 CanNewModule = false;
             }
             catch (OperationCanceledException ex)
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent(ex.Message));
+                EventAggregator.Instance.Publish(new StatusEvent(ex.Message));
                 CanNewModule = true;
             }
             catch (Exception ex) when (ex is InvalidOperationException ||
                                        ex is TimeoutException ||
                                        ex is Tps1Exception)
             {
-                EventAggregator.Instance.Publish(new LogErrorEvent(ex.Message));
+                EventAggregator.Instance.Publish(new ErrorEvent(ex.Message));
             }
             finally
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent("### New module: Finished. ###"));
+                EventAggregator.Instance.Publish(new StatusEvent("### New module: Finished. ###"));
             }
         }
         public void ShowInfo()

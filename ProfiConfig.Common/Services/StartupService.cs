@@ -2,6 +2,7 @@
 using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Exceptions;
 
 namespace ProfiConfig.Common.Services
@@ -53,11 +54,11 @@ namespace ProfiConfig.Common.Services
                 GetSessionInformation();
                 SetUpOrderReport();
                 InitTps1Services();
-                EventAggregator.Instance.Publish(new InitializationCompletedEvent());
+                EventAggregator.Instance.Publish(new InitCompleteEvent());
             }
             catch (Exception ex)
             {
-                EventAggregator.Instance.Publish(new LogErrorEvent());
+                EventAggregator.Instance.Publish(new ErrorEvent(string.Empty));
                 _messageBoxDisplayService.ShowError(ex.Message);
                 _app.Exit();
             }

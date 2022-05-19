@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Utils.Events;
 
 namespace ProfiConfig.Common.ViewModel
 {

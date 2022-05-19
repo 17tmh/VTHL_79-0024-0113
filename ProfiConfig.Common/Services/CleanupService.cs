@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
 
@@ -38,7 +39,7 @@ namespace ProfiConfig.Common.Services
             _messageBoxDisplayService = messageBoxDisplayService;
             _app = app;
 
-            EventAggregator.Instance.Subscribe<LogErrorEvent>(_ => ErrorDetected = true);
+            EventAggregator.Instance.Subscribe<ErrorEvent>(_ => ErrorDetected = true);
         }
 
         public async Task Reset()
@@ -76,7 +77,7 @@ namespace ProfiConfig.Common.Services
 
             if (await _serialConnection.TryCancelRead())
             {
-                EventAggregator.Instance.Publish(new LogInfoEvent("Reading stopped..."));
+                EventAggregator.Instance.Publish(new StatusEvent("Reading stopped..."));
             }
 
             if (await _serialConnection.TryClose(500))

@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Utils.Events;
 
 namespace ProfiConfig.Common.ViewModel
 {
@@ -11,25 +12,15 @@ namespace ProfiConfig.Common.ViewModel
 
         private void SetUpStatusLog()
         {
-            EventAggregator.Instance.Subscribe<InitializationCompletedEvent>(
-                _ => TextAppendLine(GetWelcomeMessage()));
+            EventAggregator.Instance.Subscribe<InitCompleteEvent>(_ => TextAppendLine(GetWelcomeMessage()));
 
-            EventAggregator.Instance.Subscribe<LogInfoEvent>(
-                ea => TextAppendLine(ea.Message));
+            EventAggregator.Instance.Subscribe<StatusEvent>(ea => TextAppendLine(ea.Message));
 
-            EventAggregator.Instance.Subscribe<LogErrorEvent>(ea =>
-            {
-                if (ea is not null)
-                {
-                    TextAppendLine(ea.Message);
-                }
-            });
+            EventAggregator.Instance.Subscribe<ErrorEvent>(ea => TextAppendLine(ea.Message));
 
-            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(
-                ea => TextAppendLine($"Opened serial port {ea.Port}."));
+            EventAggregator.Instance.Subscribe<SerialOpenedEvent>(ea => TextAppendLine($"Opened serial port {ea.Port}."));
 
-            EventAggregator.Instance.Subscribe<SerialClosedEvent>(
-                _ => TextAppendLine($"Closed serial port."));
+            EventAggregator.Instance.Subscribe<SerialClosedEvent>(_ => TextAppendLine($"Closed serial port."));
         }
 
         private static string GetWelcomeMessage()
