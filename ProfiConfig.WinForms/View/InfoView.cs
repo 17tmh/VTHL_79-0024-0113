@@ -1,5 +1,5 @@
 ﻿using ProfiConfig.Common.Services;
-using System.Reflection;
+using ProfiConfig.Utils;
 
 namespace ProfiConfig.WinForms.View
 {
@@ -21,35 +21,43 @@ namespace ProfiConfig.WinForms.View
             string HlelNumber = Common.Properties.Resources.ProductHlelNumber;
             string SupportInfo = Common.Properties.Resources.ProductSupportInfo;
 
-            Assembly UiAssembly = typeof(MainView).Assembly;
-            string UiName = UiAssembly.GetName().Name;
-            string UiInformationalVersion = UiAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
-            string UiAuthors = UiAssembly.GetCustomAttribute<AssemblyCompanyAttribute>().Company;
-            string UiCopyright = UiAssembly.GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
+            Misc.GetAssemblyMetadata(typeof(MainView), out string UiName,
+                                                       out string UiInformationalVersion,
+                                                       out string UiAuthors,
+                                                       out string UiCopyright);
 
-            Assembly CommonAssembly = typeof(NewModuleService).Assembly;
-            string CommonName = CommonAssembly.GetName().Name;
-            string CommonInformationalVersion = CommonAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
-            string CommonAuthors = CommonAssembly.GetCustomAttribute<AssemblyCompanyAttribute>().Company;
-            string CommonCopyright = CommonAssembly.GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
+            Misc.GetAssemblyMetadata(typeof(NewModuleService), out string CommonName,
+                                                               out string CommonInformationalVersion,
+                                                               out string CommonAuthors,
+                                                               out string CommonCopyright);
+
+            Misc.GetAssemblyMetadata(typeof(Misc), out string UtilsName,
+                                                   out string UtilsInformationalVersion,
+                                                   out string UtilsAuthors,
+                                                   out string UtilsCopyright);
 
             _infoTextBox.Text = $"Product Name: {ProductName}\r\n" +
                                 $"Product HL-EL-Number: {HlelNumber}\r\n" +
                                 $"Contact {SupportInfo} for support.\r\n" +
                                 $"\r\n" +
-                                $"User Interface:\r\n" +
+                                $"Application:\r\n" +
                                 $"===============\r\n" +
                                 $"{UiName}\r\n" +
-                                $"{UiInformationalVersion}\r\n" +
+                                $"Version: {UiInformationalVersion}\r\n" +
                                 $"{UiAuthors}\r\n" +
                                 $"{UiCopyright}\r\n" +
                                 $"\r\n" +
-                                $"Library:\r\n" +
+                                $"Class libraries:\r\n" +
                                 $"===============\r\n" +
                                 $"{CommonName}\r\n" +
-                                $"{CommonInformationalVersion}\r\n" +
+                                $"Version: {CommonInformationalVersion}\r\n" +
                                 $"{CommonAuthors}\r\n" +
-                                $"{CommonCopyright}";
+                                $"{CommonCopyright}\r\n" +
+                                $"\r\n" +
+                                $"{UtilsName}\r\n" +
+                                $"Version: {UtilsInformationalVersion}\r\n" +
+                                $"{UtilsAuthors}\r\n" +
+                                $"{UtilsCopyright}";
         }
     }
 }
