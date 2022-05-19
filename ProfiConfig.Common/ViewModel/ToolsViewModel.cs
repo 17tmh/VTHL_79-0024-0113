@@ -2,6 +2,7 @@
 using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
+using ProfiConfig.Utils;
 using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Serial;
@@ -48,10 +49,24 @@ namespace ProfiConfig.Common.ViewModel
                 if (cleanupService.ErrorDetected != ErrorDetected)
                 {
                     ErrorDetected = cleanupService.ErrorDetected;
-                    RaisePropertyChanged("ErrorDetected");
+                    RaisePropertyChanged(nameof(_cleanupService.ErrorDetected));
                 }
             };
+
+            OpenSerialPortCommand = new DelegateCommand(OpenSerialPortAsync, _ => CanOpenSerialPort);
+            ResetCommand = new DelegateCommand(Reset, _ => CanReset);
+            NewModuleCommand = new DelegateCommand(NewModule, _ => CanNewModule);
+            SaveLogsCommand = new DelegateCommand(SaveLogs, _ => CanSaveLogs);
+            ShowInfoCommand = new DelegateCommand(ShowInfo, _ => CanShowInfo);
         }
+
+        // Already implement commands for future WPF application.
+        public DelegateCommand OpenSerialPortCommand { get; }
+        public DelegateCommand ResetCommand { get; }
+        public DelegateCommand NewModuleCommand { get; }
+        public DelegateCommand SaveLogsCommand { get; }
+        public DelegateCommand ShowInfoCommand { get; }
+
 
         public string[] AvailablePorts { get { return _serialConnection.AvailablePorts; } }
         public event EventHandler? ResetSerialPortDropDown;
@@ -64,52 +79,60 @@ namespace ProfiConfig.Common.ViewModel
 
         public bool CanOpenSerialPort
         {
-            get { return _canOpenSerialPort; }
+            get => _canOpenSerialPort;
             protected set
             {
                 if (_canOpenSerialPort != value)
                 {
                     _canOpenSerialPort = value;
+
                     RaisePropertyChanged();
-                    RaisePropertyChanged("CanSaveLogs");
-                    RaisePropertyChanged("CanShowInfo");
+                    RaisePropertyChanged(nameof(CanSaveLogs));
+                    RaisePropertyChanged(nameof(CanShowInfo));
+
+                    OpenSerialPortCommand.RaiseCanExecuteChanged();
+                    SaveLogsCommand.RaiseCanExecuteChanged();
+                    ShowInfoCommand.RaiseCanExecuteChanged();
                 }
             }
         }
 
         public bool CanReset
         {
-            get { return _canReset; }
+            get => _canReset;
             protected set
             {
                 if (_canReset != value)
                 {
                     _canReset = value;
                     RaisePropertyChanged();
+                    ResetCommand.RaiseCanExecuteChanged();
                 }
             }
         }
 
         public bool CanNewModule
         {
-            get { return _canNewModule; }
+            get => _canNewModule;
             protected set
             {
                 if (_canNewModule != value)
                 {
                     _canNewModule = value;
                     RaisePropertyChanged();
+                    NewModuleCommand.RaiseCanExecuteChanged();
                 }
             }
         }
 
-        public bool CanSaveLogs { get { return CanOpenSerialPort; } }
-        public bool CanShowInfo { get { return CanOpenSerialPort; } }
+        public bool CanSaveLogs { get => CanOpenSerialPort; }
+        public bool CanShowInfo { get => CanOpenSerialPort; }
 
-        public async void OpenSerialPort(object argument)
+        public async void OpenSerialPortAsync(object? argument)
         {
             Debug.Assert(CanOpenSerialPort);
-            string port = (string)argument;
+
+            string port = argument != null ? (string)argument : string.Empty;
 
             try
             {
@@ -164,7 +187,7 @@ namespace ProfiConfig.Common.ViewModel
             }
         }
 
-        public async void Reset()
+        public async void Reset(object? _)
         {
             Debug.Assert(CanReset);
             CanReset = false;
@@ -172,7 +195,7 @@ namespace ProfiConfig.Common.ViewModel
         }
 
 
-        public async void NewModule()
+        public async void NewModule(object? _)
         {
             Debug.Assert(CanNewModule);
 
@@ -199,13 +222,13 @@ namespace ProfiConfig.Common.ViewModel
                 EventAggregator.Instance.Publish(new StatusEvent("### New module: Finished. ###"));
             }
         }
-        public void ShowInfo()
+        public void ShowInfo(object? _)
         {
             Debug.Assert(CanShowInfo);
             _infoViewService.ShowInfo();
         }
 
-        public void SaveLogs()
+        public void SaveLogs(object? _)
         {
             Debug.Assert(CanSaveLogs);
 
@@ -224,5 +247,8 @@ namespace ProfiConfig.Common.ViewModel
                                                       $"{statusLogFilePath}\r\n" +
                                                       $"{tps1UartLogFilePath}\r\n");
         }
+
+
+
     }
 }

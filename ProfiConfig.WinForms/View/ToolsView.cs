@@ -33,13 +33,13 @@ namespace ProfiConfig.WinForms.View
             _serialPortComboBox.DropDownClosed += (_, _) =>
             {
                 if (_serialPortComboBox.SelectedItem != null)
-                    toolsViewModel.OpenSerialPort(_serialPortComboBox.SelectedItem);
+                    toolsViewModel.OpenSerialPortAsync(_serialPortComboBox.SelectedItem);
             };
 
-            _closeClearButton.Click += (_, _) => toolsViewModel.Reset();
-            _newModuleButton.Click += (_, _) => toolsViewModel.NewModule();
-            _infoButton.Click += (_, _) => toolsViewModel.ShowInfo();
-            _saveLogsButton.Click += (_, _) => toolsViewModel.SaveLogs();
+            _closeClearButton.Click += (_, _) => toolsViewModel.Reset(null);
+            _newModuleButton.Click += (_, _) => toolsViewModel.NewModule(null);
+            _infoButton.Click += (_, _) => toolsViewModel.ShowInfo(null);
+            _saveLogsButton.Click += (_, _) => toolsViewModel.SaveLogs(null);
 
             toolsViewModel.PropertyChanged += (_, ea) =>
             {

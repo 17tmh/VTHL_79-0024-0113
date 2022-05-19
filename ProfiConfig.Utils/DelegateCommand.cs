@@ -4,12 +4,12 @@ namespace ProfiConfig.Utils
 {
     public class DelegateCommand : ICommand
     {
-        private readonly Action _execute;
-        private readonly Func<bool>? _canExecute;
+        private readonly Action<object?> _execute;
+        private readonly Func<object?, bool>? _canExecute;
 
         public event EventHandler? CanExecuteChanged;
 
-        public DelegateCommand(Action execute, Func<bool>? canExecute = null)
+        public DelegateCommand(Action<object?> execute, Func<object?, bool>? canExecute = null)
         {
             _execute = execute;
             _canExecute = canExecute;
@@ -22,12 +22,12 @@ namespace ProfiConfig.Utils
 
         public bool CanExecute(object? parameter)
         {
-            return _canExecute == null ? true : _canExecute();
+            return _canExecute == null ? true : _canExecute.Invoke(parameter);
         }
 
         public void Execute(object? parameter)
         {
-            _execute();
+            _execute.Invoke(parameter);
         }
     }
 }
