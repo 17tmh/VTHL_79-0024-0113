@@ -1,6 +1,5 @@
 ﻿using ProfiConfig.Common.ViewModel;
 using ProfiConfig.WinForms.UiUtils;
-using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.View
 {
@@ -18,16 +17,9 @@ namespace ProfiConfig.WinForms.View
 
             loggerViewModel.PropertyChanged += (_, ea) =>
             {
-                switch (ea.PropertyName)
+                if (ea.PropertyName == nameof(loggerViewModel.LastAppendedText))
                 {
-                    case nameof(loggerViewModel.Text):
-                        //_text.SetTextThreadSafe(loggerViewModel.Text, false);
-                        //_text.ScrollToEndThreadSafe(false);
-                        _text.AppendText(loggerViewModel.LatelyAppended);
-                        break;
-                    default:
-                        Debug.Assert(false);
-                        break;
+                    _text.AppendThreadSafe(loggerViewModel.LastAppendedText, false);
                 }
             };
         }

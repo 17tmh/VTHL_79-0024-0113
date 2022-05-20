@@ -10,7 +10,7 @@ namespace ProfiConfig.Common.ViewModel
         public string Text { get { return _text.ToString(); } }
 
         // Helper property for WinForm
-        public string LatelyAppended { get; private set; } = string.Empty;
+        public string LastAppendedText { get; private set; } = string.Empty;
 
         public string Header { get; }
 
@@ -24,8 +24,9 @@ namespace ProfiConfig.Common.ViewModel
             if (!string.IsNullOrEmpty(s))
             {
                 _text.AppendLine(s);
-                LatelyAppended = s + "\r\n";
+                LastAppendedText = s + "\r\n";
                 RaisePropertyChanged(nameof(Text));
+                RaisePropertyChanged(nameof(LastAppendedText));
             }
         }
 
@@ -34,8 +35,9 @@ namespace ProfiConfig.Common.ViewModel
             if (!string.IsNullOrEmpty(s))
             {
                 _text.Append(s);
-                LatelyAppended = s;
+                LastAppendedText = s;
                 RaisePropertyChanged(nameof(Text));
+                RaisePropertyChanged(nameof(LastAppendedText));
             }
         }
     }
