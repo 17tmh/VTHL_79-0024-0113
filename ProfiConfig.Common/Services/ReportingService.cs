@@ -88,7 +88,7 @@ namespace ProfiConfig.Common.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            CurrentOrderReportFilePath = Common.Properties.Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
+            CurrentOrderReportFilePath = Properties.Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
                                          $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()}" +
                                          $"_{CurrentOrderId}.json";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId, new());
@@ -103,7 +103,7 @@ namespace ProfiConfig.Common.Services
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
                                 $@"_{CurrentOrderId}.json";
 
-            var allFiles = Directory.GetFiles(Common.Properties.Resources.ReportsDirectory);
+            var allFiles = Directory.GetFiles(Properties.Resources.ReportsDirectory);
             return allFiles.Where(filepath => Regex.IsMatch(Path.GetFileName(filepath), orderRegex)).ToArray();
         }
 
@@ -115,7 +115,7 @@ namespace ProfiConfig.Common.Services
 
         public void WriteModuleReport()
         {
-            var filePath = Common.Properties.Resources.ReportsDirectory +
+            var filePath = Properties.Resources.ReportsDirectory +
                            $"{CurrentModuleReport.TimestampInit:yyyy-MM-dd}" +
                            $"_{CurrentModuleReport.HardwareSapNumber}" +
                            $"_{CurrentModuleReport.SerialNumber}.json";
