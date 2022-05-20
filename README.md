@@ -15,16 +15,18 @@
 - Maybe include an Installer project
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
 - Check the `Task List` in Visual Studio to find TODOs in the code
+- WPF user interface
+- Implement selection and configuration for different devices (not needed right now, because there is just one device)
 
 ## New Release Instructions
 - Checkout new release branch.
 - Update the Version tags in the csproj-files for all projects.
 - In particular remove the VersionSuffix for a relase!
-- Use `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
+- Run `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
 - `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
-- Note: Ignore warning NETSDK117 (https://github.com/dotnet/sdk/issues/24269)
+- Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
 
-## Release V2.0.0 (not ready yet)
+## Release V2.0.0
 - Splitting solution into three projects, with version numbers in sync
   - ProfiConfig.WinForms (WinForms UI)
   - ProfiConfig.Common (Business logic)
@@ -32,17 +34,7 @@
 - MVVM architecture (ready for WPF UI)
 
 ## Release V1.0.0
-### Run test
-- Open shell in directory `ProfiConfig.Tests/`
-- Run `dotnet test`
 
-### Build for deployment
-- Open shell in directory `ProfiConfig/`
-- Run `dotnet publish -o bin/publish/ -c Release --runtime win-x86 --self-contained true`
-- ... to publish to directory `ProfiConfig/bin/publish/`
-- Post-build events copy the files from `ProfiConfig/ToCopy/` to the publish folder
-
-### Notes
 - Initial version of ProfiConfig.
 - Supported Devices:
   - ID: 0x0010
@@ -51,6 +43,14 @@
     - `gateway/Hs4A10_Tps1UartGateway.hex`
   - The project file for the testing tool "Profinet Smart Control Express"
     - `testing/IPPNIO_smart_control.xml`
+- Run test
+  - Open shell in directory `ProfiConfig.Tests/`
+  - Run `dotnet test`
+- Build
+  - Open shell in directory `ProfiConfig/`
+  - Run `dotnet publish -o bin/publish/ -c Release --runtime win-x86 --self-contained true`
+  - ... to publish to directory `ProfiConfig/bin/publish/`
+  - Post-build events copy the files from `ProfiConfig/ToCopy/` to the publish folder
 - Template for file `ProfiConfigSettings.json`:
 
 ```json
@@ -73,7 +73,7 @@
   - `"Rossmanith (1EA)"`
   - `"Innotech (1UB)"`
 - Directory for documentation of given away SerialNumbers / MacAddresses and the configured modules:
-  `\\euro1\rut\Turbo\VTHL\R&D\010_TECH\030_AUT\010_Product\000_HL\0004\0018\00\prod\`
+  - `\\euro1\rut\Turbo\VTHL\R&D\010_TECH\030_AUT\010_Product\000_HL\0004\0018\00\prod\`
   
   
 
