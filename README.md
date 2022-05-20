@@ -25,13 +25,17 @@
 - Run `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
 - `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
 - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
+- Minor changes to release (bug fixes) can be made within a release branch
+  - Increment the PATCH version (e.g. 1.0.1)
+  - Make sure the changes are added in the main branch as well
+- Know this: https://semver.org/
 
 ## Release V3.0.0 (in development)
 - nothing done so far
 
 ## Release V2.0.0
 - No functionality added!
-- Way cleaner architecture by Splitting solution into three projects, with version numbers (in csproj-files) in sync
+- Way cleaner architecture by splitting solution into three projects, with version numbers (in csproj-files) in sync
   - ProfiConfig.WinForms (WinForms UI)
   - ProfiConfig.Common (Business logic)
   - ProfiConfig.Utils (Code that is ProfiConfig-unrelated, hence the name is not really descriptive)
