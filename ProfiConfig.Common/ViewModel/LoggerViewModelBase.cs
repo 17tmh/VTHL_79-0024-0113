@@ -7,7 +7,7 @@ namespace ProfiConfig.Common.ViewModel
 
         private readonly StringBuilder _text = new(string.Empty);
 
-        public string Text { get { return _text.ToString(); } }
+        public string Text { get => _text.ToString(); }
 
         // Helper property for WinForm
         public string LastAppendedText { get; private set; } = string.Empty;
