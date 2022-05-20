@@ -9,7 +9,7 @@ namespace ProfiConfig.Common.ViewModel
 
         public string Text { get => _text.ToString(); }
 
-        // Helper property for WinForm
+        // Helper property for WinForms
         public string LastAppendedText { get; private set; } = string.Empty;
 
         public string Header { get; }
