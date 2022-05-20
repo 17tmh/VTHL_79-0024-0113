@@ -18,9 +18,12 @@ namespace ProfiConfig.Utils
         [Test]
         public void ShouldBeCorrectlyInitizalized()
         {
-            Assert.That(circularByteBuffer.ContentAsString, Is.EqualTo(".........."));
-            Assert.That(circularByteBuffer.InitValue, Is.EqualTo('.'));
-            Assert.That(circularByteBuffer.Size, Is.EqualTo(10));
+            Assert.Multiple(() =>
+            {
+                Assert.That(circularByteBuffer.ContentAsString, Is.EqualTo(".........."));
+                Assert.That(circularByteBuffer.InitValue, Is.EqualTo('.'));
+                Assert.That(circularByteBuffer.Size, Is.EqualTo(10));
+            });
         }
 
         [Test]

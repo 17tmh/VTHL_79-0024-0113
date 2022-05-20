@@ -22,7 +22,7 @@ namespace ProfiConfig.Utils
 
         public bool CanExecute(object? parameter)
         {
-            return _canExecute == null ? true : _canExecute.Invoke(parameter);
+            return (_canExecute == null) || _canExecute.Invoke(parameter);
         }
 
         public void Execute(object? parameter)
