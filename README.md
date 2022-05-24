@@ -22,11 +22,11 @@
 - Checkout new release branch (adopt naming from previous release branches)
 - Update the Version tags in the csproj-files for all projects.
 - In particular remove the VersionSuffix for a relase!
-- Run `dotnet publish` from the application-project folder (currently this is ProfiConfig.WinForms):
-- `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
-- Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
+- Run `publish.cmd` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
+  - `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
+  - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
 - Minor changes to release (bug fixes) can be made within a release branch
-  - Increment the PATCH version (e.g. 1.0.1)
+  - Increment the PATCH version (e.g. from 1.0.0 to 1.0.1)
   - Make sure the changes are added in the main branch as well
 - Know this: https://semver.org/
 
