@@ -13,6 +13,7 @@
 
 ## Todo
 - Check the `Task List` in Visual Studio to find TODOs in the code
+- Improve file and directory handling by using classes `FileInfo` and `DirectoryInfo`.
 - WPF user interface
 - Implement selection and configuration for different devices (not needed right now, because there is just one device)
 - Include an Installer project (would that really be better?)
