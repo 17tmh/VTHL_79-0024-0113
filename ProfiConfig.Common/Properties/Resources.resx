@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ConfigDataDirectory" xml:space="preserve">
-    <value>configdata\</value>
+    <value>configdata</value>
   </data>
   <data name="FreeSerialNumbersWarningThreshold" xml:space="preserve">
     <value>50</value>
@@ -136,10 +136,10 @@
     <value>ProfiConfigSettings.json</value>
   </data>
   <data name="ReportsDirectory" xml:space="preserve">
-    <value>reports\</value>
+    <value>reports</value>
   </data>
   <data name="SavedLogsDirectory" xml:space="preserve">
-    <value>savedlogs\</value>
+    <value>savedlogs</value>
   </data>
   <data name="Tps1ConfiguratorDestinationIp" xml:space="preserve">
     <value>192.168.16.227</value>

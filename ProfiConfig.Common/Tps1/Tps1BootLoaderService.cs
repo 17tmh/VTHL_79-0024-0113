@@ -1,4 +1,5 @@
-﻿using ProfiConfig.Utils.Exceptions;
+﻿using ProfiConfig.Common.Properties;
+using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Serial;
 using System.Diagnostics;
 
@@ -23,8 +24,8 @@ namespace ProfiConfig.Common.Tps1
             _serialProvider = serialProvider;
             _tps1SerialParser = tps1SerialParser;
 
-            _tps1EraseFlashFilePath = Properties.Resources.ConfigDataDirectory + Properties.Resources.Tps1EraseFlashFile;
-            _tps1StarterFilePath = Properties.Resources.ConfigDataDirectory + Properties.Resources.Tps1StarterFile;
+            _tps1EraseFlashFilePath = $"{Resources.ConfigDataDirectory}/{Resources.Tps1EraseFlashFile}";
+            _tps1StarterFilePath = $"{Resources.ConfigDataDirectory}/{Resources.Tps1StarterFile}";
         }
 
         public void ValidateFiles()

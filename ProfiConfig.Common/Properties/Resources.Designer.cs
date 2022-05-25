@@ -61,7 +61,7 @@ namespace ProfiConfig.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to configdata\.
+        ///   Looks up a localized string similar to configdata.
         /// </summary>
         public static string ConfigDataDirectory {
             get {
@@ -115,7 +115,7 @@ namespace ProfiConfig.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to reports\.
+        ///   Looks up a localized string similar to reports.
         /// </summary>
         public static string ReportsDirectory {
             get {
@@ -124,7 +124,7 @@ namespace ProfiConfig.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to savedlogs\.
+        ///   Looks up a localized string similar to savedlogs.
         /// </summary>
         public static string SavedLogsDirectory {
             get {

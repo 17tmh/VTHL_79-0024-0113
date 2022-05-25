@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
 using ProfiConfig.Utils.Events;
@@ -41,7 +42,7 @@ namespace ProfiConfig.Common.Services
                 // TODO: Make sure that NextFreeMacAddress and NextFreeSerialNumber are within their Min-Max range.
                 // TODO: Make sure that TimestampLastModified is later (or equal) than TimestampCreated.
 
-                CurrentSettingsHandler.Load(Properties.Resources.ProfiConfigSettingsFile);
+                CurrentSettingsHandler.Load(Resources.ProfiConfigSettingsFile);
                 CurrentSettingsHandler.ValidateManufacturer();
                 CurrentSettingsHandler.ValidateMacLeftSerialLeftRatio();
                 CurrentSettingsHandler.ValidateSerialLeft();
@@ -111,7 +112,7 @@ namespace ProfiConfig.Common.Services
 
         private void EvaluateSerialLeft(Int64 serialLeft)
         {
-            if (serialLeft <= Int64.Parse(Properties.Resources.FreeSerialNumbersWarningThreshold))
+            if (serialLeft <= Int64.Parse(Resources.FreeSerialNumbersWarningThreshold))
             {
                 _messageBoxDisplayService.ShowInformation($"MacAddresses and SerialNumbers left for only {serialLeft} module(s).\r\n" +
                                                           $"Please contact VTHL to get more.");

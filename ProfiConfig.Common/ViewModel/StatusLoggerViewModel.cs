@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Utils.Events;
 
 namespace ProfiConfig.Common.ViewModel
@@ -27,7 +28,7 @@ namespace ProfiConfig.Common.ViewModel
         {
             return $"###################################\r\n" +
                    $"\r\n" +
-                   $"Welcome to {Properties.Resources.ProductName}.\r\n" +
+                   $"Welcome to {Resources.ProductName}.\r\n" +
                    $"Click button \"Info\" to get further information.\r\n" +
                    $"\r\n" +
                    $"###################################";

@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Events;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
@@ -137,7 +138,7 @@ namespace ProfiConfig.Common.ViewModel
             try
             {
                 CanOpenSerialPort = false;
-                var baudrate = int.Parse(Properties.Resources.Tps1UartBaudrate);
+                var baudrate = int.Parse(Resources.Tps1UartBaudrate);
                 var onProgress = new Progress<object>(_ => EventAggregator.Instance.Publish(new StatusEvent("Please wait...")));
                 var onDataReceived = new Action<byte[]>(
                 array => EventAggregator.Instance.Publish(new SerialDataReceivedEvent(Encoding.UTF8.GetString(array))));
@@ -232,15 +233,15 @@ namespace ProfiConfig.Common.ViewModel
         {
             Debug.Assert(CanSaveLogs);
 
-            if (!Directory.Exists(Properties.Resources.SavedLogsDirectory))
-                Directory.CreateDirectory(Properties.Resources.SavedLogsDirectory);
+            if (!Directory.Exists(Resources.SavedLogsDirectory))
+                Directory.CreateDirectory(Resources.SavedLogsDirectory);
 
             var timestampLocal = DateTimeOffset.Now.ToString("yyyy-MM-dd_HHmmss");
 
-            var statusLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigStatusLog.txt";
+            var statusLogFilePath = $"{Resources.SavedLogsDirectory}/{timestampLocal}_ProfiConfigStatusLog.txt";
             File.WriteAllText(statusLogFilePath, _statusLoggerViewModel.Text);
 
-            var tps1UartLogFilePath = Properties.Resources.SavedLogsDirectory + @$"\{timestampLocal}_ProfiConfigTps1UartLog.txt";
+            var tps1UartLogFilePath = $"{Resources.SavedLogsDirectory}/{timestampLocal}_ProfiConfigTps1UartLog.txt";
             File.WriteAllText(tps1UartLogFilePath, _tps1UartLoggerViewModel.Text);
 
             _messageBoxDisplayService.ShowInformation($"Saved log files:\r\n\r\n" +

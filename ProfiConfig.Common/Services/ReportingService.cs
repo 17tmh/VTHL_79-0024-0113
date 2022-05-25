@@ -1,5 +1,7 @@
 ﻿using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
+using ProfiConfig.Common.Properties;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -19,8 +21,8 @@ namespace ProfiConfig.Common.Services
 
         public ReportingService()
         {
-            if (!Directory.Exists(Properties.Resources.ReportsDirectory))
-                Directory.CreateDirectory(Properties.Resources.ReportsDirectory);
+            if (!Directory.Exists(Resources.ReportsDirectory))
+                Directory.CreateDirectory(Resources.ReportsDirectory);
         }
 
         public void SetCurrentOrderId(int orderId) => CurrentOrderId = orderId;
@@ -88,9 +90,8 @@ namespace ProfiConfig.Common.Services
         private void CreateNewOrderReport()
         {
             var nowLocal = DateTimeOffset.Now;
-            CurrentOrderReportFilePath = Properties.Resources.ReportsDirectory + $"{nowLocal:yyyy-MM-dd}" +
-                                         $"_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()}" +
-                                         $"_{CurrentOrderId}.json";
+            var currentOrderReportFile = $"{nowLocal:yyyy-MM-dd}_OrderReport_{CurrentSettingsHandler.CurrentSettings.Manufacturer.ToStringNoSeperator()}_{CurrentOrderId}.json";
+            CurrentOrderReportFilePath = $"{Resources.ReportsDirectory}/{currentOrderReportFile}";
             CurrentOrderReport = new OrderReport(nowLocal, nowLocal, CurrentSettingsHandler.CurrentSettings.Manufacturer, CurrentOrderId, new());
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
@@ -103,7 +104,8 @@ namespace ProfiConfig.Common.Services
                                 $@"{manufacturer.FullName}\({manufacturer.VthlShortName}\)" +
                                 $@"_{CurrentOrderId}.json";
 
-            var allFiles = Directory.GetFiles(Properties.Resources.ReportsDirectory);
+            var allFiles = Directory.GetFiles(Resources.ReportsDirectory);
+
             return allFiles.Where(filepath => Regex.IsMatch(Path.GetFileName(filepath), orderRegex)).ToArray();
         }
 
@@ -115,10 +117,10 @@ namespace ProfiConfig.Common.Services
 
         public void WriteModuleReport()
         {
-            var filePath = Properties.Resources.ReportsDirectory +
-                           $"{CurrentModuleReport.TimestampInit:yyyy-MM-dd}" +
-                           $"_{CurrentModuleReport.HardwareSapNumber}" +
-                           $"_{CurrentModuleReport.SerialNumber}.json";
+            var moduleReportFile = $"{CurrentModuleReport.TimestampInit:yyyy-MM-dd}" +
+                                   $"_{CurrentModuleReport.HardwareSapNumber}" +
+                                   $"_{CurrentModuleReport.SerialNumber}.json";
+            var filePath = $"{Resources.ReportsDirectory}/{moduleReportFile}";
             File.WriteAllText(filePath, CurrentModuleReport.ToJson());
         }
     }

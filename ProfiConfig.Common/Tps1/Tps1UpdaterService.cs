@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Extensions;
 
@@ -20,9 +21,9 @@ namespace ProfiConfig.Common.Tps1
 
         public void ConsumeSelectedDevice()
         {
-            _tps1UpdaterControlFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile;
-            _updaterImageFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile;
-            _targetImageFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.TargetImageFile;
+            _tps1UpdaterControlFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetDeviceHandler.CurrentDevice.Tps1UpdaterControlFile}";
+            _updaterImageFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetDeviceHandler.CurrentDevice.UpdaterImageFile}";
+            _targetImageFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetDeviceHandler.CurrentDevice.TargetImageFile}";
 
             if (File.Exists(_tps1UpdaterControlFilePath))
             {

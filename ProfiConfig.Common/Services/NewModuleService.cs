@@ -1,5 +1,6 @@
 ﻿using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
 using ProfiConfig.Utils.Events;
@@ -126,7 +127,7 @@ namespace ProfiConfig.Common.Services
         private void UpdateSetting()
         {
             CurrentSettingsHandler.Update(_reportingService.CurrentModuleReport.TimestampInit);
-            CurrentSettingsHandler.Write(Properties.Resources.ProfiConfigSettingsFile);
+            CurrentSettingsHandler.Write(Resources.ProfiConfigSettingsFile);
         }
 
         private void WriteReports()

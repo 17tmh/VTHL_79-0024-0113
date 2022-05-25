@@ -43,7 +43,7 @@ namespace ProfiConfig.Common.Model
                 serialMax,
                 _macMin,
                 _serialMin,
-                @"c:\Program Files (x86)\Phoenix Contact Software\TPS Configurator\FS_PROG\FS_PROG.exe"
+                "c:/Program Files (x86)/Phoenix Contact Software/TPS Configurator/FS_PROG/FS_PROG.exe"
                 );
         }
 

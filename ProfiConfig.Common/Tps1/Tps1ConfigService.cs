@@ -1,4 +1,5 @@
 ﻿using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Common.Services;
 using System.Diagnostics;
 using System.Net;
@@ -18,13 +19,13 @@ namespace ProfiConfig.Common.Tps1
         {
             _reportingService = reportingService;
 
-            _destinationIp = IPAddress.Parse(Properties.Resources.Tps1ConfiguratorDestinationIp);
-            _sourceIp = IPAddress.Parse(Properties.Resources.Tps1ConfiguratorSourceIp);
+            _destinationIp = IPAddress.Parse(Resources.Tps1ConfiguratorDestinationIp);
+            _sourceIp = IPAddress.Parse(Resources.Tps1ConfiguratorSourceIp);
         }
 
         public void ProcessSelectedDevice()
         {
-            _configXmlFilePath = Properties.Resources.ConfigDataDirectory + ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile;
+            _configXmlFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetDeviceHandler.CurrentDevice.ConfigXmlFile}";
         }
 
         public void ValidateFiles()

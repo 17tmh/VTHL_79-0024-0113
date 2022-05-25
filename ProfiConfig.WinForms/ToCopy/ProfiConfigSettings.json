@@ -8,5 +8,5 @@
   "SerialNumberMax": "0000000000000114",
   "NextFreeMacAddress": "00:0E:CF:0F:70:6F",
   "NextFreeSerialNumber": "0000000000000105",
-  "FsprogExePath": "c:\\Program Files (x86)\\Phoenix Contact Software\\TPS Configurator\\FS_PROG\\FS_PROG.exe"
+  "FsprogExePath": "c:/Program Files (x86)/Phoenix Contact Software/TPS Configurator/FS_PROG/FS_PROG.exe"
 }
