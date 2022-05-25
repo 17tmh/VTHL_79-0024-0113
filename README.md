@@ -31,7 +31,7 @@
 - Know this: https://semver.org/
 
 ## Release V3.0.0 (in development)
-- Switch DrectorySeperatorChar from Windows-specific "\" to universal "/" in whole application.
+- Switch DrectorySeperatorChar from Windows-specific backward slash to universal forward slash in whole application.
 - `FsprogExePath` in `ProfiConfigSettings.json` now looks like:
 
 ```json
