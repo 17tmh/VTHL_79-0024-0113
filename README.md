@@ -31,7 +31,13 @@
 - Know this: https://semver.org/
 
 ## Release V3.0.0 (in development)
-- nothing done so far
+- Switch DrectorySeperatorChar from Windows-specific "\" to universal "/" in whole application.
+- `FsprogExePath` in `ProfiConfigSettings.json` now looks like:
+
+```json
+"FsprogExePath": "c:/Program Files (x86)/Phoenix Contact Software/TPS Configurator/FS_PROG/FS_PROG.exe"
+```
+- This change is already tested!
 
 ## Release V2.0.0
 - No functionality added!
