@@ -18,9 +18,21 @@ namespace ProfiConfig.WinForms
         static void Main()
         {
 #if RELEASE
+            // Catch unhandled exceptions on the UI thread by routing them to Application.ThreadException.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            // Set up handler that catches unhandled exceptions on the UI thread.
             Application.ThreadException += ApplicationOnThreadException;
+            // Set up handler that catches unhandled exceptions from other threads.
+            // Important: This does *not* apply to threads which are associated with a Task.
             AppDomain.CurrentDomain.UnhandledException += CurrentDomainOnUnhandledException;
+
+            // Just information, this is not used/needed right now:
+            // If an exception that is associated with a Task has not been observed, there is no Wait operation,
+            // the parent is not attached, and the Task.Exception property was not read
+            // the task exception is considered to be unobserved.
+            // Such exceptions can be observed in the following event handler, but only *after*
+            // the associated Task is garbage collected!
+            //TaskScheduler.UnobservedTaskException += TaskSchedulerOnUnobservedTaskException;
 #endif
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
