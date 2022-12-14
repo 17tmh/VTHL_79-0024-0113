@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <GeneralSettings>
-    <VendorID>1412</VendorID>
-    <DeviceID>16</DeviceID>
-    <OrderID>25001932710</OrderID>
+    <VendorID>0</VendorID>
+    <DeviceID>0</DeviceID>
+    <OrderID>250.01932710</OrderID>
     <HWVersion>1</HWVersion>
-    <TypeOfStation>I/O</TypeOfStation>
-    <OPMode>18</OPMode>
+    <TypeOfStation>invalid</TypeOfStation>
+    <OPMode>34</OPMode>
     <EthMAUType>0</EthMAUType>
     <WatchdogTime>0</WatchdogTime>
     <WatchdogPolarity>Active Low</WatchdogPolarity>
@@ -266,4 +266,13 @@
     <SysLocation>SysLocation</SysLocation>
     <SysServices>1</SysServices>
   </SystemMIB>
+  <SpecialSettings>
+    <UnusedGPIOMask>e03fffffffff</UnusedGPIOMask>
+    <UnusedGPIOPolarity>e000003fc000</UnusedGPIOPolarity>
+    <LEDAcktvePoalrity>Active Low</LEDAcktvePoalrity>
+    <BerCounterP1>3</BerCounterP1>
+    <BerWindowP1>5</BerWindowP1>
+    <BerCounterP2>3</BerCounterP2>
+    <BerWindowP2>5</BerWindowP2>
+  </SpecialSettings>
 </Root>
