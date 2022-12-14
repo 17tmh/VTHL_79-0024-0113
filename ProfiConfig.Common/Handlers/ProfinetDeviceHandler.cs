@@ -13,17 +13,17 @@ namespace ProfiConfig.Common.Handlers
 
         static ProfinetDeviceHandler()
         {
-            _profinetDevice_0x0584_0x0010 = new ProfinetDevice(
+            _profinetDevice_0x0584_0x0010 = new ProfinetDevice(  // TODO: Name macht keinen Sinn mehr
                 "HS4-PROFINET",
                 "250.01932710",
                 "D1.5.0.7",
-                new ProfinetId(0x0584),
-                new ProfinetId(0x0010),
-                "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml",
-                "0x0584_0x0010_config.xml",
-                "584_10_01upd.dat",
-                "TPS_UpdaterTarget.img",
-                "TPS_Target_Debug_D1507.img"
+                new ProfinetId(0x0584),      // TODO: muss raus
+                new ProfinetId(0x0010),      // TODO: muss raus
+                "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml", // TODO: muss raus
+                "Vendor_0x0_Device_0x0_Hardware_0x1config.xml",
+                "00_00_01upd.dat",
+                "TPS_UpdaterTarget_00_00_01.img",
+                "TPS_Target_Release_00_00_01.img"
                 );
 
             _devices = new List<ProfinetDevice>
