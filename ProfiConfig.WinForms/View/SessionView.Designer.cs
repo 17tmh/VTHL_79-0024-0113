@@ -43,8 +43,8 @@ namespace ProfiConfig.WinForms.View
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 2;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.Controls.Add(this.label1, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this._profinetDeviceComboBox, 1, 2);
             this.tableLayoutPanel1.Controls.Add(this._quitButton, 0, 3);
@@ -60,7 +60,7 @@ namespace ProfiConfig.WinForms.View
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(384, 179);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(684, 179);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // label1
@@ -78,10 +78,10 @@ namespace ProfiConfig.WinForms.View
             this._profinetDeviceComboBox.Dock = System.Windows.Forms.DockStyle.Top;
             this._profinetDeviceComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._profinetDeviceComboBox.FormattingEnabled = true;
-            this._profinetDeviceComboBox.Location = new System.Drawing.Point(118, 88);
+            this._profinetDeviceComboBox.Location = new System.Drawing.Point(123, 88);
             this._profinetDeviceComboBox.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._profinetDeviceComboBox.Name = "_profinetDeviceComboBox";
-            this._profinetDeviceComboBox.Size = new System.Drawing.Size(263, 23);
+            this._profinetDeviceComboBox.Size = new System.Drawing.Size(558, 23);
             this._profinetDeviceComboBox.TabIndex = 4;
             // 
             // _quitButton
@@ -90,7 +90,7 @@ namespace ProfiConfig.WinForms.View
             this._quitButton.Location = new System.Drawing.Point(10, 142);
             this._quitButton.Margin = new System.Windows.Forms.Padding(10);
             this._quitButton.Name = "_quitButton";
-            this._quitButton.Size = new System.Drawing.Size(95, 27);
+            this._quitButton.Size = new System.Drawing.Size(100, 27);
             this._quitButton.TabIndex = 5;
             this._quitButton.Text = "Quit";
             this._quitButton.UseVisualStyleBackColor = true;
@@ -98,20 +98,20 @@ namespace ProfiConfig.WinForms.View
             // _orderIdTextBox
             // 
             this._orderIdTextBox.Dock = System.Windows.Forms.DockStyle.Top;
-            this._orderIdTextBox.Location = new System.Drawing.Point(118, 44);
+            this._orderIdTextBox.Location = new System.Drawing.Point(123, 44);
             this._orderIdTextBox.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this._orderIdTextBox.Name = "_orderIdTextBox";
-            this._orderIdTextBox.Size = new System.Drawing.Size(263, 23);
+            this._orderIdTextBox.Size = new System.Drawing.Size(558, 23);
             this._orderIdTextBox.TabIndex = 3;
             this._orderIdTextBox.Text = "Enter number";
             // 
             // _continueButton
             // 
             this._continueButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._continueButton.Location = new System.Drawing.Point(125, 142);
+            this._continueButton.Location = new System.Drawing.Point(130, 142);
             this._continueButton.Margin = new System.Windows.Forms.Padding(10);
             this._continueButton.Name = "_continueButton";
-            this._continueButton.Size = new System.Drawing.Size(249, 27);
+            this._continueButton.Size = new System.Drawing.Size(544, 27);
             this._continueButton.TabIndex = 6;
             this._continueButton.Text = "Continue";
             this._continueButton.UseVisualStyleBackColor = true;
@@ -129,9 +129,9 @@ namespace ProfiConfig.WinForms.View
             // 
             this.label2.Location = new System.Drawing.Point(3, 88);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(93, 23);
+            this.label2.Size = new System.Drawing.Size(109, 23);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Profinet Device";
+            this.label2.Text = "Profinet Hardware";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // SessionView
@@ -139,7 +139,7 @@ namespace ProfiConfig.WinForms.View
             this.AcceptButton = this._continueButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(404, 199);
+            this.ClientSize = new System.Drawing.Size(704, 199);
             this.ControlBox = false;
             this.Controls.Add(this.tableLayoutPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
