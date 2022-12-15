@@ -107,7 +107,7 @@ namespace ProfiConfig.Common.Services
 
         public void UpdateOrderReport()
         {
-            CurrentOrderReport.Update(CurrentModuleReport);
+            CurrentOrderReport = CurrentOrderReport.Update(CurrentModuleReport);
             File.WriteAllText(CurrentOrderReportFilePath, CurrentOrderReport.ToJson());
         }
 
