@@ -1,5 +1,4 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
 using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Common.Model
@@ -19,9 +18,6 @@ namespace ProfiConfig.Common.Model
                 new Manufacturer("BestManufacturerEver", "BME"),
                 12345,
                 "V1.2.3",
-                new ProfinetId(1),
-                new ProfinetId(2),
-                "asdf.xml",
                 DateTime.Now,
                 new SerialNumber(123),
                 new MacAddress(1, 2, 3, 4, 5, 6),

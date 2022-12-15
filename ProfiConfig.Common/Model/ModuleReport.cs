@@ -10,9 +10,6 @@ namespace ProfiConfig.Common.Model
         public Manufacturer Manufacturer { get; }
         public int OrderId { get; }
         public string Tps1ToolkitVersion { get; }
-        public ProfinetId ProfinetVendorId { get; }
-        public ProfinetId ProfinetDeviceId { get; }
-        public string ProfinetGsdmlFile { get; }
         public DateTimeOffset TimestampInit { get; }
         public SerialNumber SerialNumber { get; }
         public MacAddress MacAddressEthernet { get; }
@@ -25,9 +22,6 @@ namespace ProfiConfig.Common.Model
                             Manufacturer manufacturer,
                             int orderId,
                             string tps1ToolkitVersion,
-                            ProfinetId profinetVendorId,
-                            ProfinetId profinetDeviceId,
-                            string profinetGsdmlFile,
                             DateTimeOffset timestampInit,
                             SerialNumber serialNumber,
                             MacAddress macAddressEthernet,
@@ -39,9 +33,6 @@ namespace ProfiConfig.Common.Model
             Manufacturer = manufacturer;
             OrderId = orderId;
             Tps1ToolkitVersion = tps1ToolkitVersion;
-            ProfinetVendorId = profinetVendorId;
-            ProfinetDeviceId = profinetDeviceId;
-            ProfinetGsdmlFile = profinetGsdmlFile;
             TimestampInit = timestampInit;
             SerialNumber = serialNumber;
             MacAddressEthernet = macAddressEthernet;
@@ -56,7 +47,6 @@ namespace ProfiConfig.Common.Model
                 {
                     new MacAddressJsonConverter(),
                     new SerialNumberJsonConverter(),
-                    new ProfinetIdJsonConverter(),
                     new ManufacturerJsonConverter()
                 }
         };

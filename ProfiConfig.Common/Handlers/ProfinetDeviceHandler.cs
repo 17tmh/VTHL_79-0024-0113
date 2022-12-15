@@ -17,9 +17,6 @@ namespace ProfiConfig.Common.Handlers
                 "HS4-PROFINET",
                 "250.01932710",
                 "1.7.1.15",
-                new ProfinetId(0x0584),      // TODO: muss raus
-                new ProfinetId(0x0010),      // TODO: muss raus
-                "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml", // TODO: muss raus
                 "Vendor_0x0_Device_0x0_Hardware_0x1config.xml",
                 "00_00_01upd.dat",
                 "TPS_UpdaterTarget_00_00_01.img",
