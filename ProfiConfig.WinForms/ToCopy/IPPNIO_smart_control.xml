@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <IPPNIO>
 	<Version>
-		<UUID ExCRC="1">C2E2D741708341FBB3209F1D7E8C3087</UUID>
+		<UUID ExCRC="1">F2F2EDAFC08144399B5590A679AC9420</UUID>
 		<CfgBrokerVersion>18.630.0.37</CfgBrokerVersion>
-		<CRC CRCVal="3459706148" ExCRC="1"></CRC>
+		<CRC CRCVal="1892002728" ExCRC="1"></CRC>
 	</Version>
 	<CtlrParas>
 		<CtlrIP d1="192" d2="168" d3="16" d4="1" ExCRC="1"></CtlrIP>
@@ -17,11 +17,11 @@
 		<CEId>CommEnt_3</CEId>
 	</CtlrParas>
 	<ARs>
-		<AR BlVers="256" ARTyp="IO_AR_SINGLE" ARUID="1" MulWrt="true" PRL="NO">
-			<ARUUID d1="3761681380" d2="29283" d3="19410" d4="149" d5="250" d6="243" d7="230" d8="96" d9="62" d10="179" d11="194"></ARUUID>
-			<ARProp State="PRIMARY" SVTO="NOT_ALLOWED" PSrv="CM_INITIATOR" DRate="DR_AT_LEAST_100_MBIT" CRTr="SRT_TRANSPORT" CfgDiff="NOT_ALLOWED" LogConStat="YES" IgnFS="NO" Safety="NO" StartAR="YES" ArCRC="4015112658"></ARProp>
+		<AR BlVers="256" ARTyp="IO_AR_SINGLE" ARUID="2" MulWrt="true" PRL="NO">
+			<ARUUID d1="3917318851" d2="25301" d3="19967" d4="178" d5="17" d6="253" d7="116" d8="227" d9="61" d10="253" d11="238"></ARUUID>
+			<ARProp State="PRIMARY" SVTO="NOT_ALLOWED" PSrv="CM_INITIATOR" DRate="DR_AT_LEAST_100_MBIT" CRTr="SRT_TRANSPORT" CfgDiff="NOT_ALLOWED" LogConStat="YES" IgnFS="NO" Safety="NO" StartAR="YES" ArCRC="1230434445"></ARProp>
 			<CRs CRCnt="2">
-				<CRPara BlVers="256" CRID="1" RTCls="RT_CLASS1_RTC" MdRedn="false" CRTyp="INPUT_CR" DatLn="38" FrID="49152" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24" APDUOffst="42">
+				<CRPara BlVers="256" CRID="2" RTCls="RT_CLASS1_RTC" MdRedn="false" CRTyp="INPUT_CR" DatLn="38" FrID="49153" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24" APDUOffst="42">
 					<CRHdr VLID="NO_VLANID" CRPrio="IOCR_PRIORITY"></CRHdr>
 					<MCAddr d1="0" d2="0" d3="0" d4="0" d5="0" d6="0"></MCAddr>
 					<RelAPICRs APICnt="1">
@@ -39,7 +39,7 @@
 						</APICR>
 					</RelAPICRs>
 				</CRPara>
-				<CRPara BlVers="256" CRID="1" RTCls="RT_CLASS1_RTC" MdRedn="false" CRTyp="OUTPUT_CR" DatLn="38" FrID="65535" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24">
+				<CRPara BlVers="256" CRID="2" RTCls="RT_CLASS1_RTC" MdRedn="false" CRTyp="OUTPUT_CR" DatLn="38" FrID="65535" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24">
 					<CRHdr VLID="NO_VLANID" CRPrio="IOCR_PRIORITY"></CRHdr>
 					<MCAddr d1="0" d2="0" d3="0" d4="0" d5="0" d6="0"></MCAddr>
 					<RelAPICRs APICnt="1">
@@ -62,13 +62,13 @@
 				<ModPara SlNr="0">
 					<ModName ExCRC="1"></ModName>
 					<ModEquId ExCRC="1"></ModEquId>
-					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_HS4_Profinet_0x0010_20201010-HS4-M1_DAP1.xml</FDCMLFile>
+					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_Hs4Profinet_0x0010_20221104-HS4-PROFINET_DAP.xml</FDCMLFile>
 					<CEId>ceModule</CEId>
 				</ModPara>
 				<ModPara SlNr="1">
 					<ModName ExCRC="1"></ModName>
 					<ModEquId ExCRC="1"></ModEquId>
-					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\HS4_Profinet_0x0010_20201010-Data Module_ID_Mod_01.xml</FDCMLFile>
+					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\Hs4Profinet_0x0010_20221104-032-Byte-IO_Module032.xml</FDCMLFile>
 					<CEId>ceModule</CEId>
 				</ModPara>
 			</ModParas>
@@ -77,7 +77,7 @@
 					<RelAPISMs BlVers="256" RelAPICnt="1">
 						<APISM API="0" SlNr="0" ModID="1" ModProp="0">
 							<SMs SMCnt="4">
-								<SMDes SSlNr="32768" SMID="10" NdID="16">
+								<SMDes SSlNr="32768" SMID="10" NdID="922">
 									<SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
 									<SMElDess ElCnt="2">
 										<SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" SubsMod="NULL_VALUE" Offst="34"></SMElDes>
@@ -85,10 +85,10 @@
 									</SMElDess>
 									<ModName ExCRC="1"></ModName>
 									<ModEquId ExCRC="1"></ModEquId>
-									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_HS4_Profinet_0x0010_20201010-HS4-M1_DAP1.xml</FDCMLFile>
+									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_Hs4Profinet_0x0010_20221104-HS4-PROFINET_DAP.xml</FDCMLFile>
 									<CEId>ceSubModuleInt1</CEId>
 								</SMDes>
-								<SMDes SSlNr="32769" SMID="11" NdID="17">
+								<SMDes SSlNr="32769" SMID="11" NdID="923">
 									<SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
 									<SMElDess ElCnt="2">
 										<SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" SubsMod="NULL_VALUE" Offst="35"></SMElDes>
@@ -96,10 +96,10 @@
 									</SMElDess>
 									<ModName ExCRC="1"></ModName>
 									<ModEquId ExCRC="1"></ModEquId>
-									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_HS4_Profinet_0x0010_20201010-HS4-M1_DAP1.xml</FDCMLFile>
+									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_Hs4Profinet_0x0010_20221104-HS4-PROFINET_DAP.xml</FDCMLFile>
 									<CEId>ceSubModulePort1</CEId>
 								</SMDes>
-								<SMDes SSlNr="32770" SMID="12" NdID="18">
+								<SMDes SSlNr="32770" SMID="12" NdID="924">
 									<SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
 									<SMElDess ElCnt="2">
 										<SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" SubsMod="NULL_VALUE" Offst="36"></SMElDes>
@@ -107,10 +107,10 @@
 									</SMElDess>
 									<ModName ExCRC="1"></ModName>
 									<ModEquId ExCRC="1"></ModEquId>
-									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_HS4_Profinet_0x0010_20201010-HS4-M1_DAP1.xml</FDCMLFile>
+									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_Hs4Profinet_0x0010_20221104-HS4-PROFINET_DAP.xml</FDCMLFile>
 									<CEId>ceSubModulePort2</CEId>
 								</SMDes>
-								<SMDes SSlNr="1" SMID="1" NdID="19">
+								<SMDes SSlNr="1" SMID="1" NdID="925">
 									<SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
 									<SMElDess ElCnt="2">
 										<SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" SubsMod="NULL_VALUE" Offst="37"></SMElDes>
@@ -118,7 +118,7 @@
 									</SMElDess>
 									<ModName ExCRC="1"></ModName>
 									<ModEquId ExCRC="1"></ModEquId>
-									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_HS4_Profinet_0x0010_20201010-HS4-M1_DAP1.xml</FDCMLFile>
+									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\DAP_Hs4Profinet_0x0010_20221104-HS4-PROFINET_DAP.xml</FDCMLFile>
 									<CEId>ceSubModule1</CEId>
 								</SMDes>
 							</SMs>
@@ -129,7 +129,7 @@
 					<RelAPISMs BlVers="256" RelAPICnt="1">
 						<APISM API="0" SlNr="1" ModID="2" ModProp="0">
 							<SMs SMCnt="1">
-								<SMDes SSlNr="1" SMID="2" NdID="20">
+								<SMDes SSlNr="1" SMID="2" NdID="926">
 									<SMProp Shar="NO_SHARED_INPUT" SMTyp="IO"></SMProp>
 									<SMElDess ElCnt="6">
 										<SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="32" SubsMod="NULL_VALUE" Offst="1"></SMElDes>
@@ -141,7 +141,7 @@
 									</SMElDess>
 									<ModName ExCRC="1"></ModName>
 									<ModEquId ExCRC="1"></ModEquId>
-									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\HS4_Profinet_0x0010_20201010-Data Module_ID_Mod_01.xml</FDCMLFile>
+									<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Modules\Hs4Profinet_0x0010_20221104-032-Byte-IO_Module032.xml</FDCMLFile>
 									<CEId>ceModule</CEId>
 								</SMDes>
 							</SMs>
@@ -153,14 +153,14 @@
 				<AlCRPara BlVers="256" AlCRPrTp="DATA_RTA_PDU" Prio="USER_PRIORITY" RTATmout="500" Retr="3" LocAlRef="0" MaxAlLen="200"></AlCRPara>
 			</AlCRParas>
 			<DevParas>
-				<DevPara DevID="16" VndID="1412" DevIns="1" StatNLen="8" StatN="vthl-hs4" IPovDNS="false" UseIODevIpAdr="NO">
-					<IP d1="192" d2="168" d3="16" d4="11"></IP>
+				<DevPara DevID="16" VndID="1412" DevIns="1" StatNLen="12" StatN="hs4-profinet" IPovDNS="false" UseIODevIpAdr="NO">
+					<IP d1="192" d2="168" d3="16" d4="2"></IP>
 					<Mask d1="255" d2="255" d3="255" d4="0"></Mask>
-					<Gate d1="192" d2="168" d3="16" d4="11"></Gate>
+					<Gate d1="192" d2="168" d3="16" d4="2"></Gate>
 					<Station ExCRC="1"></Station>
 					<DevName ExCRC="1"></DevName>
 					<ModEquId ExCRC="1"></ModEquId>
-					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\HS4_Profinet_0x0010_20201010_VTHL-HS4_DAP1.xml</FDCMLFile>
+					<FDCMLFile>PROFINET\J.M. Voith SE + Co. KG\Hs4Profinet_0x0010_20221104_hs4-profinet_DAP.xml</FDCMLFile>
 					<CEId>CommEnt_1</CEId>
 				</DevPara>
 			</DevParas>
