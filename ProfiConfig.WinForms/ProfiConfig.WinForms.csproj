@@ -14,6 +14,7 @@
 	  
     <BuildTimestamp>$([System.DateTime]::Now.ToString("yyyyMMdd.HHmmss"))</BuildTimestamp>
     <VersionPrefix>2.0.0</VersionPrefix>
+    <AssemblyName>ProfiConfig</AssemblyName>
 	<!--Remove or comment out VersionSuffix for release.-->
     <!--<VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix>--> 
   </PropertyGroup>
