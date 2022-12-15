@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NUnit.Framework;
+using System;
 using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Common.Model
