@@ -22,10 +22,10 @@ namespace ProfiConfig.Common.Tps1
 
         private const string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private const string _whenDownloadProgresses = "....................";
-        private const string _whenExpectsConfiguration = "factory settings...\n";
-        private const string _whenExpectsUpdaterImage = "config. over BOOTP.\n";
-        private const string _whenExpectsTargetImage = "store updater image\n";
-        private const string _whenSuccessfulConfiguration = "ing for HOST-CPU...\n";
+        private const string _whenExpectsConfiguration = "factory settings...\b";
+        private const string _whenExpectsUpdaterImage = " config. over BOOTP.";
+        private const string _whenExpectsTargetImage = " store updater image";
+        private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
         private readonly IEventAggregator _eventAggregator;
         private readonly CircularByteBuffer _circularBuffer;
