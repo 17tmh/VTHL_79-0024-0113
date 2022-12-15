@@ -41,6 +41,11 @@
 ```json
 "FsprogExePath": "c:/Program Files (x86)/Phoenix Contact Software/TPS Configurator/FS_PROG/FS_PROG.exe"
 ```
+- Testing with Smart control
+  - Use HS4 with Firmware >= P0235-81
+  - Start Smart control and assign Profinet-name `hs4-profinet` to the device
+  - Load file `testing/IPPNIO_smart_control.xml` and try to connect (Start AR)
+  - All "lights" should turn green
 
 ## Release V2.0.0
 - No functionality added!
