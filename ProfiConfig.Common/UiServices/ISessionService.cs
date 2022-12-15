@@ -11,7 +11,7 @@ namespace ProfiConfig.Common.UiServices
 
     public interface ISessionService
     {
-        ProfinetDevice Device { get; }
+        ProfinetHardware Device { get; }
         int OrderId { get; }
 
         SessionDialogResult GetSessionInformation();

@@ -1,6 +1,6 @@
 ﻿namespace ProfiConfig.Common.Model
 {
-    public class ProfinetDevice
+    public class ProfinetHardware
     {
         public string HardwareName { get; private set; }
         public string HardwareSapNumber { get; private set; }
@@ -10,7 +10,7 @@
         public string UpdaterImageFile { get; private set; }
         public string TargetImageFile { get; private set; }
 
-        public ProfinetDevice(string hardwareName,
+        public ProfinetHardware(string hardwareName,
                               string hardwareSapNumber,
                               string tps1ToolkitVersion,
                               string configXmlFil,

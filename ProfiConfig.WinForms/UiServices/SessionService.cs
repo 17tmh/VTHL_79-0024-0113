@@ -7,7 +7,7 @@ namespace ProfiConfig.WinForms.UiServices
     public class SessionService : ISessionService
     {
         public int OrderId { get; private set; }
-        public ProfinetDevice Device { get; private set; }
+        public ProfinetHardware Device { get; private set; }
 
         public SessionDialogResult GetSessionInformation()
         {
@@ -47,7 +47,7 @@ namespace ProfiConfig.WinForms.UiServices
 
         private bool TryGetDevice(SessionView sessionView)
         {
-            if (sessionView.Device is ProfinetDevice device)
+            if (sessionView.Device is ProfinetHardware device)
             {
                 Device = device;
                 return true;

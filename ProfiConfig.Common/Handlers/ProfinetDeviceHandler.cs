@@ -5,15 +5,15 @@ namespace ProfiConfig.Common.Handlers
 {
     public static class ProfinetDeviceHandler
     {
-        private static readonly ProfinetDevice _profinetDevice_0x0584_0x0010;
-        private static readonly List<ProfinetDevice> _devices;
+        private static readonly ProfinetHardware _profinetDevice_0x0584_0x0010;
+        private static readonly List<ProfinetHardware> _devices;
 
         [AllowNull]
-        public static ProfinetDevice CurrentDevice { get; private set; }
+        public static ProfinetHardware CurrentDevice { get; private set; }
 
         static ProfinetDeviceHandler()
         {
-            _profinetDevice_0x0584_0x0010 = new ProfinetDevice(  // TODO: Name macht keinen Sinn mehr
+            _profinetDevice_0x0584_0x0010 = new ProfinetHardware(  // TODO: Name macht keinen Sinn mehr
                 "HS4-PROFINET",
                 "250.01932710",
                 "1.7.1.15",
@@ -23,13 +23,13 @@ namespace ProfiConfig.Common.Handlers
                 "TPS_Target_Release_00_00_01.img"
                 );
 
-            _devices = new List<ProfinetDevice>
+            _devices = new List<ProfinetHardware>
             {
                 _profinetDevice_0x0584_0x0010
             };
         }
 
-        public static ProfinetDevice[] GetAllDevices() => _devices.ToArray();
-        public static void SetCurrentDevice(ProfinetDevice device) => CurrentDevice = device;
+        public static ProfinetHardware[] GetAllDevices() => _devices.ToArray();
+        public static void SetCurrentDevice(ProfinetHardware device) => CurrentDevice = device;
     }
 }
