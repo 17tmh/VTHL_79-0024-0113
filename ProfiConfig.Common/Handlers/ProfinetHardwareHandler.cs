@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Common.Handlers
 {
-    public static class ProfinetDeviceHandler
+    public static class ProfinetHardwareHandler
     {
         private static readonly ProfinetHardware _profinetDevice_0x0584_0x0010;
         private static readonly List<ProfinetHardware> _devices;
@@ -11,7 +11,7 @@ namespace ProfiConfig.Common.Handlers
         [AllowNull]
         public static ProfinetHardware CurrentDevice { get; private set; }
 
-        static ProfinetDeviceHandler()
+        static ProfinetHardwareHandler()
         {
             _profinetDevice_0x0584_0x0010 = new ProfinetHardware(  // TODO: Name macht keinen Sinn mehr
                 "HS4-PROFINET",
