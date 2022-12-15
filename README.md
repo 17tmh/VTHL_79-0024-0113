@@ -15,30 +15,30 @@
 - Check the `Task List` in Visual Studio to find TODOs in the code
 - Improve file and directory handling by using classes `FileInfo` and `DirectoryInfo`.
 - WPF user interface
-- Implement selection and configuration for different devices (not needed right now, because there is just one device)
 - Include an Installer project (would that really be better?)
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
 
 ## Instructions for creating a new release version
 - Checkout new release branch (adopt naming from previous release branches)
 - Update the Version tags in the csproj-files for all projects.
-- In particular remove the VersionSuffix for a relase!
-- Run `publish.cmd` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
-  - `dotnet publish --output  bin/publish --configuration  Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true`
+  - In particular remove (comment out) the VersionSuffix for a relase!
+- Run `publish.ps1` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
   - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
 - Minor changes to release (bug fixes) can be made within a release branch
   - Increment the PATCH version (e.g. from 1.0.0 to 1.0.1)
-  - Make sure the changes are added in the main branch as well
-- Know this: https://semver.org/
+  - Make sure the changes are added in the main branch as well (cherry-pick commits)
+- Information about semantic versioning: https://semver.org/
 
-## Release V3.0.0 (in development)
-- Switch DrectorySeperatorChar from Windows-specific backward slash to universal forward slash in whole application.
+## Release V3.0.0
+- This release configures the modules as planned in course of the certification of Profinet (P0235-81)
+  - TPS Development Toolkit V.1.7.1.15
+  - Vendor-Id and Device-Id are NOT set in this configuration, but always come from the application software!
+- Switch DirectorySeperatorChar from Windows-specific backward slash to universal forward slash in whole application.
 - `FsprogExePath` in `ProfiConfigSettings.json` now looks like:
 
 ```json
 "FsprogExePath": "c:/Program Files (x86)/Phoenix Contact Software/TPS Configurator/FS_PROG/FS_PROG.exe"
 ```
-- This change is already tested!
 
 ## Release V2.0.0
 - No functionality added!
