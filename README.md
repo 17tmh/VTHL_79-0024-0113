@@ -27,6 +27,7 @@
 - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
 
 ## Release V2.0.0
+- Added tools to publish folder: `TPS_FWUpdater_V.1.5.0.7.msi` and `TPS_Configurator_V.1.5.0.7.msi`
 - Splitting solution into three projects, with version numbers in sync
   - ProfiConfig.WinForms (WinForms UI)
   - ProfiConfig.Common (Business logic)
