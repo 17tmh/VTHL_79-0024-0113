@@ -16,6 +16,7 @@ New-Item -Path "$PublishFolder/configdata" -ItemType "directory"
 New-Item -Path "$PublishFolder/gateway" -ItemType "directory"
 New-Item -Path "$PublishFolder/testing" -ItemType "directory"
 New-Item -Path "$PublishFolder/tools" -ItemType "directory"
+New-Item -Path "$PublishFolder/manual" -ItemType "directory"
 
 Copy-Item "ToCopy/ProfiConfigSettings.json" -Destination "$PublishFolder"
 Copy-Item "ToCopy/configdata/*" -Destination "$PublishFolder/configdata"
@@ -23,6 +24,7 @@ Copy-Item "ToCopy/Hs4A10_Tps1UartGateway.hex" -Destination "$PublishFolder/gatew
 Copy-Item "ToCopy/IPPNIO_smart_control.xml" -Destination "$PublishFolder/testing"
 Copy-Item "ToCopy/PROFINET_Smart_Control_V.1.7.1.15.msi" -Destination "$PublishFolder/tools"
 Copy-Item "ToCopy/*.msi" -Destination "$PublishFolder/tools"
+Copy-Item "ToCopy/79-0024-0113-00-PRA-DEX-01.pdf" -Destination "$PublishFolder/manual" 
 
 Write-Output "---  Done! Closing ... ---"
 Start-Sleep -Seconds 1
