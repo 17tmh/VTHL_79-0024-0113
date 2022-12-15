@@ -16,7 +16,7 @@ namespace ProfiConfig.Common.Handlers
             _profinetDevice_0x0584_0x0010 = new ProfinetDevice(  // TODO: Name macht keinen Sinn mehr
                 "HS4-PROFINET",
                 "250.01932710",
-                "D1.5.0.7",
+                "1.7.1.15",
                 new ProfinetId(0x0584),      // TODO: muss raus
                 new ProfinetId(0x0010),      // TODO: muss raus
                 "GSDML-V2.32-Voith_VTHL_0x0584-HS4_Profinet_0x0010-20201010.xml", // TODO: muss raus
