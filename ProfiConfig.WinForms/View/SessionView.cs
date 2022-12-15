@@ -28,7 +28,7 @@ namespace ProfiConfig.WinForms.View
         private void FillWithAvailableDevices()
         {
             _profinetDeviceComboBox.Items.Clear();
-            _profinetDeviceComboBox.Items.AddRange(ProfinetHardwareHandler.GetAllDevices());
+            _profinetDeviceComboBox.Items.AddRange(ProfinetHardwareHandler.GetAllHardware());
         }
     }
 }

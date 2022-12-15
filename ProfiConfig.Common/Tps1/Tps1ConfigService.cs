@@ -25,7 +25,7 @@ namespace ProfiConfig.Common.Tps1
 
         public void ProcessSelectedDevice()
         {
-            _configXmlFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetHardwareHandler.CurrentDevice.ConfigXmlFile}";
+            _configXmlFilePath = $"{Resources.ConfigDataDirectory}/{ProfinetHardwareHandler.CurrentHardware.ConfigXmlFile}";
         }
 
         public void ValidateFiles()
