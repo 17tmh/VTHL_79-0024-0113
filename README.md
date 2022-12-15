@@ -33,6 +33,8 @@
 - This release configures the modules as planned in course of the certification of Profinet (P0235-81)
   - TPS Development Toolkit V.1.7.1.15
   - Vendor-Id and Device-Id are NOT set in this configuration, but always come from the application software!
+  - That's why there is no more *Device*-Selection at startup. We replaced *Device* with *Hardware* in case there will be a knid of selectionin in the future (e.g. selection of the used Toolkit version).
+- Added tools to publish folder: `TPS_FWUpdater_V1.7.1.15.msi` and `TPS_Configurator_V.1.7.1.15.msi`
 - Switch DirectorySeperatorChar from Windows-specific backward slash to universal forward slash in whole application.
 - `FsprogExePath` in `ProfiConfigSettings.json` now looks like:
 
