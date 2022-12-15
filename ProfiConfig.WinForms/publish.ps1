@@ -21,6 +21,7 @@ Copy-Item "ToCopy/ProfiConfigSettings.json" -Destination "$PublishFolder"
 Copy-Item "ToCopy/configdata/*" -Destination "$PublishFolder/configdata"
 Copy-Item "ToCopy/Hs4A10_Tps1UartGateway.hex" -Destination "$PublishFolder/gateway"
 Copy-Item "ToCopy/IPPNIO_smart_control.xml" -Destination "$PublishFolder/testing"
+Copy-Item "ToCopy/PROFINET_Smart_Control_V.1.7.1.15.msi" -Destination "$PublishFolder/tools"
 Copy-Item "ToCopy/*.msi" -Destination "$PublishFolder/tools"
 
 Write-Output "---  Done! Closing ... ---"
