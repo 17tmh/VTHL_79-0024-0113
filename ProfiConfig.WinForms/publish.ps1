@@ -1,6 +1,6 @@
 $PublishFolder = "bin/publish"
 
-Remove-Item -Recurse -Force $PublishFolder
+Remove-Item -Recurse -Force $PublishFolder 2> $null # Folder may not exist yet
 Write-Output "--- Removed folder $PublishFolder ---"
 Start-Sleep -Seconds 1
 
