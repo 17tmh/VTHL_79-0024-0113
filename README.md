@@ -12,6 +12,14 @@
 ![missing](main_screen.png)
 
 ## Todo
+
+- Idea to simplify development by enabling debugging during the entire procedure:
+  - Is there a way to run this program on my local machine but still trigger TPS-Configurator and TPS-FWUpdater which are running in the virtual machine (right now: in Oracle VM VirtualBox)?
+  - For TPS-FWUpdater, this *is not* a problem (put config files in shared directory, done!)
+  - For TPS-Configurator, this *is* a problem:
+    - Possible workaround: Run TPS-Configurator locally (this would work) and use the second Ethernet Port of TPS1!
+    - After all, this "shared" setup was introduced only because of problems with TPS-FWUpdater running locally (something with the Ports...)
+
 - Check the `Task List` in Visual Studio to find TODOs in the code
 - Improve file and directory handling by using classes `FileInfo` and `DirectoryInfo`.
 - WPF user interface
