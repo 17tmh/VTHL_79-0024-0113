@@ -24,38 +24,29 @@ Copy-Item "ToCopy/IPPNIO_smart_control.xml" -Destination "$PublishFolder/testing
 Copy-Item "ToCopy/PROFINET_Smart_Control_V.1.7.1.15.msi" -Destination "$PublishFolder/tools"
 Copy-Item "ToCopy/*.msi" -Destination "$PublishFolder/tools"
 
-[xml]$ProfiConfigCommonCsprojContent = Get-Content -Path "..\ProfiConfig.Common\ProfiConfig.Common.csproj"
-$VersionPrefix = $ProfiConfigCommonCsprojContent.Project.PropertyGroup.VersionPrefix
-$VersionSuffix = $ProfiConfigCommonCsprojContent.Project.PropertyGroup.VersionSuffix
+function GetVersionFromCsproj {
 
-if ([string]::IsNullOrEmpty($versionSuffix)) {
-    $ProfiConfigCommonFullVersion = $VersionPrefix
-}
-else {
-    $ProfiConfigCommonFullVersion = $VersionPrefix + "-" + $VersionSuffix
-}
+    param (
+        $Path
+    )
 
-[xml]$ProfiConfigUtilsCsprojContent = Get-Content -Path "..\ProfiConfig.Utils\ProfiConfig.Utils.csproj"
-$VersionPrefix = $ProfiConfigUtilsCsprojContent.Project.PropertyGroup.VersionPrefix
-$VersionSuffix = $ProfiConfigUtilsCsprojContent.Project.PropertyGroup.VersionSuffix
+    [xml]$CsprojContent = Get-Content -Path $Path
+    $VersionPrefix = $CsprojContent.Project.PropertyGroup.VersionPrefix
+    $VersionSuffix = $CsprojContent.Project.PropertyGroup.VersionSuffix
 
-if ([string]::IsNullOrEmpty($versionSuffix)) {
-    $ProfiConfigUtilsFullVersion = $VersionPrefix
-}
-else {
-    $ProfiConfigUtilsFullVersion = $VersionPrefix + "-" + $VersionSuffix
+    if ([string]::IsNullOrEmpty($versionSuffix)) {
+        $FullVersion = $VersionPrefix
+    }
+    else {
+        $FullVersion = $VersionPrefix + "-" + $VersionSuffix
+    }
+
+    $FullVersion
 }
 
-[xml]$ProfiConfigWinFormsContent = Get-Content -Path "ProfiConfig.WinForms.csproj"
-$VersionPrefix = $ProfiConfigWinFormsContent.Project.PropertyGroup.VersionPrefix
-$VersionSuffix = $ProfiConfigWinFormsContent.Project.PropertyGroup.VersionSuffix
-
-if ([string]::IsNullOrEmpty($versionSuffix)) {
-    $ProfiConfigWinFormsFullVersion = $VersionPrefix
-}
-else {
-    $ProfiConfigWinFormsFullVersion = $VersionPrefix + "-" + $VersionSuffix
-}
+$ProfiConfigCommonFullVersion = GetVersionFromCsproj "..\ProfiConfig.Common\ProfiConfig.Common.csproj"
+$ProfiConfigUtilsFullVersion = GetVersionFromCsproj "..\ProfiConfig.Utils\ProfiConfig.Utils.csproj"
+$ProfiConfigWinFormsFullVersion = GetVersionFromCsproj "ProfiConfig.WinForms.csproj"
 
 $VersionFile = "Main assembly (= version in file name):" + [System.Environment]::NewLine
 $VersionFile += "ProfiConfigWinFormsFullVersion = $ProfiConfigWinFormsFullVersion" + [System.Environment]::NewLine
