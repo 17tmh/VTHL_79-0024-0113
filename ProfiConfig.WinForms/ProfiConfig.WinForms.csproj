@@ -14,7 +14,6 @@
     <VersionPrefix>3.0.0</VersionPrefix>
 	<!--Remove or comment out VersionSuffix for release.-->
     <VersionSuffix>dev</VersionSuffix>
-    <AssemblyName>ProfiConfig</AssemblyName> 
   </PropertyGroup>
 
   <ItemGroup>
