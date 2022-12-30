@@ -34,6 +34,7 @@
   - Always remove (comment out) the VersionSuffix for a relase!
 - Run `publish.ps1` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
   - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
+  - The script will create a file that list the versions off all assemblies
 - Information about semantic versioning: https://semver.org/
   - Given a version number MAJOR.MINOR.PATCH, increment the:
   - MAJOR version when you make incompatible API changes
