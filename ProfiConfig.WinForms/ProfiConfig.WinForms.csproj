@@ -13,7 +13,7 @@
     <Description>WinForms UI project for ProfiConfig.</Description>
 	  
     <BuildTimestamp>$([System.DateTime]::Now.ToString("yyyyMMdd.HHmmss"))</BuildTimestamp>
-    <VersionPrefix>4.0.0</VersionPrefix>
+    <VersionPrefix>3.0.0</VersionPrefix>
 	<!--Remove or comment out VersionSuffix for release.-->
     <VersionSuffix>dev+$(BuildTimestamp)</VersionSuffix>
     <AssemblyName>ProfiConfig</AssemblyName> 

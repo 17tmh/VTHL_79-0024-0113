@@ -13,6 +13,8 @@
 
 ## Todo
 
+- Update the publish script to extract the Version from `*.csproj` files and log them 
+
 - Idea to simplify development by enabling debugging during the entire procedure:
   - Is there a way to run this program on my local machine but still trigger TPS-Configurator and TPS-FWUpdater which are running in the virtual machine (right now: in Oracle VM VirtualBox)?
   - For TPS-FWUpdater, this *is not* a problem (put config files in shared directory, done!)
@@ -27,15 +29,16 @@
   - https://docs.microsoft.com/en-us/visualstudio/deployment/installer-projects-net-core?view=vs-2022
 
 ## Instructions for creating a new release version
-- Checkout new release branch (adopt naming from previous release branches)
-- Update the Version tags in the csproj-files for all projects.
-  - In particular remove (comment out) the VersionSuffix for a relase!
+- Checkout new release branch adopting the current version of main-branch
+- Update the Version tags in the csproj-files for all projects accordingly
+  - Always remove (comment out) the VersionSuffix for a relase!
 - Run `publish.ps1` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
   - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
-- Minor changes to release (bug fixes) can be made within a release branch
-  - Increment the PATCH version (e.g. from 1.0.0 to 1.0.1)
-  - Make sure the changes are added in the main branch as well (cherry-pick commits)
 - Information about semantic versioning: https://semver.org/
+  - Given a version number MAJOR.MINOR.PATCH, increment the:
+  - MAJOR version when you make incompatible API changes
+  - MINOR version when you add functionality in a backwards compatible manner
+  - PATCH version when you make backwards compatible bug fixes
 
 ## Release V3.0.0
 - This release configures the modules as planned in course of the certification of Profinet (P0235-81)
