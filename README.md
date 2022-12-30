@@ -12,9 +12,6 @@
 ![missing](main_screen.png)
 
 ## Todo
-
-- Update the publish script to extract the Version from `*.csproj` files and log them 
-
 - Idea to simplify development by enabling debugging during the entire procedure:
   - Is there a way to run this program on my local machine but still trigger TPS-Configurator and TPS-FWUpdater which are running in the virtual machine (right now: in Oracle VM VirtualBox)?
   - For TPS-FWUpdater, this *is not* a problem (put config files in shared directory, done!)
