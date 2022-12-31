@@ -5,14 +5,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 	<IsPackable>true</IsPackable>
-	  
 	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
 	<Copyright>Copyright (c) Voith 2022</Copyright>
     <Description>Base library for ProfiConfig.</Description>
-
-	  <VersionPrefix>3.0.0</VersionPrefix>
-	  <!--Remove or comment out VersionSuffix for release.-->
-	  <VersionSuffix>dev</VersionSuffix>
+	<VersionPrefix>3.0.0</VersionPrefix>
+	<!--Remove or comment out VersionSuffix for release.-->
+	<VersionSuffix>dev</VersionSuffix>
   </PropertyGroup>
 
   <ItemGroup>
