@@ -1,21 +1,16 @@
 $PublishFolder = "bin/publish"
 
+Write-Host -ForegroundColor green "Removing folder $PublishFolder"
 Remove-Item -Recurse -Force $PublishFolder 2> $null # Folder may not exist yet
-Write-Output "--- Removed folder $PublishFolder ---"
-Start-Sleep -Seconds 1
 
-Write-Output "--- Start build ---"
-Start-Sleep -Seconds 1
+Write-Host -ForegroundColor green "Starting build"
 dotnet publish --output $PublishFolder --configuration Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true
 
-Write-Output "--- Copy files ---"
-Start-Sleep -Seconds 1
-
-New-Item -Path "$PublishFolder" -ItemType "directory" 2> $null # Folder should already exist
-New-Item -Path "$PublishFolder/configdata" -ItemType "directory"
-New-Item -Path "$PublishFolder/gateway" -ItemType "directory"
-New-Item -Path "$PublishFolder/testing" -ItemType "directory"
-New-Item -Path "$PublishFolder/tools" -ItemType "directory"
+Write-Host -ForegroundColor green "Copying files"
+New-Item -Path "$PublishFolder/configdata" -ItemType "directory" > $null
+New-Item -Path "$PublishFolder/gateway" -ItemType "directory" > $null
+New-Item -Path "$PublishFolder/testing" -ItemType "directory" > $null
+New-Item -Path "$PublishFolder/tools" -ItemType "directory" > $null
 
 Copy-Item "ToCopy/ProfiConfigSettings.json" -Destination "$PublishFolder"
 Copy-Item "ToCopy/configdata/*" -Destination "$PublishFolder/configdata"
@@ -55,7 +50,7 @@ $VersionFile += "Library assemblies:" + [System.Environment]::NewLine
 $VersionFile += "ProfiConfigCommonFullVersion = $ProfiConfigCommonFullVersion" + [System.Environment]::NewLine
 $VersionFile += "ProfiConfigUtilsFullVersion = $ProfiConfigUtilsFullVersion" 
 
-Write-Output $VersionFile > "$PublishFolder/ReleaseVersion_$ProfiConfigWinFormsFullVersion.txt"
+$VersionFile | Out-File "$PublishFolder/ReleaseVersion_$ProfiConfigWinFormsFullVersion.txt"
 
-Write-Output "---  Done! Closing ... ---"
-Start-Sleep -Seconds 1
+Write-Host -ForegroundColor green "Done! Closing ..."
+
