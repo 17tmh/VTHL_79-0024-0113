@@ -38,6 +38,12 @@
   - MINOR version when you add functionality in a backwards compatible manner
   - PATCH version when you make backwards compatible bug fixes
 
+## Release V3.1.0
+- Removed OrderReport. Not required and not clear for production
+- Included manual `79-0024-0113-00-PRA-DEX.docx` in repo
+- Updated publish script with automatic conversion of manual to PDF
+- Updated manual
+
 ## Release V3.0.0
 - This release configures the modules as planned in course of the certification of Profinet (P0235-81)
   - TPS Development Toolkit V.1.7.1.15
