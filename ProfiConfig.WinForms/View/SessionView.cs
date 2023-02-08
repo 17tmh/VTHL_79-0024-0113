@@ -4,7 +4,6 @@ namespace ProfiConfig.WinForms.View
 {
     public partial class SessionView : Form
     {
-        public string OrderId { get { return _orderIdTextBox.Text; } }
         public object Device { get { return _profinetDeviceComboBox.SelectedItem; } }
 
         public SessionView()
@@ -20,9 +19,6 @@ namespace ProfiConfig.WinForms.View
 
             FillWithAvailableDevices();
             _profinetDeviceComboBox.SelectedIndex = 0;
-#if DEBUG
-            _orderIdTextBox.Text = "123456789";
-#endif
         }
 
         private void FillWithAvailableDevices()
