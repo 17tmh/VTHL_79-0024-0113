@@ -1,4 +1,3 @@
-
 function docx2pdf() {
     param($file, $append)
 
@@ -7,8 +6,7 @@ function docx2pdf() {
     $file = (Resolve-Path $file).Path | Get-item
     $doc = $word.documents.open($file.FullName)
     $FormatPDF = 17
-    $outfile = $PSScriptRoot + "/" + $file.BaseName + $append
+    $outfile = $file.DirectoryName + "/" + $file.BaseName + $append + ".pdf"
     $doc.saveas($outfile, $FormatPDF)
     $doc.close($false) # SaveChanges=false
 }
-
