@@ -12,6 +12,8 @@
 ![missing](main_screen.png)
 
 ## Todo
+- Futher improve the publish skript(s)
+  - Right now, there is no recursive resolution of the used project. That's why `ProfiConfig.Utils` is missing in `ReleaseVersion_3.1.0-dev.md`
 - Idea to simplify development by enabling debugging during the entire procedure:
   - Is there a way to run this program on my local machine but still trigger TPS-Configurator and TPS-FWUpdater which are running in the virtual machine (right now: in Oracle VM VirtualBox)?
   - For TPS-FWUpdater, this *is not* a problem (put config files in shared directory, done!)
@@ -28,10 +30,8 @@
 ## Instructions for creating a new release version
 - Checkout new release branch adopting the current version of main-branch
 - Update the Version tags in the csproj-files for all projects accordingly
-  - Always remove (comment out) the VersionSuffix for a relase!
-- Run `publish.ps1` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms) or use a command line:
-  - Ignore possible warning NETSDK117 (see https://github.com/dotnet/sdk/issues/24269)
-  - The script will create a file that list the versions off all assemblies
+  - Always remove (comment out) the VersionSuffix for a release!
+- Run `publish.ps1` (on Windows) in the application-project folder (currently this is ProfiConfig.WinForms)
 - Information about semantic versioning: https://semver.org/
   - Given a version number MAJOR.MINOR.PATCH, increment the:
   - MAJOR version when you make incompatible API changes
