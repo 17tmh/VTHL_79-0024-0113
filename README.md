@@ -39,9 +39,10 @@
   - PATCH version when you make backwards compatible bug fixes
 
 ## Release V3.1.0
+- Reason: After first use of ProfiConfig at Rossmanith on 2023-02-07, some minor changes were made.
 - Removed OrderReport. Not required and not clear for production
 - Included manual `79-0024-0113-00-PRA-DEX.docx` in repo
-- Updated publish script with automatic conversion of manual to PDF
+- Updated publish script with automatic conversion of manual from `docx` to `pdf`
 - Updated manual
 
 ## Release V3.0.0
