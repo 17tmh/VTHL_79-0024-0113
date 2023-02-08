@@ -6,7 +6,6 @@ namespace ProfiConfig.WinForms.UiServices
 {
     public class SessionService : ISessionService
     {
-        public int OrderId { get; private set; }
         public ProfinetHardware Device { get; private set; }
 
         public SessionDialogResult GetSessionInformation()
@@ -29,20 +28,7 @@ namespace ProfiConfig.WinForms.UiServices
 
         private bool TryGetResults(SessionView sessionView)
         {
-            return TryGetOrderId(sessionView) && TryGetDevice(sessionView);
-        }
-
-        private bool TryGetOrderId(SessionView sessionView)
-        {
-            if (int.TryParse(sessionView.OrderId, out int parseResult))
-            {
-                OrderId = parseResult;
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return TryGetDevice(sessionView);
         }
 
         private bool TryGetDevice(SessionView sessionView)
