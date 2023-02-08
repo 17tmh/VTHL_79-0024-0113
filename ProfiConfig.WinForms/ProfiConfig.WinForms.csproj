@@ -12,7 +12,7 @@
     <Description>WinForms UI project for ProfiConfig.</Description>
     <VersionPrefix>3.1.0</VersionPrefix>
 	<!--Remove or comment out VersionSuffix for release.-->
-    <VersionSuffix>dev</VersionSuffix>
+    <!--<VersionSuffix>dev</VersionSuffix>-->
   </PropertyGroup>
 
   <ItemGroup>
