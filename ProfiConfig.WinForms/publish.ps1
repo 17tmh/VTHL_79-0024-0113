@@ -13,7 +13,7 @@ dotnet publish $MainProject --output $PublishFolder --configuration Release --ru
 WriteVersionFile $PublishFolder $MainProject
 
 $manual = "79-0024-0113-00-PRA-DEX"
-$version = "_03"
+$version = "_02"
 $wordFile = $manual + ".docx"
 $pdfFile = $manual + $version + ".pdf"
 docx2pdf $wordFile $version
