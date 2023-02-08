@@ -133,7 +133,6 @@ namespace ProfiConfig.Common.Services
         private void WriteReports()
         {
             EventAggregator.Instance.Publish(new StatusEvent("Success! Writing reports and updating settings."));
-            _reportingService.UpdateOrderReport();
             _reportingService.WriteModuleReport();
         }
 

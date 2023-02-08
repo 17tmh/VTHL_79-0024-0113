@@ -52,7 +52,6 @@ namespace ProfiConfig.Common.Services
                 EvaluateSerialLeft(CurrentSettingsHandler.CurrentSettings.GetSerialLeft());
 
                 GetSessionInformation();
-                SetUpOrderReport();
                 InitTps1Services();
                 EventAggregator.Instance.Publish(new InitCompleteEvent());
             }
@@ -78,7 +77,6 @@ namespace ProfiConfig.Common.Services
             switch (_sessionService.GetSessionInformation())
             {
                 case SessionDialogResult.Valid:
-                    _reportingService.SetCurrentOrderId(_sessionService.OrderId);
                     ProfinetHardwareHandler.SetCurrentHardware(_sessionService.Device);
                     break;
                 case SessionDialogResult.Invalid:
@@ -88,25 +86,6 @@ namespace ProfiConfig.Common.Services
                     throw new UnreachableCodeException();
                 default:
                     throw new UnreachableCodeException();
-            }
-        }
-
-        private void SetUpOrderReport()
-        {
-            _reportingService.LoadCurrentOrderReport();
-            if (_reportingService.IsNewReport)
-            {
-                _messageBoxDisplayService.ShowInformation($"Created new order report:\r\n\r\n" +
-                                                          $"{_reportingService.CurrentOrderReportFilePath}");
-            }
-            else
-            {
-                _messageBoxDisplayService.ShowInformation(
-                    $"Found an existing order report to continue with:\r\n\r\n" +
-                    $"{_reportingService.CurrentOrderReportFilePath}\r\n\r\n" +
-                    $"Created (local time):\r\n{_reportingService.CurrentOrderReport.TimestampCreated.ToLocalTime():yyyy-MM-dd HH:mm:ss}\r\n" +
-                    $"Last modified (local time):\r\n{_reportingService.CurrentOrderReport.TimestampLastModified.ToLocalTime():yyyy-MM-dd HH:mm:ss}"
-                    );
             }
         }
 

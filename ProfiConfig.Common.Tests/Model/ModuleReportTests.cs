@@ -17,7 +17,6 @@ namespace ProfiConfig.Common.Model
                 "ProductName",
                 "12345.6789",
                 new Manufacturer("BestManufacturerEver", "BME"),
-                12345,
                 "V1.2.3",
                 DateTime.Now,
                 new SerialNumber(123),

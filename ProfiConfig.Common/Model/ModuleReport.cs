@@ -8,7 +8,6 @@ namespace ProfiConfig.Common.Model
         public string HardwareName { get; }
         public string HardwareSapNumber { get; }
         public Manufacturer Manufacturer { get; }
-        public int OrderId { get; }
         public string Tps1ToolkitVersion { get; }
         public DateTimeOffset TimestampInit { get; }
         public SerialNumber SerialNumber { get; }
@@ -20,7 +19,6 @@ namespace ProfiConfig.Common.Model
         public ModuleReport(string hardwareName,
                             string hardwareSapNumber,
                             Manufacturer manufacturer,
-                            int orderId,
                             string tps1ToolkitVersion,
                             DateTimeOffset timestampInit,
                             SerialNumber serialNumber,
@@ -31,7 +29,6 @@ namespace ProfiConfig.Common.Model
             HardwareName = hardwareName;
             HardwareSapNumber = hardwareSapNumber;
             Manufacturer = manufacturer;
-            OrderId = orderId;
             Tps1ToolkitVersion = tps1ToolkitVersion;
             TimestampInit = timestampInit;
             SerialNumber = serialNumber;
