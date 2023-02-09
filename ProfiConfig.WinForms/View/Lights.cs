@@ -24,6 +24,16 @@ namespace ProfiConfig.WinForms.View
         public Lights()
         {
             InitializeComponent();
+
+            _rectForGreen.X = 0 + LightsPadding;
+            _rectForGreen.Y = 0 + LightsPadding;
+            _rectForGreen.Width = Width / 2 - 2 * LightsPadding;
+            _rectForGreen.Height = Height - 2 * LightsPadding;
+
+            _rectForRed.X = Width / 2 + LightsPadding;
+            _rectForRed.Y = 0 + LightsPadding;
+            _rectForRed.Width = Width / 2 - 2 * LightsPadding;
+            _rectForRed.Height = Height - 2 * LightsPadding;
         }
 
         public void SetCurrentColor(LightsColor color)
@@ -36,16 +46,6 @@ namespace ProfiConfig.WinForms.View
         {
             base.OnPaint(e);
 
-            _rectForGreen.X = 0 + LightsPadding;
-            _rectForGreen.Y = 0 + LightsPadding;
-            _rectForGreen.Width = Width / 2 - 2 * LightsPadding;
-            _rectForGreen.Height = Height - 2 * LightsPadding;
-
-            _rectForRed.X = Width / 2 + LightsPadding;
-            _rectForRed.Y = 0 + LightsPadding;
-            _rectForRed.Width = Width / 2 - 2 * LightsPadding;
-            _rectForRed.Height = Height - 2 * LightsPadding;
-
             switch (_currentColor)
             {
                 case LightsColor.Green:
@@ -57,6 +57,7 @@ namespace ProfiConfig.WinForms.View
                     e.Graphics.FillEllipse(_redBrush, _rectForRed);
                     break;
                 default:
+                    break;
                     throw new UnreachableCodeException();
             }
 
