@@ -16,8 +16,8 @@ namespace ProfiConfig.WinForms.View
         private readonly SolidBrush _greenBrush = new(Color.Green);
         private readonly SolidBrush _redBrush = new(Color.Crimson);
 
-        private Rectangle _rectForGreen;
-        private Rectangle _rectForRed;
+        private Rectangle _rectangleGreen;
+        private Rectangle _rectangleRed;
 
         private LightsColor _currentColor;
 
@@ -25,15 +25,15 @@ namespace ProfiConfig.WinForms.View
         {
             InitializeComponent();
 
-            _rectForGreen.X = 0 + LightsPadding;
-            _rectForGreen.Y = 0 + LightsPadding;
-            _rectForGreen.Width = Width / 2 - 2 * LightsPadding;
-            _rectForGreen.Height = Height - 2 * LightsPadding;
+            _rectangleGreen.X = 0 + LightsPadding;
+            _rectangleGreen.Y = 0 + LightsPadding;
+            _rectangleGreen.Width = Width / 2 - 2 * LightsPadding;
+            _rectangleGreen.Height = Height - 2 * LightsPadding;
 
-            _rectForRed.X = Width / 2 + LightsPadding;
-            _rectForRed.Y = 0 + LightsPadding;
-            _rectForRed.Width = Width / 2 - 2 * LightsPadding;
-            _rectForRed.Height = Height - 2 * LightsPadding;
+            _rectangleRed.X = Width / 2 + LightsPadding;
+            _rectangleRed.Y = 0 + LightsPadding;
+            _rectangleRed.Width = Width / 2 - 2 * LightsPadding;
+            _rectangleRed.Height = Height - 2 * LightsPadding;
         }
 
         public void SetCurrentColor(LightsColor color)
@@ -49,15 +49,16 @@ namespace ProfiConfig.WinForms.View
             switch (_currentColor)
             {
                 case LightsColor.Green:
-                    e.Graphics.FillEllipse(_greenBrush, _rectForGreen);
-                    e.Graphics.FillEllipse(_greyBrush, _rectForRed);
+                    e.Graphics.FillEllipse(_greenBrush, _rectangleGreen);
+                    e.Graphics.FillEllipse(_greyBrush, _rectangleRed);
                     break;
                 case LightsColor.Red:
-                    e.Graphics.FillEllipse(_greyBrush, _rectForGreen);
-                    e.Graphics.FillEllipse(_redBrush, _rectForRed);
+                    e.Graphics.FillEllipse(_greyBrush, _rectangleGreen);
+                    e.Graphics.FillEllipse(_redBrush, _rectangleRed);
                     break;
                 default:
                     break;
+                    // TODO: Experienced problems with Vidsual Studio Designer because this is from another (not directly referenced?) project...
                     throw new UnreachableCodeException();
             }
 
