@@ -83,7 +83,7 @@ namespace ProfiConfig.Common.Services
                     throw new Exception("Invalid session information!");
                 case SessionDialogResult.Quit:
                     _app.Exit();
-                    throw new UnreachableCodeException();
+                    throw new UnreachableCodeException(); // TDOO: 2023-02-09 got this exception while debugging with "Common Language Runtime Exceptions" enabled!
                 default:
                     throw new UnreachableCodeException();
             }
