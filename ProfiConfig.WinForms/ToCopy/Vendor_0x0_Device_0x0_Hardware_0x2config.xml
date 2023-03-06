@@ -1,0 +1,278 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GeneralSettings>
+    <VendorID>0</VendorID>
+    <DeviceID>0</DeviceID>
+    <OrderID>250.01932710</OrderID>
+    <HWVersion>2</HWVersion>
+    <TypeOfStation>invalid</TypeOfStation>
+    <OPMode>34</OPMode>
+    <EthMAUType>0</EthMAUType>
+    <WatchdogTime>0</WatchdogTime>
+    <WatchdogPolarity>Active Low</WatchdogPolarity>
+    <DAPModulIdentNr>1</DAPModulIdentNr>
+    <DAPSubModulIdentNr>1</DAPSubModulIdentNr>
+    <DevInterfaceIdentNr>10</DevInterfaceIdentNr>
+    <DevPort1IdentNr>11</DevPort1IdentNr>
+    <DevPort2IdentNr>12</DevPort2IdentNr>
+  </GeneralSettings>
+  <HostParallelSettings>
+    <DataBusWidth>8</DataBusWidth>
+    <AccessMode>Intel</AccessMode>
+    <ReadyPolarity>Active Low</ReadyPolarity>
+    <PageSize>16384</PageSize>
+  </HostParallelSettings>
+  <HostSerialSettings>
+    <FrameFormat>Motorola SPI</FrameFormat>
+    <SPICLKPolarity>Active Low</SPICLKPolarity>
+    <SPICLKPhaseShift>Falling Edge</SPICLKPhaseShift>
+    <SPIHandshakeMode>Wait</SPIHandshakeMode>
+    <BusyPolarity>Active Low</BusyPolarity>
+  </HostSerialSettings>
+  <IOGeneralSettings>
+    <API>0</API>
+    <SlotNo>1</SlotNo>
+    <ModuleIdentNumber>123456789</ModuleIdentNumber>
+    <SubslotNo>1</SubslotNo>
+    <SubModuleIdentNumber>1</SubModuleIdentNumber>
+    <NumberOfDiagChannels>0</NumberOfDiagChannels>
+    <StartGPIOPinForDiagChannel>0</StartGPIOPinForDiagChannel>
+  </IOGeneralSettings>
+  <IOSerialSettings>
+    <IOFrameFormat>Motorola SPI</IOFrameFormat>
+    <IOSPICLKPolarity>Active Low</IOSPICLKPolarity>
+    <IOSPICLKPhaseShift>Falling Edge</IOSPICLKPhaseShift>
+    <IOSPIHandshakeMode>Busy</IOSPIHandshakeMode>
+    <IOBusyPolarity>Active Low</IOBusyPolarity>
+    <HandshakeWaitTime_10n>4563</HandshakeWaitTime_10n>
+    <NumberOfOutBytes>3</NumberOfOutBytes>
+    <OutputTransferMode>Normal</OutputTransferMode>
+    <OutputTransferDIR>Status First</OutputTransferDIR>
+    <OutStatus>33</OutStatus>
+    <OutputSPIHeaderLen>8</OutputSPIHeaderLen>
+    <OutputSPIHeaderProtocol>212D322D33212D32</OutputSPIHeaderProtocol>
+    <NumberOfInBytes>3</NumberOfInBytes>
+    <InputTransferMode>Normal</InputTransferMode>
+    <InputTransferDIR>Status First</InputTransferDIR>
+    <InputSPIHeaderLen>8</InputSPIHeaderLen>
+    <InputSPIHeaderProtocol>212D322D33212D32</InputSPIHeaderProtocol>
+    <IOSPIClockPrescaleDivisor>10</IOSPIClockPrescaleDivisor>
+    <IOSPISerialClockRate>9</IOSPISerialClockRate>
+  </IOSerialSettings>
+  <IOParallelSettings>
+    <ParallelNumberOfOutputs>0</ParallelNumberOfOutputs>
+    <StartGPIOPinForOutput>0</StartGPIOPinForOutput>
+    <ParallelNumberOfInputs>0</ParallelNumberOfInputs>
+    <StartGPIOPinForInputs>0</StartGPIOPinForInputs>
+  </IOParallelSettings>
+  <DiagChannels>
+    <Channel>
+      <ChannelNo>1</ChannelNo>
+      <GPIOPin>0</GPIOPin>
+      <Polarity>Active High</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>2</ChannelNo>
+      <GPIOPin>1</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>3</ChannelNo>
+      <GPIOPin>2</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>4</ChannelNo>
+      <GPIOPin>3</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>5</ChannelNo>
+      <GPIOPin>4</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>6</ChannelNo>
+      <GPIOPin>5</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>7</ChannelNo>
+      <GPIOPin>6</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>8</ChannelNo>
+      <GPIOPin>7</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>9</ChannelNo>
+      <GPIOPin>8</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>10</ChannelNo>
+      <GPIOPin>9</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>11</ChannelNo>
+      <GPIOPin>10</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>12</ChannelNo>
+      <GPIOPin>11</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>13</ChannelNo>
+      <GPIOPin>12</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>14</ChannelNo>
+      <GPIOPin>13</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>15</ChannelNo>
+      <GPIOPin>14</GPIOPin>
+      <Polarity>Active Low</Polarity>
+      <PropertyType>1</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+    <Channel>
+      <ChannelNo>16</ChannelNo>
+      <GPIOPin>15</GPIOPin>
+      <Polarity>Active High</Polarity>
+      <PropertyType>16</PropertyType>
+      <PropertyDir>Manufacturer Specific</PropertyDir>
+      <DefinedErrorType>1</DefinedErrorType>
+      <ManufacturerErrorType>1234</ManufacturerErrorType>
+      <ExtChannelErrorType>0</ExtChannelErrorType>
+      <ExtChannelAddValue>0</ExtChannelAddValue>
+      <Severity>Diagnosis</Severity>
+    </Channel>
+  </DiagChannels>
+  <SystemMIB>
+    <SysDescr>SysDescr</SysDescr>
+    <SysContact>SysContact</SysContact>
+    <SysName>SysName</SysName>
+    <SysLocation>SysLocation</SysLocation>
+    <SysServices>1</SysServices>
+  </SystemMIB>
+  <SpecialSettings>
+    <UnusedGPIOMask>e03fffffffff</UnusedGPIOMask>
+    <UnusedGPIOPolarity>e000003fc000</UnusedGPIOPolarity>
+    <LEDAcktvePoalrity>Active Low</LEDAcktvePoalrity>
+    <BerCounterP1>3</BerCounterP1>
+    <BerWindowP1>5</BerWindowP1>
+    <BerCounterP2>3</BerCounterP2>
+    <BerWindowP2>5</BerWindowP2>
+  </SpecialSettings>
+</Root>
