@@ -11,12 +11,12 @@
         public string TargetImageFile { get; private set; }
 
         public ProfinetHardware(string hardwareName,
-                              string hardwareSapNumber,
-                              string tps1ToolkitVersion,
-                              string configXmlFil,
-                              string tps1UpdaterControlFile,
-                              string updaterImageFile,
-                              string targetImageFile)
+                                string hardwareSapNumber,
+                                string tps1ToolkitVersion,
+                                string configXmlFil,
+                                string tps1UpdaterControlFile,
+                                string updaterImageFile,
+                                string targetImageFile)
         {
             HardwareName = hardwareName;
             HardwareSapNumber = hardwareSapNumber;
