@@ -6,12 +6,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Properties\voith_logo_icon.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
-	<IsPackable>false</IsPackable>
-	<Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
-	<Copyright>Copyright (c) Voith 2022</Copyright>
+    <IsPackable>false</IsPackable>
+    <Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
+    <Copyright>Copyright (c) Voith 2022</Copyright>
     <Description>WinForms UI project for ProfiConfig.</Description>
     <VersionPrefix>3.1.0</VersionPrefix>
-	<!--Remove or comment out VersionSuffix for release.-->
+    <!--Remove or comment out VersionSuffix for release.-->
     <VersionSuffix>dev</VersionSuffix>
   </PropertyGroup>
 
