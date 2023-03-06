@@ -6,6 +6,8 @@ namespace ProfiConfig.Common.Model
     public class ModuleReport : IEquatable<ModuleReport>
     {
         public string HardwareName { get; }
+
+        public string HardwareVersion { get; }
         public string HardwareSapNumber { get; }
         public Manufacturer Manufacturer { get; }
         public string Tps1ToolkitVersion { get; }
@@ -17,6 +19,7 @@ namespace ProfiConfig.Common.Model
 
 
         public ModuleReport(string hardwareName,
+                            string hardwareVersion,
                             string hardwareSapNumber,
                             Manufacturer manufacturer,
                             string tps1ToolkitVersion,
@@ -27,6 +30,7 @@ namespace ProfiConfig.Common.Model
                             MacAddress macAddressPort2)
         {
             HardwareName = hardwareName;
+            HardwareVersion = hardwareVersion;
             HardwareSapNumber = hardwareSapNumber;
             Manufacturer = manufacturer;
             Tps1ToolkitVersion = tps1ToolkitVersion;

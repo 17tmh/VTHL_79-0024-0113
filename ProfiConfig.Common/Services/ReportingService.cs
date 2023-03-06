@@ -23,6 +23,7 @@ namespace ProfiConfig.Common.Services
             var nowLocal = DateTimeOffset.Now;
 
             CurrentModuleReport = new ModuleReport(device.HardwareName,
+                                                   device.HardwareVersion,
                                                    device.HardwareSapNumber,
                                                    CurrentSettingsHandler.CurrentSettings.Manufacturer,
                                                    device.Tps1ToolkitVersion,
