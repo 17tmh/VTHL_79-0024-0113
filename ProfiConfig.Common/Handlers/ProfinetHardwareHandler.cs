@@ -15,6 +15,7 @@ namespace ProfiConfig.Common.Handlers
         {
             _profinetHardware = new ProfinetHardware(
                 "HS4-PROFINET",
+                "1",
                 "250.01932710",
                 "1.7.1.15",
                 "Vendor_0x0_Device_0x0_Hardware_0x1config.xml",
