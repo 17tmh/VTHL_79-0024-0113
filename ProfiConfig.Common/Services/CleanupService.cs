@@ -1,8 +1,8 @@
-﻿using ProfiConfig.Common.Events;
+﻿using System.Diagnostics;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Common.UiServices;
 using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Serial;
-using System.Diagnostics;
 
 namespace ProfiConfig.Common.Services
 {

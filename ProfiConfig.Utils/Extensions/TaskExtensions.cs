@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Utils.Exceptions;
-using System.Diagnostics;
+﻿using System.Diagnostics;
+using ProfiConfig.Utils.Exceptions;
 
 namespace ProfiConfig.Utils.Extensions
 {

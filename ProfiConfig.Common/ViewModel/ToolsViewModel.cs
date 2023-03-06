@@ -1,4 +1,6 @@
-﻿using ProfiConfig.Common.Events;
+﻿using System.Diagnostics;
+using System.Text;
+using ProfiConfig.Common.Events;
 using ProfiConfig.Common.Properties;
 using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
@@ -7,8 +9,6 @@ using ProfiConfig.Utils;
 using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Serial;
-using System.Diagnostics;
-using System.Text;
 
 namespace ProfiConfig.Common.ViewModel
 {

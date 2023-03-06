@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Utils.Extensions;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using ProfiConfig.Utils.Extensions;
 
 namespace ProfiConfig.Common.Model
 {

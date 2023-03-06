@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Common.Handlers;
+﻿using System.Diagnostics.CodeAnalysis;
+using ProfiConfig.Common.Handlers;
 using ProfiConfig.Common.Model;
 using ProfiConfig.Common.Properties;
-using System.Diagnostics.CodeAnalysis;
 
 namespace ProfiConfig.Common.Services
 {

@@ -1,5 +1,5 @@
-﻿using ProfiConfig.Common.UiServices;
-using System.Reflection;
+﻿using System.Reflection;
+using ProfiConfig.Common.UiServices;
 
 namespace ProfiConfig.WinForms.UiServices
 {

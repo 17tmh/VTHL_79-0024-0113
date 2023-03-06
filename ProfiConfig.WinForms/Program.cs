@@ -1,3 +1,4 @@
+using System.Reflection;
 using ProfiConfig.Common.Services;
 using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.ViewModel;
@@ -5,7 +6,6 @@ using ProfiConfig.Utils.Events;
 using ProfiConfig.Utils.Serial;
 using ProfiConfig.WinForms.UiServices;
 using ProfiConfig.WinForms.View;
-using System.Reflection;
 
 namespace ProfiConfig.WinForms
 {

@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Common.Properties;
+﻿using System.Diagnostics;
+using ProfiConfig.Common.Properties;
 using ProfiConfig.Utils.Exceptions;
 using ProfiConfig.Utils.Serial;
-using System.Diagnostics;
 
 namespace ProfiConfig.Common.Tps1
 {

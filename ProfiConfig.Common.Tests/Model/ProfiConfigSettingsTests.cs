@@ -1,7 +1,7 @@
-﻿using NUnit.Framework;
-using ProfiConfig.Common.Handlers;
-using System;
+﻿using System;
 using System.Diagnostics.CodeAnalysis;
+using NUnit.Framework;
+using ProfiConfig.Common.Handlers;
 
 namespace ProfiConfig.Common.Model
 {

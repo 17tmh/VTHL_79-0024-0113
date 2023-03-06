@@ -1,9 +1,9 @@
-﻿using ProfiConfig.Common.Handlers;
-using ProfiConfig.Common.Properties;
-using ProfiConfig.Common.Services;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
+using ProfiConfig.Common.Handlers;
+using ProfiConfig.Common.Properties;
+using ProfiConfig.Common.Services;
 
 namespace ProfiConfig.Common.Tps1
 {

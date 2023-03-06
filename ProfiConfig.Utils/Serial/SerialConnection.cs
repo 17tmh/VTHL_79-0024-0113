@@ -1,8 +1,8 @@
-﻿using ProfiConfig.Utils.Exceptions;
-using ProfiConfig.Utils.Extensions;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
+using ProfiConfig.Utils.Exceptions;
+using ProfiConfig.Utils.Extensions;
 
 namespace ProfiConfig.Utils.Serial
 {

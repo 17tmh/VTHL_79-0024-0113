@@ -1,5 +1,5 @@
-﻿using NUnit.Framework;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
+using NUnit.Framework;
 
 namespace ProfiConfig.Utils
 {

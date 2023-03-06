@@ -14,9 +14,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProfiConfig.Common", "Profi
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProfiConfig.Common.Tests", "ProfiConfig.Common.Tests\ProfiConfig.Common.Tests.csproj", "{2E824700-17D9-4B02-90B2-C70654CA5FF7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProfiConfig.Utils", "ProfiConfig.Utils\ProfiConfig.Utils.csproj", "{BB2EDF58-95A7-4B13-AEE0-2A36B9A057D6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProfiConfig.Utils", "ProfiConfig.Utils\ProfiConfig.Utils.csproj", "{BB2EDF58-95A7-4B13-AEE0-2A36B9A057D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProfiConfig.Utils.Tests", "ProfiConfig.Utils.Tests\ProfiConfig.Utils.Tests.csproj", "{96678CF0-46B6-4EDA-A835-75522610226E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProfiConfig.Utils.Tests", "ProfiConfig.Utils.Tests\ProfiConfig.Utils.Tests.csproj", "{96678CF0-46B6-4EDA-A835-75522610226E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

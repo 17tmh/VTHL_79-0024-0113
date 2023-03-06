@@ -1,6 +1,6 @@
-﻿using ProfiConfig.Common.Model;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using ProfiConfig.Common.Model;
 
 namespace ProfiConfig.Common.Handlers
 {

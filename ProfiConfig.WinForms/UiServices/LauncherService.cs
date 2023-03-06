@@ -1,7 +1,7 @@
-﻿using ProfiConfig.Common.Tps1;
+﻿using System.Diagnostics;
+using ProfiConfig.Common.Tps1;
 using ProfiConfig.Common.UiServices;
 using ProfiConfig.WinForms.View;
-using System.Diagnostics;
 
 namespace ProfiConfig.WinForms.UiServices
 {
