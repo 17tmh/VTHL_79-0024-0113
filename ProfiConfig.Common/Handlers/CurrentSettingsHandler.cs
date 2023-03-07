@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using ProfiConfig.Common.Model;
 
@@ -70,6 +71,16 @@ namespace ProfiConfig.Common.Handlers
                 throw new FileNotFoundException($"File not found:\r\n\r\n" +
                                                 $"{CurrentSettings.FsprogExePath}\r\n\r\n" +
                                                 $"Please check your setup!");
+            }
+        }
+
+        public static void ValidateTpsFwUpdaterIsRunning()
+        {
+            string processName = "TPSFWUpdater";
+            if (Process.GetProcessesByName(processName).Length == 0)
+            {
+                throw new InvalidOperationException($"{processName} is not running.\r\n\r\n" +
+                                                    $"Please check your setup!");
             }
         }
 

@@ -48,6 +48,7 @@ namespace ProfiConfig.Common.Services
                 CurrentSettingsHandler.ValidateSerialLeft();
 #if RELEASE
                 CurrentSettingsHandler.ValidateFsprogExePath();
+                CurrentSettingsHandler.ValidateTpsFwUpdaterIsRunning();
 #endif
                 EvaluateSerialLeft(CurrentSettingsHandler.CurrentSettings.GetSerialLeft());
 
