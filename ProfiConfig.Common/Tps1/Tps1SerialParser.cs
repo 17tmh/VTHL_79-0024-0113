@@ -23,7 +23,7 @@ namespace ProfiConfig.Common.Tps1
         private const string WhenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
         private const string WhenDownloadProgresses = "....................";
         private const string WhenExpectsConfiguration = "factory settings...\b";
-        private const string WhenExpectsUpdaterImage = " config. over BOOTP.";
+        private const string WhenExpectsUpdaterImage = ": TFTP request sent\n";
         private const string WhenExpectsTargetImage = " store updater image";
         private const string WhenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
