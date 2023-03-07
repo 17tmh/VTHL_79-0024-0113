@@ -38,6 +38,11 @@
   - MINOR version when you add functionality in a backwards compatible manner
   - PATCH version when you make backwards compatible bug fixes
 
+## Release V3.2.0
+- New Hardware: Version 2
+- Add check if TPS-FW-Updater is running at startup
+- Improved: Recognition if configuration with TPS Configurator is done
+
 ## Release V3.1.0
 - Reason: After first use of ProfiConfig at Rossmanith on 2023-02-07, some minor changes were made.
 - Removed OrderReport. Not required and not clear for production
