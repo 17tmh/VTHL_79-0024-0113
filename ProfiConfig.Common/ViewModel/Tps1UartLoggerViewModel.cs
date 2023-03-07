@@ -13,7 +13,7 @@ namespace ProfiConfig.Common.ViewModel
         private void SetUpTps1UartLog()
         {
             EventAggregator.Instance.Subscribe<SerialDataReceivedEvent>(
-                ea => TextAppend(ea.Data.Replace("\n\r", "\r\n")));
+                ea => TextAppend(ea.Data));
         }
 
     }
