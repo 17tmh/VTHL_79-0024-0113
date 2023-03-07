@@ -20,12 +20,12 @@ namespace ProfiConfig.Common.Tps1
 
         private const int BufferSize = 20;
 
-        private const string _whenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
-        private const string _whenDownloadProgresses = "....................";
-        private const string _whenExpectsConfiguration = "factory settings...\b";
-        private const string _whenExpectsUpdaterImage = " config. over BOOTP.";
-        private const string _whenExpectsTargetImage = " store updater image";
-        private const string _whenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
+        private const string WhenEnteredBootloader = "ssibilities.\r\n \n\r\n >";
+        private const string WhenDownloadProgresses = "....................";
+        private const string WhenExpectsConfiguration = "factory settings...\b";
+        private const string WhenExpectsUpdaterImage = " config. over BOOTP.";
+        private const string WhenExpectsTargetImage = " store updater image";
+        private const string WhenSuccessfulConfiguration = "ng for HOST-CPU...\n\r";
 
         private readonly IEventAggregator _eventAggregator;
         private readonly CircularByteBuffer _circularBuffer;
@@ -40,12 +40,12 @@ namespace ProfiConfig.Common.Tps1
         static Tps1SerialParser()
         {
             // Tool noisy, belongs in unit test!
-            Debug.Assert(BufferSize == _whenEnteredBootloader.Length);
-            Debug.Assert(BufferSize == _whenDownloadProgresses.Length);
-            Debug.Assert(BufferSize == _whenExpectsConfiguration.Length);
-            Debug.Assert(BufferSize == _whenExpectsUpdaterImage.Length);
-            Debug.Assert(BufferSize == _whenExpectsTargetImage.Length);
-            Debug.Assert(BufferSize == _whenSuccessfulConfiguration.Length);
+            Debug.Assert(BufferSize == WhenEnteredBootloader.Length);
+            Debug.Assert(BufferSize == WhenDownloadProgresses.Length);
+            Debug.Assert(BufferSize == WhenExpectsConfiguration.Length);
+            Debug.Assert(BufferSize == WhenExpectsUpdaterImage.Length);
+            Debug.Assert(BufferSize == WhenExpectsTargetImage.Length);
+            Debug.Assert(BufferSize == WhenSuccessfulConfiguration.Length);
         }
 
         public Tps1SerialParser(IEventAggregator eventAggregator)
@@ -66,22 +66,23 @@ namespace ProfiConfig.Common.Tps1
         {
             switch (_circularBuffer.ContentAsString)
             {
-                case _whenEnteredBootloader:
+                case WhenEnteredBootloader:
                     _tcsEnterBootloader.TrySetResult(true);
                     break;
-                case _whenDownloadProgresses:
+                case WhenDownloadProgresses:
                     _tcsDownloadProgress.TrySetResult(true);
                     break;
-                case _whenExpectsConfiguration:
+                case WhenExpectsConfiguration:
                     _tcsExpectConfiguration.TrySetResult(true);
                     break;
-                case _whenExpectsUpdaterImage:
+                case WhenExpectsUpdaterImage:
+                    EventAggregator.Instance.Publish(new StatusEvent("Got it!"));
                     _tcsExpectUpdaterImage.TrySetResult(true);
                     break;
-                case _whenExpectsTargetImage:
+                case WhenExpectsTargetImage:
                     _tcsExpectTargetImage.TrySetResult(true);
                     break;
-                case _whenSuccessfulConfiguration:
+                case WhenSuccessfulConfiguration:
                     _tcsSuccessfulConfiguration.TrySetResult(true);
                     break;
                 default:
