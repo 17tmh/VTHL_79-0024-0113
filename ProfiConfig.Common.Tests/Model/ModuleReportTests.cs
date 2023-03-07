@@ -15,6 +15,7 @@ namespace ProfiConfig.Common.Model
         {
             _instance = new ModuleReport(
                 "ProductName",
+                "10",
                 "12345.6789",
                 new Manufacturer("BestManufacturerEver", "BME"),
                 "V1.2.3",
