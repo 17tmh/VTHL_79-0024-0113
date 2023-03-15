@@ -76,7 +76,6 @@ namespace ProfiConfig.Common.Tps1
                     _tcsExpectConfiguration.TrySetResult(true);
                     break;
                 case WhenExpectsUpdaterImage:
-                    EventAggregator.Instance.Publish(new StatusEvent("Got it!"));
                     _tcsExpectUpdaterImage.TrySetResult(true);
                     break;
                 case WhenExpectsTargetImage:
