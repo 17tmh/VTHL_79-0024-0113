@@ -81,7 +81,7 @@ namespace ProfiConfig.Common.Tps1
 
         public async Task<bool> CanPingTps1Async(CancellationToken token)
         {
-            return await IsPingableAsync(_destinationIp, 6, token);
+            return await IsPingableAsync(_destinationIp, 60, token);
         }
 
         private static async Task<bool> IsPingableAsync(IPAddress address, int numberOfAttempts, CancellationToken token)
