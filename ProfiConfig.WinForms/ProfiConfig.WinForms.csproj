@@ -10,7 +10,7 @@
     <Authors>J.M. Voith SE &amp; Co. KG | VTHL</Authors>
     <Copyright>Copyright (c) Voith 2022</Copyright>
     <Description>WinForms UI project for ProfiConfig.</Description>
-    <VersionPrefix>3.2.0</VersionPrefix>
+    <VersionPrefix>3.2.1</VersionPrefix>
     <!--Remove or comment out VersionSuffix for release.-->
     <VersionSuffix>dev</VersionSuffix>
   </PropertyGroup>
