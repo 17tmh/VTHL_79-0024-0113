@@ -6,6 +6,7 @@ $MainProject = "ProfiConfig.WinForms.csproj"
 
 Write-Host -ForegroundColor Green "Removing (old) folder $PublishFolder"
 Remove-Item -Recurse -Force $PublishFolder 2> $null
+New-Item -Path $PublishFolder -ItemType Directory > $null
 
 Write-Host -ForegroundColor Green "Start build"
 dotnet publish $MainProject --output $PublishFolder --configuration Release --runtime win-x86 --self-contained true -p:PublishSingleFile=true
